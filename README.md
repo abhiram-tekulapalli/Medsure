@@ -1,7 +1,7 @@
 # MedSure
 
 <p align="center">
-  <img src="assets/medsure-offline-medicine-reminders.png" alt="MedSure - Offline Medicine Reminders" width="100%" />
+  <img src="assets/header.svg" alt="MedSure - Medicine Reminders Made Simple" width="100%" />
 </p>
 
 <p align="center">
@@ -185,16 +185,5 @@ Contributions are welcome! Please read our contributing guidelines before submit
 ---
 
 <p align="center">
-  <img src="assets/medsure-medical-reminder-icon.png" alt="MedSure Icon" width="120" />
-</p>
-
-<p align="center">
-  <strong>Made with ❤️ by Abhiram Tekulapalli</strong><br>
-  <sub>Where Curiosity Meets Code</sub>
-</p>
-
-<p align="center">
-  <a href="https://github.com/abhiram-tekulapalli"><img src="https://img.shields.io/badge/GitHub-abhiram--tekulapalli-181717?style=flat-square&logo=github" alt="GitHub"></a>
-  <a href="https://kinetrexa.com"><img src="https://img.shields.io/badge/Kinetrexa-Publisher-0F5C58?style=flat-square" alt="Kinetrexa"></a>
-  <a href="mailto:abhiramtekulapalli@gmail.com"><img src="https://img.shields.io/badge/Email-abhiramtekulapalli%40gmail.com-EA4335?style=flat-square&logo=gmail" alt="Email"></a>
+  <img src="assets/footer.svg" alt="Made with ❤️ by Abhiram Tekulapalli" width="100%" />
 </p>
