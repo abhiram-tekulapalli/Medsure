@@ -7,24 +7,31 @@ An offline-first, open-source native Android medicine reminder and adherence tra
 [![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square)](https://kotlinlang.org)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25%20Offline%20%7C%20No%20Internet-2E7D32?style=flat-square)](./PRIVACY_POLICY.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](./LICENSE)
+[![Build](https://img.shields.io/badge/Build-Gradle%20Kotlin%20DSL-02303A?style=flat-square)](https://gradle.org)
 
 ---
 
 ## Highlights
 
-- **100% Offline & Private** — No `INTERNET` permission, no accounts, no cloud servers, no ads, and no analytics trackers. All health records remain on your device.
-- **Full Bilingual Support (English & हिन्दी)** — Guided bilingual onboarding and instant runtime language switching across every screen, dialog, date/time format, and notification without restarting the app.
-- **Flexible Medicine Scheduling** — Supports 6 schedule types:
-  - Once daily
-  - Multiple times per day
-  - Selected days of the week
-  - Interval (every X hours within a daily window)
-  - One-time reminder
-  - Custom schedule (selected weekdays + custom times + optional daily window)
-- **Reliable Local Reminders** — Uses Android `AlarmManager` (exact alarms with graceful inexact fallback), interactive notification actions (**Taken / Snooze / Skip**), optional repeat-until-acknowledged reminders, lock-screen privacy mode, and automatic restoration after reboot, timezone, or time changes via `BroadcastReceiver` + `WorkManager`.
-- **Today Dashboard & Adherence History** — Clear daily summary tiles, large accessible touch targets (48dp+ for easy readability), active/archived medicine management, and filterable dose history by status, medicine, and date range.
-- **Manual JSON Backup & Restore** — Export and restore medicines, schedules, history, and preferences via Android's zero-permission Storage Access Framework (supports both **Merge** and **Replace** restore modes).
-- **Accessible Material 3 UI** — Light, Dark, and System themes, custom bundled typography (`Plus Jakarta Sans` & `Noto Sans Devanagari`), adaptive phone/tablet navigation (`NavigationBar` / `NavigationRail`), and smooth edge-to-edge layouts.
+| Feature | Description |
+|---------|-------------|
+| **100% Offline & Private** | No `INTERNET` permission, no accounts, no cloud servers, no ads, no analytics. All health data stays on your device. |
+| **Full Bilingual Support** | English & Hindi (हिन्दी) — guided onboarding, instant runtime language switching across every screen, dialog, date/time format, and notification without app restart. |
+| **Flexible Scheduling** | 6 schedule types: Once daily, Multiple times/day, Selected weekdays, Interval (every X hours), One-time, Custom (weekdays + times + daily window). |
+| **Reliable Reminders** | `AlarmManager` exact/inexact alarms, interactive notifications (**Taken / Snooze / Skip**), repeat-until-acknowledged, lock-screen privacy, auto-restore after reboot/timezone changes via `BroadcastReceiver` + `WorkManager`. |
+| **Today Dashboard & History** | Daily summary tiles, large accessible touch targets (48dp+), active/archived medicine management, filterable dose history by status/medicine/date range. |
+| **JSON Backup & Restore** | Export/import medicines, schedules, history, preferences via Storage Access Framework (zero permissions). Supports **Merge** and **Replace** modes. |
+| **Accessible Material 3 UI** | Light/Dark/System themes, custom typography (`Plus Jakarta Sans` & `Noto Sans Devanagari`), adaptive phone/tablet navigation (`NavigationBar` / `NavigationRail`), edge-to-edge layouts. |
+
+---
+
+## Screenshots
+
+| Today Dashboard | Add Medicine | Hindi Support | History & Settings |
+|----------------|--------------|---------------|-------------------|
+| ![Today](assets/today.png) | ![Add Medicine](assets/add_medicine.png) | ![Hindi](assets/hindi.png) | ![History](assets/history.png) |
+
+> **Note:** Add your own screenshots to the `assets/` folder and update the table above.
 
 ---
 
@@ -32,45 +39,47 @@ An offline-first, open-source native Android medicine reminder and adherence tra
 
 MedSure follows a clean **MVVM** architecture with unidirectional state flow and manual dependency injection (`AppContainer`):
 
-- **Language & UI:** Kotlin, Jetpack Compose, Material 3, Navigation Compose, Core SplashScreen
-- **Local Storage:** Room (SQLite) for medicines, schedule rules, and dose occurrences; Jetpack DataStore Preferences for settings
-- **Scheduling & Background Work:** `AlarmManager`, `NotificationManager`, `WorkManager` (daily rolling 14-day schedule maintenance), and system boot/time-change receivers
-- **Concurrency:** Kotlin Coroutines & `StateFlow` / `Flow`
-- **Testing:** JUnit 4, Coroutines Test, Robolectric + Compose UI Tests
+| Layer | Technologies |
+|-------|--------------|
+| **Language & UI** | Kotlin, Jetpack Compose, Material 3, Navigation Compose, Core SplashScreen |
+| **Local Storage** | Room (SQLite) for medicines, schedule rules, dose occurrences; Jetpack DataStore Preferences for settings |
+| **Scheduling & Background** | `AlarmManager`, `NotificationManager`, `WorkManager` (daily rolling 14-day schedule maintenance), system boot/time-change receivers |
+| **Concurrency** | Kotlin Coroutines, `StateFlow` / `Flow` |
+| **Testing** | JUnit 4, Coroutines Test, Robolectric + Compose UI Tests |
 
 ### Project Structure
 
 ```text
 app/src/main/java/com/example/
-├── MainActivity.kt                  # Edge-to-edge Compose host & splash screen
-├── MedSureApplication.kt            # AppContainer DI & background WorkManager init
+├── MainActivity.kt                   # Edge-to-edge Compose host & splash screen
+├── MedSureApplication.kt             # AppContainer DI & background WorkManager init
 ├── data/
-│   ├── backup/                      # JSON backup export/import & validation
-│   ├── dao/                         # Room DAOs
-│   ├── database/                    # MedSureDatabase & TypeConverters
-│   ├── entities/                    # Medicine, ScheduleRule, DoseOccurrence entities
-│   └── repository/                  # MedSureRepository
+│   ├── backup/                       # JSON backup export/import & validation
+│   ├── dao/                          # Room DAOs
+│   ├── database/                     # MedSureDatabase & TypeConverters
+│   ├── entities/                     # Medicine, ScheduleRule, DoseOccurrence entities
+│   └── repository/                   # MedSureRepository
 ├── domain/
-│   ├── model/                       # Enums, schedule drafts, user preferences
-│   ├── recurrence/                  # RecurrenceGenerator & ScheduleValidator
-│   └── scheduler/                   # ReminderSchedulerEngine (alarm & status coordinator)
-├── localization/                    # Instant runtime English/Hindi resource switching
+│   ├── model/                        # Enums, schedule drafts, user preferences
+│   ├── recurrence/                   # RecurrenceGenerator & ScheduleValidator
+│   └── scheduler/                    # ReminderSchedulerEngine (alarm & status coordinator)
+├── localization/                     # Instant runtime English/Hindi resource switching
 ├── notifications/
-│   ├── alarm/                       # AlarmManager exact/inexact scheduler
-│   ├── channels/                    # Notification channels & interactive reminders
-│   ├── receiver/                    # Alarm, notification action, and boot/time receivers
-│   └── worker/                      # DailyScheduleMaintenanceWorker
-├── preferences/                     # Jetpack DataStore repository
+│   ├── alarm/                        # AlarmManager exact/inexact scheduler
+│   ├── channels/                     # Notification channels & interactive reminders
+│   ├── receiver/                     # Alarm, notification action, and boot/time receivers
+│   └── worker/                       # DailyScheduleMaintenanceWorker
+├── preferences/                      # Jetpack DataStore repository
 ├── ui/
-│   ├── components/                  # Reusable badges, empty states, dialogs
-│   ├── dashboard/                   # Today screen & ViewModel
-│   ├── history/                     # History screen & ViewModel
-│   ├── medicines/                   # Medicines list, detail, add/edit form & ViewModel
-│   ├── navigation/                  # Adaptive NavHost shell
-│   ├── onboarding/                  # Bilingual first-launch language picker
-│   ├── settings/                    # Settings, Privacy, About screens & ViewModel
-│   └── theme/                       # Material 3 light/dark colors & bilingual typography
-└── util/                            # Cached locale-aware DateTimeFormatting
+│   ├── components/                   # Reusable badges, empty states, dialogs
+│   ├── dashboard/                    # Today screen & ViewModel
+│   ├── history/                      # History screen & ViewModel
+│   ├── medicines/                    # Medicines list, detail, add/edit form & ViewModel
+│   ├── navigation/                   # Adaptive NavHost shell
+│   ├── onboarding/                   # Bilingual first-launch language picker
+│   ├── settings/                     # Settings, Privacy, About screens & ViewModel
+│   └── theme/                        # Material 3 light/dark colors & bilingual typography
+└── util/                             # Cached locale-aware DateTimeFormatting
 ```
 
 ---
@@ -79,12 +88,14 @@ app/src/main/java/com/example/
 
 MedSure strictly follows Google Play's least-privilege guidelines:
 
-- `POST_NOTIFICATIONS` — Show medicine reminder notifications and quick actions.
-- `SCHEDULE_EXACT_ALARM` — Deliver timely reminders (gracefully falls back if not granted).
-- `RECEIVE_BOOT_COMPLETED` — Reschedule local alarms after device reboot.
-- `VIBRATE` — Optional vibration on reminders.
+| Permission | Purpose |
+|------------|---------|
+| `POST_NOTIFICATIONS` | Show medicine reminder notifications and quick actions. |
+| `SCHEDULE_EXACT_ALARM` | Deliver timely reminders (gracefully falls back if not granted). |
+| `RECEIVE_BOOT_COMPLETED` | Reschedule local alarms after device reboot. |
+| `VIBRATE` | Optional vibration on reminders. |
 
-No `INTERNET`, storage, location, camera, or contacts permissions are declared.
+**No** `INTERNET`, storage, location, camera, or contacts permissions are declared.
 
 ---
 
@@ -112,8 +123,6 @@ cd Medsure
 ./gradlew bundleRelease
 ```
 
-For full Google Play signing and release instructions (including Data Safety, Health Apps declaration, and GitHub Pages Privacy Policy hosting), see **[PLAY_STORE_PUBLISHING_GUIDE.md](./PLAY_STORE_PUBLISHING_GUIDE.md)**.
-
 ---
 
 ## Privacy Policy
@@ -129,8 +138,22 @@ MedSure is a medicine reminder and tracking application. It does not provide med
 
 ---
 
+## Contributing
+
+Contributions are welcome! Please read our contributing guidelines before submitting PRs.
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
 ## Credits & License
 
 - **Author:** [Abhiram Tekulapalli](https://github.com/abhiram-tekulapalli)
 - **Supported & Published by:** [Kinetrexa](https://kinetrexa.com) — *Thanks to Kinetrexa for supporting and publishing MedSure.*
 - **License:** Released under the [MIT License](./LICENSE).
+- **Fonts:** [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans) (SIL OFL), [Noto Sans Devanagari](https://fonts.google.com/noto/specimen/Noto+Sans+Devanagari) (SIL OFL)
+- **Icons:** [Material Design Icons](https://github.com/google/material-design-icons) (Apache 2.0)
