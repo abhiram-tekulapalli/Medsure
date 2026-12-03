@@ -1,7 +1,7 @@
 # MedSure
 
 <p align="center">
-  <img src="assets/MedSure_%20Offline%20Medicine%20Reminders.png" alt="MedSure - Offline Medicine Reminders" width="100%" />
+  <img src="assets/medsure-offline-medicine-reminders.png" alt="MedSure - Offline Medicine Reminders" width="100%" />
 </p>
 
 <p align="center">
@@ -42,13 +42,13 @@
 
 | Today Dashboard | Add Medicine | Hindi Support | History & Settings |
 |----------------|--------------|---------------|-------------------|
-| <img src="assets/MedSure%20Medicines%20in%20One%20Place.png" alt="Today Dashboard" width="100%"> | <img src="assets/MedSure%20Reminders%20That%20Work%20Your%20Way.png" alt="Add Medicine" width="100%"> | <img src="assets/MedSure%20English%20%26%20Hindi%20Support.png" alt="Hindi Support" width="100%"> | <img src="assets/MedSure%20Data%20Control%20Poster.png" alt="History & Settings" width="100%"> |
+| <img src="assets/medsure-medicines-in-one-place.png" alt="Today Dashboard" width="100%"> | <img src="assets/medsure-reminders-that-work-your-way.png" alt="Add Medicine" width="100%"> | <img src="assets/medsure-english-hindi-support.png" alt="Hindi Support" width="100%"> | <img src="assets/medsure-data-control-poster.png" alt="History & Settings" width="100%"> |
 
 ### Detailed Views
 
 | Offline First | Stay on Track | App Icon |
 |---------------|---------------|----------|
-| <img src="assets/MedSure_%20Offline%20Medicine%20Reminders.png" alt="Offline First" width="100%"> | <img src="assets/MedSure_%20Stay%20on%20Track%20Every%20Day.png" alt="Stay on Track" width="100%"> | <img src="assets/MedSure%20Medical%20Reminder%20Icon.png" alt="App Icon" width="100%"> |
+| <img src="assets/medsure-offline-medicine-reminders.png" alt="Offline First" width="100%"> | <img src="assets/medsure-stay-on-track-every-day.png" alt="Stay on Track" width="100%"> | <img src="assets/medsure-medical-reminder-icon.png" alt="App Icon" width="100%"> |
 
 ---
 
@@ -185,7 +185,7 @@ Contributions are welcome! Please read our contributing guidelines before submit
 ---
 
 <p align="center">
-  <img src="assets/MedSure%20Medical%20Reminder%20Icon.png" alt="MedSure Icon" width="120" />
+  <img src="assets/medsure-medical-reminder-icon.png" alt="MedSure Icon" width="120" />
 </p>
 
 <p align="center">
