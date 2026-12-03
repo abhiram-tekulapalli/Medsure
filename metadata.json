@@ -1,0 +1,6 @@
+{
+  "name": "MedSure",
+  "description": "Offline-first native Android medicine reminder and adherence tracking application with full English and Hindi support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,367 @@
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">MedSure</string>
+    <string name="app_tagline">दवा की याद, बिल्कुल आसान।</string>
+    <string name="app_version_format">संस्करण %1$s</string>
+    <string name="app_description">MedSure एक सरल, ऑफ़लाइन दवा रिमाइंडर और रिकॉर्ड रखने वाला ऐप है, जिसे हर दिन आसान और भरोसेमंद उपयोग के लिए बनाया गया है।</string>
+    <string name="acknowledgement_kinetrexa">MedSure का समर्थन और प्रकाशन करने के लिए Kinetrexa का धन्यवाद।</string>
+    <string name="open_source_attribution">ओपन-सोर्स एंड्रॉइड एप्लिकेशन</string>
+    <string name="author_label">लेखक</string>
+    <string name="author_placeholder">Abhiram Tekulapalli</string>
+    <string name="author_profile_label">लेखक प्रोफ़ाइल</string>
+    <string name="author_profile_placeholder">https://github.com/abhiram-tekulapalli</string>
+    <string name="repository_label">सोर्स रिपॉज़िटरी</string>
+    <string name="repository_placeholder">https://github.com/abhiram-tekulapalli/Medsure</string>
+    <string name="publisher_label">समर्थन और प्रकाशक</string>
+    <string name="publisher_name">Kinetrexa</string>
+    <string name="publisher_link_label">प्रकाशक लिंक</string>
+    <string name="publisher_link_placeholder">https://kinetrexa.com</string>
+    <string name="license_label">लाइसेंस</string>
+    <string name="license_placeholder">MIT License</string>
+    <string name="privacy_policy_url_label">गोपनीयता नीति</string>
+    <string name="privacy_policy_url_placeholder">https://abhiram-tekulapalli.github.io/Medsure/PRIVACY_POLICY</string>
+    <string name="medical_disclaimer_title">चिकित्सीय अस्वीकरण</string>
+    <string name="medical_disclaimer_body">MedSure केवल दवा की याद दिलाने और रिकॉर्ड रखने वाला ऐप है। यह चिकित्सीय सलाह नहीं देता, दवा नहीं लिखता और खुराक बदलने का सुझाव नहीं देता। अपने डॉक्टर के निर्देशों को सही दर्ज करने और उनका पालन करने की ज़िम्मेदारी उपयोगकर्ता की है।</string>
+
+    <!-- Onboarding / Language Selection -->
+    <string name="onboarding_heading_en">Choose your language</string>
+    <string name="onboarding_heading_hi">अपनी भाषा चुनें</string>
+    <string name="onboarding_subtitle">आप इसे कभी भी सेटिंग्स में बदल सकते हैं।</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_english_subtitle">Continue in English</string>
+    <string name="language_hindi_subtitle">हिन्दी में जारी रखें</string>
+    <string name="action_continue">आगे बढ़ें</string>
+
+    <!-- Bilingual Language Switch Confirmation -->
+    <string name="dialog_switch_to_hindi_title">Change application language? / ऐप की भाषा बदलें?</string>
+    <string name="dialog_switch_to_hindi_message">The entire application will switch to Hindi, including menus, reminders and settings.\n\nपूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।</string>
+    <string name="dialog_switch_to_english_title">ऐप की भाषा बदलें? / Change application language?</string>
+    <string name="dialog_switch_to_english_message">पूरा ऐप अंग्रेज़ी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।\n\nThe entire application will switch to English, including menus, reminders and settings.</string>
+    <string name="dialog_bilingual_cancel">Cancel / रद्द करें</string>
+    <string name="dialog_bilingual_ok">OK / ठीक है</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">आज</string>
+    <string name="nav_medicines">दवाइयाँ</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Greetings & Today Dashboard -->
+    <string name="greeting_morning">सुप्रभात</string>
+    <string name="greeting_afternoon">नमस्कार</string>
+    <string name="greeting_evening">शुभ संध्या</string>
+    <string name="today_title">आज की दवाइयाँ</string>
+    <string name="today_summary_title">आज का सारांश</string>
+    <string name="summary_scheduled">तय खुराकें</string>
+    <string name="summary_taken">दवा ले ली</string>
+    <string name="summary_pending">बाकी</string>
+    <string name="summary_skipped_missed">छूटी / नहीं ली</string>
+    <string name="empty_medicines_title">अभी तक कोई दवा नहीं जोड़ी गई है।</string>
+    <string name="empty_medicines_subtitle">समय पर याद पाने के लिए अपनी दवाइयाँ और उनका समय जोड़ें।</string>
+    <string name="empty_today_title">आज के लिए कोई दवा तय नहीं है।</string>
+    <string name="empty_today_subtitle">आपकी सहेजी गई दवाइयों की आज कोई खुराक निर्धारित नहीं है।</string>
+    <string name="action_add_medicine">दवा जोड़ें</string>
+    <string name="action_view_history">दवाइयों का इतिहास</string>
+    <string name="action_taken">दवा ले ली</string>
+    <string name="action_skip">दवा नहीं ली</string>
+    <string name="action_snooze">थोड़ी देर बाद याद दिलाएँ</string>
+    <string name="action_snooze_minutes_format">%1$d मिनट बाद याद दिलाएँ</string>
+    <string name="dose_action_recorded_at">%1$s पर दर्ज किया गया</string>
+    <string name="dose_snoozed_until">%1$s तक स्थगित</string>
+    <string name="dose_marked_taken_feedback">दवा ले ली के रूप में दर्ज किया गया</string>
+    <string name="dose_marked_skipped_feedback">दवा नहीं ली के रूप में दर्ज किया गया</string>
+    <string name="dose_snoozed_feedback">%1$d मिनट बाद फिर याद दिलाया जाएगा</string>
+
+    <!-- Dose Statuses -->
+    <string name="status_upcoming">आने वाली</string>
+    <string name="status_due">समय हो गया</string>
+    <string name="status_snoozed">स्थगित</string>
+    <string name="status_taken">दवा ले ली</string>
+    <string name="status_skipped">दवा नहीं ली</string>
+    <string name="status_missed">दवा लेना छूट गया</string>
+
+    <!-- Permission Banners & Explanations -->
+    <string name="permission_notifications_banner_title">सूचनाएँ बंद हैं</string>
+    <string name="permission_notifications_banner_body">सूचना की अनुमति बंद होने के कारण दवा की याद नहीं दिखाई जा सकेगी। आपकी दवाइयाँ फ़ोन में सुरक्षित हैं।</string>
+    <string name="permission_notifications_grant">सूचना की अनुमति दें</string>
+    <string name="permission_notifications_open_settings">सूचना सेटिंग्स खोलें</string>
+    <string name="permission_exact_alarm_banner_title">सटीक अलार्म की अनुमति नहीं है</string>
+    <string name="permission_exact_alarm_banner_body">बैटरी बचाने के लिए एंड्रॉइड दवा की याद में देरी कर सकता है। सही समय पर याद के लिए सटीक अलार्म की अनुमति दें।</string>
+    <string name="permission_exact_alarm_open_settings">सटीक अलार्म अनुमति दें</string>
+    <string name="permission_status_allowed">अनुमति है</string>
+    <string name="permission_status_not_allowed">अनुमति नहीं है</string>
+    <string name="permission_exact_status_fallback">देरी वाला विकल्प सक्रिय</string>
+    <string name="permission_rationale_title">दवा की याद के लिए सूचना अनुमति दें</string>
+    <string name="permission_rationale_body">MedSure को सूचना दिखाने की अनुमति चाहिए ताकि आपको समय पर दवा की याद मिल सके और आप सीधे सूचना से दवा ले ली, स्थगित या नहीं ली चुन सकें।</string>
+    <string name="permission_exact_rationale_title">सटीक अलार्म की अनुमति दें</string>
+    <string name="permission_exact_rationale_body">सटीक अलार्म की अनुमति से MedSure बिना देरी के सही समय पर दवा की याद भेज सकता है।</string>
+
+    <!-- Medicines List & Details -->
+    <string name="medicines_title">दवाइयाँ</string>
+    <string name="medicines_search_hint">दवा खोजें…</string>
+    <string name="medicines_filter_active">सक्रिय</string>
+    <string name="medicines_filter_archived">पुरानी</string>
+    <string name="medicines_empty_active">कोई सक्रिय दवा नहीं है।</string>
+    <string name="medicines_empty_archived">कोई पुरानी दवा नहीं है।</string>
+    <string name="medicines_empty_search">खोज से मिलती-जुलती कोई दवा नहीं मिली।</string>
+    <string name="medicine_detail_title">दवा का विवरण</string>
+    <string name="medicine_status_active">सक्रिय</string>
+    <string name="medicine_status_archived">पुरानी</string>
+    <string name="medicine_section_details">विवरण</string>
+    <string name="medicine_section_schedule">दवा का समय</string>
+    <string name="medicine_section_recent_history">हाल का इतिहास</string>
+    <string name="medicine_no_recent_history">इस दवा का अभी कोई रिकॉर्ड नहीं है।</string>
+    <string name="action_edit">बदलें</string>
+    <string name="action_archive">रोकें</string>
+    <string name="action_reactivate">फिर से चालू करें</string>
+    <string name="action_delete">हटाएँ</string>
+    <string name="dialog_delete_medicine_title">क्या इस दवा को हटाएँ?</string>
+    <string name="dialog_delete_medicine_message">%1$s के आगे के सभी रिमाइंडर बंद कर दिए जाएंगे। पिछला इतिहास आपके रिकॉर्ड के लिए सुरक्षित रहेगा।</string>
+    <string name="medicine_deleted_feedback">दवा हटा दी गई है। पिछला इतिहास सुरक्षित है।</string>
+    <string name="medicine_archived_feedback">दवा को पुरानी सूची में रखा गया और आगे के रिमाइंडर रोके गए।</string>
+    <string name="medicine_reactivated_feedback">दवा फिर से सक्रिय हो गई और रिमाइंडर तय किए गए।</string>
+
+    <!-- Add / Edit Medicine Form -->
+    <string name="add_medicine_title">दवा जोड़ें</string>
+    <string name="edit_medicine_title">दवा बदलें</string>
+    <string name="field_medicine_name">दवा का नाम</string>
+    <string name="field_medicine_name_hint">जैसे: मेटफ़ॉर्मिन, विटामिन डी</string>
+    <string name="field_dosage">खुराक</string>
+    <string name="field_dosage_hint">जैसे: 1 गोली, 5 मिली, 10 बूँदें</string>
+    <string name="field_dosage_helper">अपने डॉक्टर द्वारा बताई गई सटीक खुराक लिखें।</string>
+    <string name="field_medicine_form">दवा का प्रकार (वैकल्पिक)</string>
+    <string name="field_instructions">अतिरिक्त निर्देश (वैकल्पिक)</string>
+    <string name="field_instructions_hint">जैसे: खाने के बाद, सोने से पहले</string>
+    <string name="field_start_date">शुरू करने की तारीख</string>
+    <string name="field_end_date">समाप्ति तारीख (वैकल्पिक)</string>
+    <string name="field_has_end_date">समाप्ति तारीख तय करें</string>
+    <string name="field_ongoing_schedule">लगातार चलने वाली दवा (कोई अंतिम तारीख नहीं)</string>
+    <string name="field_schedule_type">समय का प्रकार</string>
+    <string name="field_reminder_times">दवा लेने के समय</string>
+    <string name="field_reminder_time">दवा लेने का समय</string>
+    <string name="field_add_time">समय जोड़ें</string>
+    <string name="field_select_weekdays">सप्ताह के दिन चुनें</string>
+    <string name="field_interval_hours">कितने घंटे बाद दोहराएँ</string>
+    <string name="field_custom_interval_hours">अपना अंतराल लिखें (1–24 घंटे)</string>
+    <string name="field_window_start">पहली याद का समय</string>
+    <string name="field_window_end">दिन का अंतिम समय</string>
+    <string name="field_one_time_date">दवा लेने की तारीख</string>
+    <string name="field_use_daily_window">दैनिक समय सीमा तय करें</string>
+    <string name="every_n_hours_format">हर %1$d घंटे</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_confirm">पुष्टि करें</string>
+    <string name="action_ok">ठीक है</string>
+    <string name="action_close">बंद करें</string>
+    <string name="medicine_saved_feedback">दवा सहेजी गई और रिमाइंडर तय हो गए।</string>
+    <string name="medicine_updated_feedback">दवा की जानकारी बदल गई और रिमाइंडर अपडेट हो गए।</string>
+
+    <!-- Medicine Forms -->
+    <string name="form_tablet">गोली</string>
+    <string name="form_capsule">कैप्सूल</string>
+    <string name="form_syrup">सिरप</string>
+    <string name="form_drops">बूँदें</string>
+    <string name="form_injection">इंजेक्शन</string>
+    <string name="form_other">अन्य</string>
+
+    <!-- Schedule Types -->
+    <string name="schedule_once_daily">दिन में एक बार</string>
+    <string name="schedule_multiple_daily">दिन में कई बार</string>
+    <string name="schedule_weekly_days">सप्ताह के चुने हुए दिन</string>
+    <string name="schedule_interval">घंटों के अंतराल पर</string>
+    <string name="schedule_one_time">केवल एक बार</string>
+    <string name="schedule_custom">अपना विशेष समय</string>
+
+    <!-- Schedule Summaries -->
+    <string name="schedule_summary_once_daily">रोज़ एक बार %1$s पर</string>
+    <string name="schedule_summary_multiple_daily">रोज़ %1$d बार: %2$s</string>
+    <string name="schedule_summary_weekly">%1$s को %2$s पर</string>
+    <string name="schedule_summary_interval">हर %1$d घंटे (%2$s – %3$s)</string>
+    <string name="schedule_summary_one_time">एक बार %1$s को %2$s पर</string>
+    <string name="schedule_summary_custom">विशेष (%1$s): %2$s</string>
+
+    <!-- Weekdays Short -->
+    <string name="weekday_mon_short">सोम</string>
+    <string name="weekday_tue_short">मंगल</string>
+    <string name="weekday_wed_short">बुध</string>
+    <string name="weekday_thu_short">गुरु</string>
+    <string name="weekday_fri_short">शुक्र</string>
+    <string name="weekday_sat_short">शनि</string>
+    <string name="weekday_sun_short">रवि</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">कृपया दवा का नाम लिखें।</string>
+    <string name="error_dosage_required">कृपया खुराक लिखें।</string>
+    <string name="error_end_date_before_start">समाप्ति तारीख शुरू करने की तारीख से पहले नहीं हो सकती।</string>
+    <string name="error_time_required">कृपया कम से कम एक समय जोड़ें।</string>
+    <string name="error_duplicate_time">यह समय पहले से जुड़ा हुआ है।</string>
+    <string name="error_weekdays_required">कृपया सप्ताह का कम से कम एक दिन चुनें।</string>
+    <string name="error_interval_invalid">कृपया 1 से 24 घंटे के बीच सही अंतराल लिखें।</string>
+    <string name="error_window_invalid">दिन का अंतिम समय पहले समय के बाद का होना चाहिए।</string>
+    <string name="error_one_time_past">कृपया एक बार की याद के लिए आने वाली तारीख और समय चुनें।</string>
+    <string name="error_generic_save">दवा सहेजी नहीं जा सकी। कृपया फिर से कोशिश करें।</string>
+
+    <!-- History -->
+    <string name="history_title">दवाइयों का इतिहास</string>
+    <string name="history_filter_all">सभी</string>
+    <string name="history_filter_all_medicines">सभी दवाइयाँ</string>
+    <string name="history_filter_all_dates">सभी तारीखें</string>
+    <string name="history_filter_last_7_days">पिछले 7 दिन</string>
+    <string name="history_filter_last_30_days">पिछले 30 दिन</string>
+    <string name="history_filter_pick_date">तारीख चुनें</string>
+    <string name="history_scheduled_at">तय समय: %1$s</string>
+    <string name="history_action_at">दर्ज समय: %1$s</string>
+    <string name="history_empty_title">अभी कोई इतिहास दर्ज नहीं है।</string>
+    <string name="history_empty_subtitle">ली गई, नहीं ली गई और छूटी हुई दवाइयों का विवरण यहाँ दिखेगा।</string>
+    <string name="history_empty_filtered">चुने गए फ़िल्टर से कोई रिकॉर्ड नहीं मिला।</string>
+    <string name="history_adherence_title">नियमितता सारांश</string>
+    <string name="history_adherence_7d">पिछले 7 दिन</string>
+    <string name="history_adherence_30d">पिछले 30 दिन</string>
+    <string name="history_adherence_streak">लगातार दिन</string>
+    <string name="history_adherence_ratio">%1$d/%2$d ली गई</string>
+    <string name="history_adherence_no_doses">कोई खुराक नहीं</string>
+    <string name="history_streak_one_day">दिन</string>
+    <string name="history_streak_days_label">दिन</string>
+
+    <!-- Notifications & Alarms -->
+    <string name="notification_channel_name">दवा अलार्म (बैकअप)</string>
+    <string name="notification_channel_desc">तय समय पर दवा लेने के अलार्म।</string>
+    <string name="notification_channel_alarm_name">सक्रिय दवा अलार्म</string>
+    <string name="notification_channel_alarm_desc">दवा लेने का समय होने पर बजने वाला फुल-स्क्रीन अलार्म।</string>
+    <string name="notification_channel_silent_name">शांत याद दिलाने वाली सूचना</string>
+    <string name="notification_channel_silent_desc">अलार्म बंद करने के बाद दिखने वाली शांत सूचना।</string>
+    <string name="notification_title_format">%1$s लेने का समय</string>
+    <string name="notification_repeat_title_format">दवा लेने की याद: %1$s</string>
+    <string name="notification_body_format">%1$s • तय समय %2$s</string>
+    <string name="notification_body_with_instructions_format">%1$s • %2$s • तय समय %3$s</string>
+    <string name="notification_private_title">MedSure दवा अलार्म</string>
+    <string name="notification_private_body">आपकी तय दवा लेने का समय हो गया है।</string>
+    <string name="notification_action_taken">दवा ले ली</string>
+    <string name="notification_action_snooze">थोड़ी देर बाद याद दिलाएँ</string>
+    <string name="notification_action_skip">दवा नहीं ली</string>
+    <string name="alarm_ringing_badge">दवा अलार्म</string>
+    <string name="alarm_test_badge">अलार्म जाँच</string>
+    <string name="alarm_test_medicine_name">MedSure टेस्ट अलार्म</string>
+    <string name="alarm_test_dosage">अलार्म आवाज़ और कंपन की जाँच</string>
+    <string name="alarm_test_instructions">यह फ़ोन की अलार्म वॉल्यूम पर बजता है (वाइब्रेट मोड में भी)।</string>
+    <string name="alarm_stop_test">टेस्ट अलार्म बंद करें</string>
+    <string name="alarm_silence">अलार्म की आवाज़ बंद करें</string>
+    <string name="alarm_reveal_details">दवा की जानकारी दिखाएँ</string>
+    <string name="alarm_volume_muted_warning">आपके फ़ोन की अलार्म वॉल्यूम बंद (0%) है। अलार्म सुनने के लिए इसे बढ़ाएँ।</string>
+    <string name="alarm_volume_turn_up">अलार्म वॉल्यूम बढ़ाएँ</string>
+    <string name="alarm_multiple_due_title">%1$d दवाइयों का समय</string>
+    <string name="alarm_private_multiple_body">आपकी %1$d तय दवाइयों का समय हो गया है।</string>
+    <string name="alarm_mark_all_taken">सभी दवा ले ली</string>
+    <string name="alarm_snooze_all">सभी स्थगित करें</string>
+
+    <!-- Settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_section_appearance">दिखावट</string>
+    <string name="settings_theme_label">थीम</string>
+    <string name="theme_light">हल्की (लाइट)</string>
+    <string name="theme_dark">गहरी (डार्क)</string>
+    <string name="theme_system">फ़ोन के अनुसार</string>
+
+    <string name="settings_section_language">भाषा</string>
+    <string name="settings_language_label">ऐप की भाषा</string>
+
+    <string name="settings_section_notifications">अलार्म और सूचनाएँ</string>
+    <string name="settings_notif_permission_label">सूचना अनुमति</string>
+    <string name="settings_exact_alarm_label">सटीक अलार्म अनुमति</string>
+    <string name="settings_fullscreen_alarm_label">फुल-स्क्रीन अलार्म स्क्रीन</string>
+    <string name="settings_fullscreen_alarm_status_fallback">केवल बैनर — लॉक-स्क्रीन अलार्म के लिए अनुमति दें</string>
+    <string name="settings_fullscreen_alarm_open_settings">सेटिंग्स खोलें</string>
+    <string name="settings_test_alarm_button">अलार्म की आवाज़ और स्क्रीन जाँचें</string>
+    <string name="settings_test_alarm_desc">फ़ोन की अलार्म वॉल्यूम पर बजता है (वाइब्रेट मोड में भी)।</string>
+    <string name="settings_notif_disclaimer">एंड्रॉइड की बैटरी बचत सेटिंग या ऐप को फ़ोर्स-स्टॉप करने पर दवा की याद देर से आ सकती है या रुक सकती है। सिस्टम पाबंदी होने पर MedSure समय की गारंटी नहीं दे सकता।</string>
+    <string name="settings_repeat_mode_label">याद दोहराने का तरीका</string>
+    <string name="repeat_mode_once">केवल एक बार याद दिलाएँ</string>
+    <string name="repeat_mode_once_desc">तय समय पर केवल एक सूचना भेजी जाएगी।</string>
+    <string name="repeat_mode_repeat">जवाब मिलने तक दोहराएँ</string>
+    <string name="repeat_mode_repeat_desc">जब तक दवा ले ली, नहीं ली न चुना जाए या समय समाप्त न हो, तब तक फिर याद दिलाया जाएगा।</string>
+    <string name="settings_repeat_interval_label">दोहराने का अंतराल</string>
+    <string name="minutes_format">%1$d मिनट</string>
+    <string name="settings_sound_label">अलार्म की आवाज़</string>
+    <string name="settings_vibration_label">अलार्म का कंपन</string>
+    <string name="settings_alarm_tone_label">अलार्म टोन</string>
+    <string name="settings_alarm_tone_builtin">MedSure टोन (इन-बिल्ट)</string>
+    <string name="settings_alarm_tone_builtin_desc">MedSure के साथ शामिल स्पष्ट अलार्म ध्वनि।</string>
+    <string name="settings_alarm_tone_device">फ़ोन की अलार्म टोन</string>
+    <string name="settings_alarm_tone_device_desc">अपने फ़ोन से कोई अलार्म रिंगटोन चुनें।</string>
+    <string name="settings_alarm_tone_device_selected">कस्टम फ़ोन टोन चुनी गई (बदलने के लिए टैप करें)</string>
+    <string name="settings_alarm_tone_picker_title">अलार्म टोन चुनें</string>
+    <string name="settings_alarm_tone_picker_unavailable">इस फ़ोन पर अलार्म टोन चयन उपलब्ध नहीं है।</string>
+    <string name="settings_privacy_notif_label">लॉक स्क्रीन गोपनीयता</string>
+    <string name="notif_privacy_show">दवा का नाम और खुराक दिखाएँ</string>
+    <string name="notif_privacy_hide">लॉक स्क्रीन पर दवा की जानकारी छिपाएँ</string>
+
+    <string name="settings_section_preferences">प्राथमिकताएँ</string>
+    <string name="settings_snooze_duration_label">स्थगित करने का समय (स्नूज़)</string>
+    <string name="snooze_custom">अपना समय चुनें</string>
+    <string name="snooze_custom_dialog_title">स्थगित करने का समय लिखें</string>
+    <string name="snooze_custom_hint">मिनट लिखें (1–180)</string>
+    <string name="snooze_custom_invalid">कृपया 1 से 180 मिनट के बीच सही संख्या लिखें।</string>
+    <string name="settings_time_format_label">समय का प्रारूप</string>
+    <string name="time_format_12h">12 घंटे (जैसे 8:00 AM)</string>
+    <string name="time_format_24h">24 घंटे (जैसे 08:00)</string>
+
+    <string name="settings_section_data">डेटा प्रबंधन</string>
+    <string name="settings_export_backup">डेटा का बैकअप लें</string>
+    <string name="settings_export_backup_desc">अपनी दवाइयाँ, समय, इतिहास और सेटिंग्स को JSON फ़ाइल में सहेजें।</string>
+    <string name="settings_restore_backup">डेटा पुनर्स्थापित करें</string>
+    <string name="settings_restore_backup_desc">पहले सहेजी गई MedSure JSON बैकअप फ़ाइल से डेटा वापस लाएँ।</string>
+    <string name="settings_clear_data">सारा डेटा हटाएँ</string>
+    <string name="settings_clear_data_desc">इस फ़ोन से सभी दवाइयाँ, समय और इतिहास स्थायी रूप से हटा दें।</string>
+
+    <string name="settings_section_info">गोपनीयता और जानकारी</string>
+    <string name="settings_privacy_title">गोपनीयता जानकारी</string>
+    <string name="settings_privacy_subtitle">केवल फ़ोन में सुरक्षित डेटा, अनुमतियाँ और बैकअप विवरण</string>
+    <string name="settings_about_title">MedSure के बारे में</string>
+    <string name="settings_about_subtitle">संस्करण, अस्वीकरण, ओपन-सोर्स श्रेय और Kinetrexa</string>
+
+    <!-- Backup & Restore Dialogs & Feedback -->
+    <string name="backup_export_notice_title">बैकअप गोपनीयता सूचना</string>
+    <string name="backup_export_notice_body">बैकअप JSON फ़ाइल में आपकी दवाइयों के नाम, खुराक, समय और इतिहास सादे पाठ में होते हैं। इस फ़ाइल को सुरक्षित स्थान पर रखें।</string>
+    <string name="backup_export_proceed">सहेजने की जगह चुनें</string>
+    <string name="backup_export_success">बैकअप सफलतापूर्वक सहेजा गया।</string>
+    <string name="backup_export_error">बैकअप फ़ाइल सहेजी नहीं जा सकी।</string>
+
+    <string name="backup_restore_summary_title">बैकअप पुनर्स्थापना सारांश</string>
+    <string name="backup_restore_summary_body">बैकअप की तारीख: %1$s\nदवाइयाँ: %2$d\nसमय-सारिणी: %3$d\nइतिहास रिकॉर्ड: %4$d</string>
+    <string name="backup_restore_mode_merge">मौजूदा डेटा में जोड़ें</string>
+    <string name="backup_restore_mode_merge_desc">आपकी मौजूदा दवाइयाँ और इतिहास सुरक्षित रहेंगे और बैकअप की जानकारी जुड़ जाएगी।</string>
+    <string name="backup_restore_mode_replace">मौजूदा डेटा बदलें</string>
+    <string name="backup_restore_mode_replace_desc">फ़ोन का मौजूदा डेटा हटाकर केवल बैकअप फ़ाइल का डेटा रखा जाएगा।</string>
+    <string name="backup_restore_confirm_title">पुनर्स्थापना की पुष्टि करें</string>
+    <string name="backup_restore_confirm_merge">क्या बैकअप का डेटा मौजूदा MedSure डेटा में जोड़कर रिमाइंडर दोबारा तय करें?</string>
+    <string name="backup_restore_confirm_replace">इससे इस फ़ोन की सभी मौजूदा दवाइयाँ, समय और इतिहास स्थायी रूप से बदल जाएंगे। क्या आप जारी रखना चाहते हैं?</string>
+    <string name="backup_restore_success">बैकअप सफलतापूर्वक वापस आ गया और रिमाइंडर तय हो गए।</string>
+    <string name="backup_error_invalid_format">चुनी गई फ़ाइल सही MedSure बैकअप फ़ाइल नहीं है।</string>
+    <string name="backup_error_unsupported_version">इस बैकअप फ़ाइल का संस्करण समर्थित नहीं है।</string>
+    <string name="backup_error_corrupted">बैकअप फ़ाइल खराब है या आवश्यक जानकारी अधूरी है।</string>
+    <string name="backup_error_read">चुनी गई फ़ाइल पढ़ी नहीं जा सकी।</string>
+
+    <string name="dialog_clear_data_title">क्या सारा डेटा हटाएँ?</string>
+    <string name="dialog_clear_data_message">इस फ़ोन से सभी दवाइयाँ, रिमाइंडर समय और इतिहास स्थायी रूप से हट जाएंगे। सभी तय अलार्म रद्द हो जाएंगे। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="clear_data_success">सारा स्थानीय डेटा हटा दिया गया है।</string>
+
+    <!-- Privacy Screen -->
+    <string name="privacy_heading">आपका डेटा केवल आपके फ़ोन में रहता है</string>
+    <string name="privacy_point_local_title">100% स्थानीय भंडारण</string>
+    <string name="privacy_point_local_body">दवाइयों के नाम, खुराक, समय, इतिहास और सेटिंग्स केवल आपके फ़ोन के निजी डेटाबेस में सुरक्षित रहते हैं।</string>
+    <string name="privacy_point_no_account_title">कोई खाता या क्लाउड सिंक नहीं</string>
+    <string name="privacy_point_no_account_body">MedSure को लॉगिन या इंटरनेट की ज़रूरत नहीं है और यह आपकी कोई भी जानकारी किसी बाहरी सर्वर पर नहीं भेजता।</string>
+    <string name="privacy_point_no_ads_title">कोई विज्ञापन या ट्रैकिंग नहीं</string>
+    <string name="privacy_point_no_ads_body">संस्करण 1.0 में कोई विज्ञापन, कोई एनालिटिक्स ट्रैकर नहीं है और आपका डेटा कभी बेचा या साझा नहीं किया जाता।</string>
+    <string name="privacy_point_backups_title">मैनुअल बैकअप फ़ाइलें</string>
+    <string name="privacy_point_backups_body">बैकअप लेने पर MedSure आपके चुने स्थान पर एक बिना एन्क्रिप्शन वाली JSON फ़ाइल बनाता है। उसकी सुरक्षा और साझा करना आपके नियंत्रण में है।</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_app_logo">MedSure लोगो</string>
+    <string name="cd_back">वापस जाएँ</string>
+    <string name="cd_add_medicine">नई दवा जोड़ें</string>
+    <string name="cd_remove_time">समय हटाएँ</string>
+    <string name="cd_clear_search">खोज साफ़ करें</string>
+    <string name="cd_open_history">दवाइयों का इतिहास खोलें</string>
+    <string name="cd_medicine_form">दवा का प्रकार चिह्न</string>
+</resources>

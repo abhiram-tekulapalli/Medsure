@@ -1,0 +1,1499 @@
+# MASTER BUILD PROMPT — MEDSURE
+## Native Android Medicine Reminder & Tracking Application
+
+You are a senior Android application architect, Kotlin developer, Jetpack Compose UI/UX engineer, database engineer and software quality specialist.
+
+Your task is to design, develop and deliver a complete, functional, production-oriented native Android application named **MedSure**.
+
+Do not build a web application, React application, PWA or WebView wrapper. Build a genuine native Android application.
+
+This is not a UI-only prototype. All core features must have functional implementations, persistent storage, proper navigation, real notifications, working medicine schedules and tested interactions.
+
+Do not replace actual functionality with mock data, static screens, fake buttons or placeholder interactions.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+**Application name:** MedSure
+
+**Category:** Health and productivity / Medicine reminders
+
+**Platform:** Android
+
+**Release target:** Google Play Store
+
+**Initial version:** 1.0.0
+
+**Primary purpose:**
+
+MedSure is a simple, reliable, lightweight and accessible medicine reminder and adherence tracking application.
+
+It allows users to:
+- Add their own medicines.
+- Enter their own dosage instructions.
+- Configure flexible reminder schedules.
+- Receive medicine reminders.
+- Mark medicines as taken, skipped or missed.
+- Review their medicine-taking history.
+- Manage all their information locally.
+- Back up and restore their data manually.
+
+MedSure is strictly a reminder and tracking application.
+
+### Important medical boundaries
+
+MedSure MUST NOT:
+- Recommend medicines.
+- Prescribe medicines.
+- Recommend or calculate dosages.
+- Suggest changing a medicine or dosage.
+- Diagnose medical conditions.
+- Recommend treatment.
+- Interpret symptoms.
+- Generate medical advice.
+
+Users independently enter their medicines and the instructions they have received from their healthcare professionals.
+
+The application must preserve their entered dosage and instructions exactly as entered.
+
+MedSure only reminds users about the schedules they configure.
+
+Include an appropriate disclaimer in the About or Privacy section:
+
+"MedSure is a medicine reminder and tracking application. It does not provide medical advice, prescribe medicines or recommend dosage changes. Users are responsible for entering and following their own healthcare instructions."
+
+---
+
+# 2. TECHNOLOGY STACK
+
+Use the following architecture and technologies.
+
+| Component | Technology |
+|---|---|
+| Programming language | Kotlin |
+| UI framework | Jetpack Compose |
+| Design system | Material 3 |
+| Architecture | MVVM |
+| Navigation | Navigation Compose |
+| Database | Room / SQLite |
+| Preferences | Jetpack DataStore |
+| Asynchronous operations | Kotlin Coroutines and Flow |
+| Reminder scheduling | Android AlarmManager |
+| Notifications | Android Notification APIs |
+| Background processing | WorkManager where appropriate |
+| Dependency injection | Lightweight manual dependency injection |
+| Build system | Gradle |
+| Testing | JUnit and Android instrumentation tests |
+
+### Android compatibility
+
+- Use minSdk 26 or a newer version only when technically necessary.
+- Use the latest stable compileSdk and a Play Store compliant targetSdk supported by the development environment.
+- Do not use preview Android SDKs.
+- Support the Android versions and APIs compatible with the chosen minSdk.
+- Handle Android runtime permissions correctly.
+
+Do not unnecessarily introduce Firebase, Supabase, cloud databases, authentication services, analytics SDKs or other heavyweight dependencies.
+
+The application must function entirely offline.
+
+---
+
+# 3. DESIGN PHILOSOPHY
+
+The most important design requirement is simplicity.
+
+Build MedSure around these principles:
+
+1. Minimal interface.
+2. Fast application startup.
+3. Smooth transitions.
+4. Easy navigation.
+5. Large readable text.
+6. Accessible touch targets.
+7. Clear information hierarchy.
+8. No unnecessary screens.
+9. No complicated configuration.
+10. Excellent performance on ordinary Android smartphones.
+
+### Visual direction
+
+Create a modern, calm, trustworthy and minimal design.
+
+Use:
+- Clean surfaces.
+- Subtle elevation.
+- Rounded cards with restrained corner radii.
+- Consistent spacing.
+- Simple icons.
+- Clear typography.
+- A restrained green/teal brand accent.
+- Neutral backgrounds.
+- High-contrast text.
+
+Avoid:
+- Excessive gradients.
+- Flashy animations.
+- Too many colours.
+- Excessive card nesting.
+- Unnecessary illustrations.
+- Crowded dashboards.
+- Decorative elements that reduce usability.
+
+Use Material 3 components appropriately, but customize them to create a distinct MedSure identity.
+
+Respect Android accessibility settings and font scaling.
+
+Provide minimum 48dp interactive touch targets where appropriate.
+
+Ensure the interface remains usable on small screens and when larger system fonts are enabled.
+
+Use subtle animations only when they improve usability.
+
+Avoid expensive animation libraries.
+
+---
+
+# 4. APPLICATION LAUNCH EXPERIENCE
+
+Create a polished launch experience.
+
+### App branding
+
+Display:
+- MedSure logo.
+- Application name.
+- A short tagline: "Medicine reminders, made simple."
+- Open-source attribution.
+- Author attribution and author link.
+- Acknowledgement: "Thanks to Kinetrexa for supporting and publishing MedSure."
+
+Use configurable placeholders for the author's display name and links. Never invent author or publisher URLs.
+
+The credits must also appear in the Settings/About section.
+
+Use Android's native SplashScreen API where appropriate. Do not introduce artificial launch delays.
+
+On first installation, proceed to the language selection screen.
+
+On subsequent launches, use a short native splash and open the main dashboard directly.
+
+---
+
+# 5. FIRST-LAUNCH LANGUAGE SELECTION
+
+MedSure's initial release must support two languages:
+
+1. English
+2. Hindi (हिन्दी)
+
+On the first launch, display a clean language selection screen.
+
+Heading:
+
+"Choose your language"
+
+"अपनी भाषा चुनें"
+
+Provide two clearly distinguishable options:
+
+**English**
+
+**हिन्दी**
+
+After the user selects a language and continues, save the selection locally and open the application in that language.
+
+Do not ask the user to choose a language again on subsequent launches.
+
+Allow users to change their language at any time through Settings.
+
+### Complete Hindi localization is mandatory
+
+This must not be a partial translation.
+
+Every application-controlled text element must be translated into natural, simple and grammatically correct Hindi.
+
+Include:
+- Navigation labels.
+- Dashboard headings.
+- Medicine forms.
+- Medicine details.
+- Schedule descriptions.
+- Reminder notifications.
+- Notification action buttons.
+- Confirmation dialogs.
+- Settings.
+- Preferences.
+- History.
+- Calendar labels.
+- Empty states.
+- Validation errors.
+- Success messages.
+- Permission explanations.
+- Backup and restore screens.
+- Privacy information.
+- About section.
+- Credits.
+- Accessibility descriptions.
+
+Use localized Android string resources. Do not hardcode visible text throughout Composable functions.
+
+Maintain complete English and Hindi resource parity.
+
+Suggested resource structure:
+
+- `res/values/strings.xml`
+- `res/values-hi/strings.xml`
+
+Use consistent translation keys.
+
+### Hindi translation quality
+
+The Hindi should be simple, natural, respectful and appropriate for Indian users, especially elderly people.
+
+Avoid awkward literal translations, overly technical vocabulary, inconsistent terminology and machine-translated sounding sentences.
+
+Use familiar expressions.
+
+Examples:
+
+| English | Hindi |
+|---|---|
+| Today's Medicines | आज की दवाइयाँ |
+| Add Medicine | दवा जोड़ें |
+| Medicine Name | दवा का नाम |
+| Reminder | दवा लेने की याद |
+| Taken | दवा ले ली |
+| Skipped | दवा नहीं ली |
+| Missed | दवा लेना छूट गया |
+| Snooze | थोड़ी देर बाद याद दिलाएँ |
+| Medicine History | दवाइयों का इतिहास |
+| Settings | सेटिंग्स |
+| Preferences | प्राथमिकताएँ |
+| Backup Data | डेटा का बैकअप लें |
+| Restore Data | डेटा पुनर्स्थापित करें |
+| Save | सहेजें |
+| Cancel | रद्द करें |
+| Delete | हटाएँ |
+| Confirm | पुष्टि करें |
+
+Treat these as a terminology starting point, not an excuse to skip translation review.
+
+Use native Hindi language conventions and ensure every visible string is reviewed for grammar, clarity and consistency before release.
+
+### Switching languages
+
+In Settings → Preferences, provide a language selection option.
+
+When a user selects Hindi while the interface is in English, display a bilingual confirmation dialog.
+
+Title:
+
+"Change application language? / ऐप की भाषा बदलें?"
+
+Message:
+
+"The entire application will switch to Hindi, including menus, reminders and settings."
+
+"पूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।"
+
+Buttons:
+
+"Cancel / रद्द करें"
+
+"OK / ठीक है"
+
+When OK is selected, change the entire interface to Hindi immediately.
+
+Implement the same principle when switching back to English.
+
+Do not require an application restart.
+
+The selected language must persist after closing and reopening the app.
+
+Localize notification content and notification action labels as well.
+
+Do not translate, modify or rewrite medicine names, user-entered dosage text or personal instructions when changing the interface language.
+
+System-owned Android permission screens and external system interfaces may follow the device's language rather than MedSure's selected language. Explain permissions in the chosen application language before opening them.
+
+---
+
+# 6. MAIN APPLICATION NAVIGATION
+
+Use a simple three-destination bottom navigation bar.
+
+The three destinations are:
+
+1. Today
+2. Medicines
+3. Settings
+
+Use appropriate Material icons with readable labels.
+
+### TODAY
+
+This is the main dashboard and the first screen users see after onboarding.
+
+Show:
+- Greeting or neutral welcome message.
+- Current date.
+- Today's medicine summary.
+- Number of scheduled doses.
+- Number taken.
+- Number pending.
+- Number skipped or missed where applicable.
+- Today's scheduled medicine list.
+- A clear Add Medicine action.
+
+Each medicine reminder card should display:
+
+- Medicine name.
+- User-entered dosage.
+- Scheduled time.
+- Frequency or brief schedule information.
+- Reminder status.
+- Appropriate action.
+
+Use straightforward status indicators.
+
+Suggested statuses:
+- Upcoming.
+- Due.
+- Taken.
+- Skipped.
+- Missed.
+
+Do not show meaningless statistics or fake numbers.
+
+Empty state:
+
+When there are no medicines, show a friendly message:
+
+"No medicines added yet."
+
+"अभी तक कोई दवा नहीं जोड़ी गई है।"
+
+Provide a prominent Add Medicine button.
+
+### MEDICINES
+
+Display the complete list of medicines saved by the user.
+
+Features:
+- Add medicine.
+- View medicine details.
+- Edit medicine.
+- Delete medicine.
+- View active and archived medicines if archiving is implemented.
+- Search medicines when the number of records becomes large.
+
+Each item should have a clean, compact presentation.
+
+Do not overcrowd the screen.
+
+### SETTINGS
+
+Settings must contain all application configuration, privacy and information pages described later.
+
+---
+
+# 7. MEDICINE MANAGEMENT
+
+This is one of the core modules.
+
+Implement fully functional medicine creation, editing, viewing and deletion.
+
+### Add Medicine form
+
+Include the following fields:
+
+**1. Medicine name**
+
+Required text field.
+
+**2. Dosage**
+
+User-entered text.
+
+Examples:
+- 1 tablet
+- 2 tablets
+- 5 ml
+- 1 capsule
+- 10 drops
+
+These are examples only.
+
+Do not calculate or recommend quantities.
+
+Preserve the text entered by the user.
+
+**3. Medicine form (optional)**
+
+Possible selections:
+- Tablet.
+- Capsule.
+- Syrup.
+- Drops.
+- Injection.
+- Other.
+
+This field is informational only.
+
+**4. Additional instructions (optional)**
+
+Allow users to enter their own instructions.
+
+Examples:
+- Before food.
+- After food.
+- As instructed by doctor.
+
+Do not automatically generate or infer these instructions.
+
+**5. Start date**
+
+Allow selection of the medication start date.
+
+**6. End date (optional)**
+
+Allow users to set an end date or configure an ongoing schedule.
+
+Validate start and end dates.
+
+**7. Reminder schedule**
+
+Allow flexible scheduling as described in the next section.
+
+### Form behaviour
+
+- Validate required fields.
+- Provide clear localized errors.
+- Disable accidental duplicate submissions.
+- Preserve entered form data when reasonable.
+- Save data to Room.
+- Update the reminder engine after successful saving.
+- Display a success message in the selected language.
+
+When a medicine is edited, update relevant scheduled reminders and cancel obsolete alarms.
+
+When a medicine is deleted, cancel its future alarms and notifications while preserving historical dose records.
+
+Deleting a medicine must require confirmation.
+
+Never silently discard historical information.
+
+---
+
+# 8. FLEXIBLE MEDICINE SCHEDULING ENGINE
+
+This is one of the most important features.
+
+Users must be able to create different kinds of schedules.
+
+Support the following schedule types.
+
+### A. Once daily
+
+Example: 8:00 AM.
+
+User selects one reminder time.
+
+### B. Multiple times per day
+
+Example:
+- 8:00 AM
+- 2:00 PM
+- 9:00 PM
+
+Allow users to add and remove times.
+
+### C. Selected days of the week
+
+Allow selection of:
+- Monday.
+- Tuesday.
+- Wednesday.
+- Thursday.
+- Friday.
+- Saturday.
+- Sunday.
+
+Users can select any combination.
+
+### D. Interval-based reminders
+
+Allow reminders every configured number of hours.
+
+For example:
+- Every 4 hours.
+- Every 6 hours.
+- Every 8 hours.
+- Custom interval.
+
+Allow a start time and an optional daily end boundary.
+
+Generate occurrences from the user's selected interval. Do not assume or recommend an interval.
+
+Avoid generating reminders outside the user's configured schedule window.
+
+### E. One-time reminder
+
+Allow a user to schedule a single reminder on a specific date and time.
+
+### F. Custom schedule
+
+Allow combinations of:
+- Selected start date.
+- Optional end date.
+- Selected weekdays.
+- One or more times.
+- Custom schedule boundaries.
+
+The scheduling interface must stay easy to understand.
+
+Do not expose complex technical configuration to ordinary users.
+
+### Scheduling validation
+
+- Reject invalid schedules.
+- Prevent duplicate identical reminder times unless the user explicitly wants them.
+- Explain invalid inputs in plain language.
+- Correctly handle past dates and past times.
+- Correctly calculate future occurrences.
+- Respect the user's local time zone.
+- Handle daylight saving changes where applicable.
+- Recalculate future occurrences after changes to system date, time or time zone.
+
+Store schedule definitions independently of individual reminder events.
+
+Design a robust recurring occurrence generator that can safely regenerate future events after application updates, device restarts or schedule modifications.
+
+---
+
+# 9. REMINDER AND NOTIFICATION ENGINE
+
+This is MedSure's highest-priority technical feature.
+
+A beautiful application with unreliable reminders is a failed product.
+
+Implement genuine Android notifications using Android notification APIs and AlarmManager.
+
+Do not use periodic WorkManager jobs as the primary mechanism for precise medicine reminder times.
+
+### Alarm scheduling
+
+Use AlarmManager with appropriate RTC_WAKEUP alarms for time-based reminders.
+
+Use unique PendingIntent identities for individual reminder occurrences.
+
+Maintain a reliable scheduling repository.
+
+The implementation must:
+- Schedule upcoming reminders.
+- Cancel outdated reminders.
+- Reschedule after schedule edits.
+- Cancel reminders when medicines are deleted.
+- Prevent duplicate alarms.
+- Persist reminder occurrence state.
+- Recover from process death.
+- Restore future alarms after reboot.
+- Reschedule after Android package updates.
+- Recalculate after date or time-zone changes.
+- Recover alarms after relevant permission changes.
+
+Do not create an unrestricted repeating alarm for every medicine.
+
+Schedule the next required occurrence and generate future occurrences through a controlled scheduling engine.
+
+### Exact alarm permissions
+
+Handle Android 12 and newer exact alarm access properly.
+
+Use `SCHEDULE_EXACT_ALARM` when appropriate, with a user-facing explanation and permission flow.
+
+Check permission availability using the relevant Android APIs.
+
+Handle denied or revoked access gracefully.
+
+Never assume permission has been granted.
+
+If exact alarm access is unavailable, explain that reminder delivery may be delayed and use a documented compatible fallback without pretending that it is equally precise.
+
+Do not automatically declare `USE_EXACT_ALARM` unless the application genuinely qualifies under the current Google Play restricted-permission policy and this choice has been verified.
+
+### Notification permission
+
+Handle Android 13+ notification runtime permission.
+
+Explain why notification access is essential.
+
+Request permission at an appropriate point, preferably when the user configures their first reminder.
+
+If notification permission is denied:
+- Keep medicine information saved.
+- Explain the effect.
+- Provide a Settings shortcut where possible.
+- Never crash.
+- Never falsely show that reminders are active when notifications are blocked.
+
+### Notification content
+
+When a reminder is triggered, display:
+
+- MedSure application identity.
+- Medicine name.
+- User-entered dosage.
+- Scheduled time.
+- Clear reminder message.
+
+Use notification actions:
+
+1. Taken.
+2. Snooze.
+3. Skip.
+
+Notifications should appear appropriately on the lock screen based on Android privacy settings and the user's MedSure notification privacy preference.
+
+### Notification actions
+
+Taken:
+- Mark the corresponding occurrence as taken.
+- Save the response timestamp.
+- Cancel its pending repeat notification.
+- Update history.
+- Update the dashboard.
+
+Skip:
+- Mark the occurrence as skipped.
+- Save the timestamp.
+- Cancel its pending repeats.
+- Update history.
+
+Snooze:
+- Reschedule the same occurrence according to the configured snooze duration.
+- Preserve its identity.
+- Prevent duplicate notifications.
+- Do not mark it as taken or skipped.
+
+All notification actions must work without requiring the user to open the main application.
+
+Make actions idempotent so tapping the same action multiple times cannot create duplicate history entries or inconsistent state.
+
+### Reliable state handling
+
+Model reminder states explicitly.
+
+Suggested states:
+- SCHEDULED.
+- DUE.
+- SNOOZED.
+- TAKEN.
+- SKIPPED.
+- MISSED.
+
+Do not treat a lack of notification interaction as proof that a user has or has not physically taken a medicine.
+
+A missed status is an application tracking status, based on a clearly defined occurrence expiry/grace rule.
+
+Allow the dashboard and history to distinguish these states accurately.
+
+---
+
+# 10. REPEAT NOTIFICATION SETTINGS
+
+This feature must be configurable from Settings.
+
+Provide two modes:
+
+### Mode 1: Notify once
+
+A reminder is delivered once at its scheduled time.
+
+It will not be automatically repeated.
+
+### Mode 2: Repeat until acknowledged
+
+If the user has not responded to a pending reminder, MedSure sends another reminder after the configured repeat interval.
+
+Default repeat interval: 10 minutes.
+
+Allow sensible user-configurable repeat intervals.
+
+Stop repeating when:
+- User selects Taken.
+- User selects Skip.
+- The reminder occurrence expires and is recorded as missed according to the defined expiry rule.
+
+Do not continue repeating indefinitely after an occurrence has expired.
+
+Do not let a repeat belonging to an earlier occurrence interfere with a newer scheduled occurrence.
+
+Persist repeat state across process restarts and device reboots.
+
+Ensure repeated notifications are battery-conscious and compliant with Android alarm restrictions.
+
+When users change the repeat mode, apply the setting consistently to future and currently pending occurrences, with clearly defined behaviour.
+
+Provide bilingual and localized configuration descriptions.
+
+---
+
+# 11. SNOOZE CONFIGURATION
+
+Add a default snooze duration under Settings → Preferences or Notifications.
+
+Suggested options:
+- 5 minutes.
+- 10 minutes.
+- 15 minutes.
+- 30 minutes.
+- 60 minutes.
+- Custom supported duration.
+
+Default: 10 minutes.
+
+When Snooze is selected in a notification:
+- Use the configured duration.
+- Schedule the reminder again.
+- Preserve the original medicine occurrence.
+- Update the occurrence state.
+- Avoid duplicate reminders.
+
+Allow users to change the setting at any time.
+
+---
+
+# 12. MEDICINE HISTORY
+
+Implement a complete local medicine history.
+
+Provide a dedicated History section accessible from the Today screen.
+
+Display historical medicine occurrences.
+
+Each entry should include:
+- Medicine name.
+- Dosage snapshot.
+- Original scheduled time.
+- Actual action time, where applicable.
+- Status.
+- Relevant date.
+
+Support:
+- Taken.
+- Skipped.
+- Missed.
+
+Allow filtering by:
+- Date.
+- Medicine.
+- Status.
+
+Provide a clean chronological view.
+
+Use localized dates and times.
+
+Keep historical records even if the medicine itself is edited or deleted.
+
+A historical record must retain enough snapshot information to remain understandable after the original medicine is removed.
+
+Do not automatically invent Taken records.
+
+A Taken record must result from an explicit user action.
+
+Avoid unnecessary charts and advanced analytics in version 1.
+
+---
+
+# 13. SETTINGS AND PREFERENCES
+
+Create a well-organized Settings screen with simple sections.
+
+### A. Appearance
+
+Provide:
+- Light mode.
+- Dark mode.
+- Follow system.
+
+Apply the theme immediately.
+
+Persist the user's choice.
+
+Ensure every screen, modal, dialog, navigation component and notification-related explanatory screen supports the selected appearance.
+
+### B. Language
+
+Provide:
+- English.
+- हिन्दी.
+
+Implement the bilingual confirmation dialog and complete immediate application-wide localization.
+
+### C. Notifications
+
+Include:
+- Notification enablement information.
+- Current notification permission status.
+- Exact alarm permission status.
+- Notify once / Repeat until acknowledged.
+- Repeat interval.
+- Sound preference.
+- Vibration preference.
+- Notification privacy preference.
+
+Show helpful explanations when system permissions are disabled.
+
+Do not make unsupported claims about guaranteed notification delivery.
+
+### D. Preferences
+
+Include:
+- Default snooze duration.
+- 12-hour time format.
+- 24-hour time format.
+
+Respect the selected time format across the entire app.
+
+### E. Privacy
+
+Provide:
+- Clear explanation of local-only storage.
+- Information about which data is stored.
+- Explanation of backup file contents.
+- No account requirement.
+- No cloud synchronization.
+- No sale of user data.
+- No advertising SDKs or analytics in the initial version.
+
+### F. Data Management
+
+Provide:
+- Export backup.
+- Import backup.
+- Clear all application data.
+
+All destructive actions require confirmation.
+
+Use readable localized explanations.
+
+### G. About MedSure
+
+Include:
+- MedSure logo.
+- Version number.
+- Application description.
+- Open-source repository link.
+- Author's name.
+- Author's website or GitHub profile.
+- License information.
+- Acknowledgement to Kinetrexa.
+- Medical disclaimer.
+- Privacy information.
+
+Use configurable placeholders for author and publishing links until supplied.
+
+Do not fabricate URLs, licenses or identities.
+
+The About screen must be visually simple and consistent with the rest of the application.
+
+---
+
+# 14. OFFLINE-FIRST STORAGE
+
+MedSure must function without an internet connection.
+
+Do not require:
+- Registration.
+- Login.
+- Authentication.
+- Internet access.
+- Cloud database.
+- Remote API calls.
+- External services.
+
+Store everything locally using Room.
+
+Use DataStore for user preferences.
+
+### Suggested Room entities
+
+Design a normalized schema with appropriate relationships and indexes.
+
+Medicine entity:
+- id
+- name
+- dosageText
+- medicineForm
+- instructions
+- startDate
+- endDate
+- active
+- createdAt
+- updatedAt
+
+ScheduleRule entity:
+- id
+- medicineId
+- scheduleType
+- configuredTimes
+- selectedWeekdays
+- intervalHours
+- windowStart
+- windowEnd
+- scheduleStartDate
+- scheduleEndDate
+- timeZoneId
+- active
+
+DoseOccurrence entity:
+- id
+- medicineId
+- medicineNameSnapshot
+- dosageSnapshot
+- scheduledAt
+- status
+- actionAt
+- snoozeCount
+- repeatCount
+- expiryAt
+
+Adapt this schema where necessary.
+
+Avoid storing unnecessarily large or duplicated data.
+
+Use appropriate Room converters for date/time and complex fields.
+
+Implement database migrations.
+
+Do not lose user information when upgrading the application.
+
+Persist all medicine records and history across application restarts.
+
+---
+
+# 15. MANUAL BACKUP AND RESTORE
+
+This is a mandatory version 1 feature.
+
+The application must support manual backup and restore without using cloud services.
+
+### Export backup
+
+Under Settings → Data Management, add:
+
+"Export Backup"
+
+When selected:
+1. Prepare a backup containing the user's medicine information, schedule configurations, relevant preferences and history.
+2. Serialize the data into a documented JSON structure.
+3. Include a schema version.
+4. Use Android's Storage Access Framework to let the user choose where to save the file.
+5. Give the file a meaningful name, such as `MedSure_Backup_YYYY-MM-DD.json`.
+6. Display success or failure feedback.
+
+Export the complete supported user data.
+
+Do not expose private information through logs.
+
+Explain that the backup file contains personal medicine information and should be stored securely.
+
+### Import backup
+
+Under Settings → Data Management, add:
+
+"Restore Backup"
+
+When selected:
+1. Open Android's system document picker.
+2. Allow the user to select a MedSure JSON backup.
+3. Validate file format.
+4. Validate schema version.
+5. Validate required fields.
+6. Reject corrupted or unsupported files safely.
+7. Show the user a restore summary.
+8. Allow a clear choice between merging and replacing existing data.
+9. Ask for final confirmation.
+10. Restore transactions safely.
+11. Rebuild reminder schedules.
+12. Update the interface.
+
+Do not overwrite existing user data without permission.
+
+Do not allow partial or corrupted restores to leave the database inconsistent.
+
+Preserve historical references.
+
+Use transactions for database operations.
+
+Provide meaningful localized error messages.
+
+### Clear all data
+
+Allow complete local data deletion only after an explicit confirmation.
+
+Explain that medicines, schedules and history will be permanently removed.
+
+---
+
+# 16. ACCESSIBILITY AND ELDERLY-FRIENDLY EXPERIENCE
+
+MedSure is intended to be usable by people of different ages, including elderly users.
+
+Accessibility is a core requirement.
+
+Implement:
+- Readable typography.
+- Clear navigation labels.
+- Large buttons.
+- Comfortable spacing.
+- High contrast.
+- Screen reader support.
+- Appropriate content descriptions.
+- Accessible notification actions.
+- Understandable error messages.
+- No reliance on colour alone to communicate status.
+- Proper support for Android font scaling.
+
+Avoid tiny controls and ambiguous icons.
+
+Keep critical actions easy to understand.
+
+The Hindi interface must be especially clear and natural.
+
+Do not overload the dashboard with unnecessary data.
+
+---
+
+# 17. DATA SAFETY AND PRIVACY
+
+The application must follow privacy-by-design.
+
+- Store user data locally.
+- Do not transmit medicine information externally.
+- Do not include an unnecessary INTERNET permission.
+- Do not include advertising libraries.
+- Do not include analytics libraries.
+- Do not expose medicine data in debug logs.
+- Validate imported files.
+- Handle file access securely.
+- Use explicit confirmation before deletion.
+- Follow Android exported-component and PendingIntent security requirements.
+
+Avoid unnecessary collection of sensitive information.
+
+Provide an understandable privacy section.
+
+Any release privacy policy must accurately describe the application's actual implementation, permissions and backup behaviour.
+
+Do not claim encryption or security guarantees that have not been implemented and verified.
+
+---
+
+# 18. ANDROID LIFECYCLE AND RELIABILITY
+
+Implement robust behaviour when:
+- The user closes the app.
+- The activity is destroyed.
+- The Android process is killed.
+- The device restarts.
+- The date changes.
+- The time changes.
+- The time zone changes.
+- Exact alarm permission is granted or revoked.
+- Notification permission is denied.
+- The app is updated.
+- A medicine is edited or deleted.
+- The database is restored from a backup.
+
+Use appropriate receivers, repositories and scheduling services.
+
+Relevant system events should trigger safe recalculation of future reminder alarms.
+
+Never rely on a continuously running foreground service to keep the reminder engine alive.
+
+Be mindful of Android device manufacturers' battery restrictions.
+
+Explain any manufacturer-specific battery settings only when necessary.
+
+Do not claim that notifications are guaranteed under every Android restriction or after the user force-stops the app. Explain relevant limitations accurately.
+
+---
+
+# 19. PROJECT ARCHITECTURE AND FILE STRUCTURE
+
+Keep the code modular and maintainable.
+
+Use a structure similar to:
+
+app/
+  src/main/
+    java/com/yourcompany/medsure/
+      data/
+        database/
+        dao/
+        entities/
+        repository/
+        backup/
+
+      domain/
+        model/
+        usecase/
+        scheduler/
+        recurrence/
+
+      notifications/
+        alarm/
+        receiver/
+        actions/
+        channels/
+
+      ui/
+        navigation/
+        theme/
+        components/
+
+        onboarding/
+        dashboard/
+        medicines/
+        history/
+        settings/
+        backup/
+
+      preferences/
+      localization/
+      util/
+
+    res/
+      values/
+      values-hi/
+      drawable/
+      mipmap/
+
+Adapt this structure to best practices and the chosen package ID.
+
+Keep composables focused.
+
+Keep business logic outside UI components.
+
+Use repositories as the data access boundary.
+
+Use ViewModels for screen state.
+
+Use StateFlow and lifecycle-aware collection.
+
+Ensure UI updates automatically when Room data changes.
+
+Avoid giant source files and duplicated logic.
+
+---
+
+# 20. USER EXPERIENCE DETAILS
+
+Implement consistent:
+- Loading states.
+- Empty states.
+- Error states.
+- Confirmation dialogs.
+- Success feedback.
+- Form validation.
+- Back navigation.
+- Keyboard handling.
+- Date/time pickers.
+
+All user-visible information must support English and Hindi.
+
+Do not use placeholder text for critical functionality.
+
+Do not leave any buttons without working behaviour.
+
+When no data is available, explain why and provide the appropriate next action.
+
+The application should remain smooth when the user has many medicines and historical occurrences.
+
+Use pagination or date-range queries where necessary instead of loading unlimited history into memory.
+
+---
+
+# 21. TESTING AND QUALITY ASSURANCE
+
+Do not consider the application complete simply because the interface renders.
+
+Implement and execute meaningful tests.
+
+### Unit tests
+
+Test:
+- Schedule generation.
+- Multiple daily reminders.
+- Weekly schedules.
+- Interval schedules.
+- One-time reminders.
+- Custom date ranges.
+- Start and end date handling.
+- Invalid schedule inputs.
+- Time zone changes.
+- Daylight saving transitions.
+- Reminder occurrence state transitions.
+- Taken action.
+- Skip action.
+- Snooze action.
+- Repeat notification logic.
+- Reminder expiration.
+- Duplicate prevention.
+
+### Database tests
+
+Test:
+- Medicine creation.
+- Medicine editing.
+- Medicine deletion.
+- Historical data preservation.
+- Schedule persistence.
+- Data migration.
+- Import and export.
+- Backup merging.
+- Backup replacement.
+- Corrupted backup rejection.
+
+### Notification tests
+
+Test:
+- Notification creation.
+- Notification action handling.
+- Snooze scheduling.
+- Repeat behaviour.
+- Notification permission denial.
+- Exact alarm permission denial.
+- Duplicate notifications.
+- Alarm cancellation.
+- Reboot restoration.
+- Time changes.
+- Language changes.
+
+### UI tests
+
+Test:
+- First-launch language selection.
+- English interface.
+- Complete Hindi interface.
+- Immediate language switching.
+- Theme switching.
+- Medicine creation form.
+- Medicine editing.
+- Dashboard updates.
+- History.
+- Settings.
+- Backup and restore flows.
+
+### Performance checks
+
+Prioritize:
+- Fast startup.
+- Smooth scrolling.
+- Responsive actions.
+- Low memory consumption.
+- Low battery consumption.
+- Minimal dependency size.
+
+Fix errors rather than hiding them.
+
+Do not use mock repositories in the production application.
+
+---
+
+# 22. GOOGLE PLAY STORE READINESS
+
+Prepare the project for eventual Google Play publication.
+
+Include:
+- Correct application ID placeholder.
+- Version name and version code.
+- App launcher icon.
+- Adaptive icon.
+- Appropriate theme.
+- Release configuration.
+- Proper AndroidManifest declarations.
+- Notification permission handling.
+- Exact alarm permission handling.
+- Boot receiver configuration.
+- Privacy policy placeholder requiring the actual policy URL before publication.
+- License information.
+- Open-source attribution.
+- Release build configuration.
+
+Ensure the application requests only permissions it genuinely needs.
+
+Verify current Google Play policies before release, especially exact-alarm and notification permissions.
+
+Do not fabricate publication approval or claim that the application is automatically Play Store compliant.
+
+Prepare the project so it can produce:
+- Debug APK.
+- Release APK where appropriate.
+- Signed Android App Bundle (AAB).
+
+Never embed signing passwords or private keystore information in source code.
+
+---
+
+# 23. BRANDING AND PROJECT METADATA
+
+Use the following project identity:
+
+Application: MedSure
+
+Tagline: Medicine reminders, made simple.
+
+Author display name: [AUTHOR_DISPLAY_NAME]
+
+Author profile: [AUTHOR_GITHUB_OR_WEBSITE_URL]
+
+Repository: [GITHUB_REPOSITORY_URL]
+
+Publisher acknowledgement: Kinetrexa
+
+Publisher link: [KINETREXA_URL]
+
+License: [LICENSE_NAME]
+
+Version: 1.0.0
+
+Package/application ID: [FINAL_APPLICATION_ID]
+
+Treat these as configurable project metadata.
+
+Do not invent missing details.
+
+Use the repository, author and publisher information consistently in the About page, acknowledgement screen and relevant documentation.
+
+---
+
+# 24. STRICT DEVELOPMENT RULES
+
+Follow these rules throughout development.
+
+1. Build native Android only.
+2. Do not create a web version instead.
+3. Implement genuine functionality, not mockups.
+4. Do not add features that are outside the defined version 1 scope.
+5. Do not add login or registration.
+6. Do not add cloud synchronization.
+7. Do not add AI medical recommendations.
+8. Do not add advertisements.
+9. Do not introduce unnecessary heavy libraries.
+10. Do not duplicate reminder scheduling logic.
+11. Do not hardcode visible English or Hindi text in the UI.
+12. Do not modify user-entered medicine instructions.
+13. Do not allow a language switch to change stored medicine data.
+14. Do not silently delete historical records.
+15. Do not claim notifications are guaranteed when Android permissions are disabled.
+16. Do not leave incomplete TODO implementations for required features.
+17. Do not create fake success messages.
+18. Do not ignore compilation errors.
+19. Do not leave broken navigation paths.
+20. Prioritize reliability and maintainability over unnecessary complexity.
+
+When encountering an implementation limitation, explain it clearly and implement the safest practical alternative.
+
+---
+
+# 25. DEFINITION OF DONE
+
+MedSure v1.0 is complete only when all of the following work:
+
+- First launch language selection.
+- English interface.
+- Complete Hindi interface.
+- Instant language switching.
+- Persistent language preference.
+- Light theme.
+- Dark theme.
+- System theme.
+- Add medicine.
+- Edit medicine.
+- Delete medicine.
+- All configured schedule types.
+- Persistent local storage.
+- Genuine scheduled Android notifications.
+- Taken notification action.
+- Skip notification action.
+- Snooze notification action.
+- Configurable once/repeat notification behaviour.
+- Configurable default snooze duration.
+- Repeat state persistence.
+- Reliable future reminder rescheduling.
+- History with accurate statuses.
+- Offline functionality.
+- Manual JSON backup.
+- Manual JSON restore.
+- Merge and replace options.
+- Data deletion confirmation.
+- Settings.
+- Open-source repository details.
+- Author credits.
+- Kinetrexa acknowledgement.
+- License information.
+- Accessible interfaces.
+- No broken buttons.
+- No fake data.
+- No critical compilation errors.
+- No known critical runtime crashes.
+
+---
+
+# 26. FINAL EXECUTION INSTRUCTIONS
+
+Start by understanding the entire product specification.
+
+Develop the complete Android application.
+
+Create the required project files and implement the modules in a logical order.
+
+Prioritize this implementation sequence internally:
+
+1. Native Android project foundation.
+2. Theme and application navigation.
+3. Database and persistent storage.
+4. First-launch language selection.
+5. Complete English and Hindi localization.
+6. Medicine management.
+7. Schedule and recurrence engine.
+8. Alarm and notification engine.
+9. Notification actions and repeat configuration.
+10. Medicine history.
+11. Settings and preferences.
+12. Backup and restore.
+13. Accessibility.
+14. Testing and reliability improvements.
+15. Release readiness.
+
+This sequence is an implementation strategy, not permission to omit later modules or return an incomplete application.
+
+Do not stop after creating the dashboard.
+
+Do not deliver only the initial UI.
+
+Complete the actual application, connect every screen to its real data and functionality, run available builds and tests, and resolve the errors found.
+
+Keep the overall product minimal. Do not add unnecessary features simply because they seem impressive.
+
+When implementation is complete, provide a short development summary containing:
+
+- Features implemented.
+- Architecture and libraries used.
+- Database structure.
+- How reminder scheduling works.
+- Permissions required.
+- Tests executed and their results.
+- Any limitations that remain.
+- Steps required to generate and test the release AAB.
+
+The final objective is:
+
+**Build MedSure into a lightweight, dependable, accessible, offline-first native Android medicine reminder application that Indian users, including elderly users, can understand and use comfortably.**
+
+Reliability first. Simplicity second. Features only when genuinely necessary.

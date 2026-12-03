@@ -1,0 +1,367 @@
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">MedSure</string>
+    <string name="app_tagline">Medicine reminders, made simple.</string>
+    <string name="app_version_format">Version %1$s</string>
+    <string name="app_description">MedSure is a simple, offline-first medicine reminder and adherence tracking app designed for everyday clarity and reliability.</string>
+    <string name="acknowledgement_kinetrexa">Thanks to Kinetrexa for supporting and publishing MedSure.</string>
+    <string name="open_source_attribution">Open-source Android application</string>
+    <string name="author_label">Author</string>
+    <string name="author_placeholder">Abhiram Tekulapalli</string>
+    <string name="author_profile_label">Author Profile</string>
+    <string name="author_profile_placeholder">https://github.com/abhiram-tekulapalli</string>
+    <string name="repository_label">Source Repository</string>
+    <string name="repository_placeholder">https://github.com/abhiram-tekulapalli/Medsure</string>
+    <string name="publisher_label">Supported &amp; Published by</string>
+    <string name="publisher_name">Kinetrexa</string>
+    <string name="publisher_link_label">Publisher Link</string>
+    <string name="publisher_link_placeholder">https://kinetrexa.com</string>
+    <string name="license_label">License</string>
+    <string name="license_placeholder">MIT License</string>
+    <string name="privacy_policy_url_label">Privacy Policy</string>
+    <string name="privacy_policy_url_placeholder">https://abhiram-tekulapalli.github.io/Medsure/PRIVACY_POLICY</string>
+    <string name="medical_disclaimer_title">Medical Disclaimer</string>
+    <string name="medical_disclaimer_body">MedSure is a medicine reminder and tracking application. It does not provide medical advice, prescribe medicines or recommend dosage changes. Users are responsible for entering and following their own healthcare instructions.</string>
+
+    <!-- Onboarding / Language Selection -->
+    <string name="onboarding_heading_en">Choose your language</string>
+    <string name="onboarding_heading_hi">अपनी भाषा चुनें</string>
+    <string name="onboarding_subtitle">You can change this anytime in Settings.</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_english_subtitle">Continue in English</string>
+    <string name="language_hindi_subtitle">हिन्दी में जारी रखें</string>
+    <string name="action_continue">Continue</string>
+
+    <!-- Bilingual Language Switch Confirmation -->
+    <string name="dialog_switch_to_hindi_title">Change application language? / ऐप की भाषा बदलें?</string>
+    <string name="dialog_switch_to_hindi_message">The entire application will switch to Hindi, including menus, reminders and settings.\n\nपूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।</string>
+    <string name="dialog_switch_to_english_title">ऐप की भाषा बदलें? / Change application language?</string>
+    <string name="dialog_switch_to_english_message">पूरा ऐप अंग्रेज़ी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।\n\nThe entire application will switch to English, including menus, reminders and settings.</string>
+    <string name="dialog_bilingual_cancel">Cancel / रद्द करें</string>
+    <string name="dialog_bilingual_ok">OK / ठीक है</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_medicines">Medicines</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Greetings & Today Dashboard -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="today_title">Today\'s Medicines</string>
+    <string name="today_summary_title">Today\'s Summary</string>
+    <string name="summary_scheduled">Scheduled</string>
+    <string name="summary_taken">Taken</string>
+    <string name="summary_pending">Pending</string>
+    <string name="summary_skipped_missed">Skipped / Missed</string>
+    <string name="empty_medicines_title">No medicines added yet.</string>
+    <string name="empty_medicines_subtitle">Add your medicines and reminder schedules to keep track of every dose.</string>
+    <string name="empty_today_title">No doses scheduled for today.</string>
+    <string name="empty_today_subtitle">Your saved medicines do not have any doses scheduled on this date.</string>
+    <string name="action_add_medicine">Add Medicine</string>
+    <string name="action_view_history">Medicine History</string>
+    <string name="action_taken">Taken</string>
+    <string name="action_skip">Skip</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="action_snooze_minutes_format">Snooze %1$d min</string>
+    <string name="dose_action_recorded_at">Recorded at %1$s</string>
+    <string name="dose_snoozed_until">Snoozed until %1$s</string>
+    <string name="dose_marked_taken_feedback">Marked as taken</string>
+    <string name="dose_marked_skipped_feedback">Marked as skipped</string>
+    <string name="dose_snoozed_feedback">Snoozed for %1$d minutes</string>
+
+    <!-- Dose Statuses -->
+    <string name="status_upcoming">Upcoming</string>
+    <string name="status_due">Due</string>
+    <string name="status_snoozed">Snoozed</string>
+    <string name="status_taken">Taken</string>
+    <string name="status_skipped">Skipped</string>
+    <string name="status_missed">Missed</string>
+
+    <!-- Permission Banners & Explanations -->
+    <string name="permission_notifications_banner_title">Notifications are turned off</string>
+    <string name="permission_notifications_banner_body">Reminders cannot appear while notification access is disabled. Your medicines remain saved locally.</string>
+    <string name="permission_notifications_grant">Allow Notifications</string>
+    <string name="permission_notifications_open_settings">Open Notification Settings</string>
+    <string name="permission_exact_alarm_banner_title">Exact alarms are not allowed</string>
+    <string name="permission_exact_alarm_banner_body">Android may delay reminders to save battery. Allow exact alarms for timely reminders.</string>
+    <string name="permission_exact_alarm_open_settings">Allow Exact Alarms</string>
+    <string name="permission_status_allowed">Allowed</string>
+    <string name="permission_status_not_allowed">Not allowed</string>
+    <string name="permission_exact_status_fallback">Delayed fallback active</string>
+    <string name="permission_rationale_title">Allow Reminder Notifications</string>
+    <string name="permission_rationale_body">MedSure needs permission to show notifications so you can receive medicine reminders and mark doses as taken, snoozed or skipped.</string>
+    <string name="permission_exact_rationale_title">Allow Exact Alarms</string>
+    <string name="permission_exact_rationale_body">Allowing exact alarms helps MedSure deliver your medicine reminders on time instead of being delayed by Android power saving.</string>
+
+    <!-- Medicines List & Details -->
+    <string name="medicines_title">Medicines</string>
+    <string name="medicines_search_hint">Search medicines…</string>
+    <string name="medicines_filter_active">Active</string>
+    <string name="medicines_filter_archived">Archived</string>
+    <string name="medicines_empty_active">No active medicines.</string>
+    <string name="medicines_empty_archived">No archived medicines.</string>
+    <string name="medicines_empty_search">No medicines match your search.</string>
+    <string name="medicine_detail_title">Medicine Details</string>
+    <string name="medicine_status_active">Active</string>
+    <string name="medicine_status_archived">Archived</string>
+    <string name="medicine_section_details">Details</string>
+    <string name="medicine_section_schedule">Reminder Schedule</string>
+    <string name="medicine_section_recent_history">Recent History</string>
+    <string name="medicine_no_recent_history">No recorded doses for this medicine yet.</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_archive">Archive</string>
+    <string name="action_reactivate">Reactivate</string>
+    <string name="action_delete">Delete</string>
+    <string name="dialog_delete_medicine_title">Delete medicine?</string>
+    <string name="dialog_delete_medicine_message">Future reminders for %1$s will be cancelled. Past dose history will be kept for your records.</string>
+    <string name="medicine_deleted_feedback">Medicine deleted. Past history preserved.</string>
+    <string name="medicine_archived_feedback">Medicine archived and future reminders paused.</string>
+    <string name="medicine_reactivated_feedback">Medicine reactivated and reminders scheduled.</string>
+
+    <!-- Add / Edit Medicine Form -->
+    <string name="add_medicine_title">Add Medicine</string>
+    <string name="edit_medicine_title">Edit Medicine</string>
+    <string name="field_medicine_name">Medicine Name</string>
+    <string name="field_medicine_name_hint">e.g. Metformin, Vitamin D</string>
+    <string name="field_dosage">Dosage</string>
+    <string name="field_dosage_hint">e.g. 1 tablet, 5 ml, 10 drops</string>
+    <string name="field_dosage_helper">Enter the exact dosage instructed by your healthcare professional.</string>
+    <string name="field_medicine_form">Medicine Form (Optional)</string>
+    <string name="field_instructions">Additional Instructions (Optional)</string>
+    <string name="field_instructions_hint">e.g. After food, before sleep</string>
+    <string name="field_start_date">Start Date</string>
+    <string name="field_end_date">End Date (Optional)</string>
+    <string name="field_has_end_date">Set an end date</string>
+    <string name="field_ongoing_schedule">Ongoing (no end date)</string>
+    <string name="field_schedule_type">Schedule Type</string>
+    <string name="field_reminder_times">Reminder Times</string>
+    <string name="field_reminder_time">Reminder Time</string>
+    <string name="field_add_time">Add Time</string>
+    <string name="field_select_weekdays">Select Days of the Week</string>
+    <string name="field_interval_hours">Repeat Every (Hours)</string>
+    <string name="field_custom_interval_hours">Custom hours (1–24)</string>
+    <string name="field_window_start">First Reminder Time</string>
+    <string name="field_window_end">Daily End Time</string>
+    <string name="field_one_time_date">Reminder Date</string>
+    <string name="field_use_daily_window">Restrict to daily time window</string>
+    <string name="every_n_hours_format">Every %1$d hours</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_ok">OK</string>
+    <string name="action_close">Close</string>
+    <string name="medicine_saved_feedback">Medicine saved and reminders scheduled.</string>
+    <string name="medicine_updated_feedback">Medicine updated and reminders rescheduled.</string>
+
+    <!-- Medicine Forms -->
+    <string name="form_tablet">Tablet</string>
+    <string name="form_capsule">Capsule</string>
+    <string name="form_syrup">Syrup</string>
+    <string name="form_drops">Drops</string>
+    <string name="form_injection">Injection</string>
+    <string name="form_other">Other</string>
+
+    <!-- Schedule Types -->
+    <string name="schedule_once_daily">Once daily</string>
+    <string name="schedule_multiple_daily">Multiple times per day</string>
+    <string name="schedule_weekly_days">Selected days of the week</string>
+    <string name="schedule_interval">Interval (every X hours)</string>
+    <string name="schedule_one_time">One-time reminder</string>
+    <string name="schedule_custom">Custom schedule</string>
+
+    <!-- Schedule Summaries -->
+    <string name="schedule_summary_once_daily">Once daily at %1$s</string>
+    <string name="schedule_summary_multiple_daily">%1$d times daily: %2$s</string>
+    <string name="schedule_summary_weekly">%1$s at %2$s</string>
+    <string name="schedule_summary_interval">Every %1$d hrs (%2$s – %3$s)</string>
+    <string name="schedule_summary_one_time">Once on %1$s at %2$s</string>
+    <string name="schedule_summary_custom">Custom (%1$s): %2$s</string>
+
+    <!-- Weekdays Short -->
+    <string name="weekday_mon_short">Mon</string>
+    <string name="weekday_tue_short">Tue</string>
+    <string name="weekday_wed_short">Wed</string>
+    <string name="weekday_thu_short">Thu</string>
+    <string name="weekday_fri_short">Fri</string>
+    <string name="weekday_sat_short">Sat</string>
+    <string name="weekday_sun_short">Sun</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">Please enter the medicine name.</string>
+    <string name="error_dosage_required">Please enter the dosage instructions.</string>
+    <string name="error_end_date_before_start">End date cannot be earlier than the start date.</string>
+    <string name="error_time_required">Please add at least one reminder time.</string>
+    <string name="error_duplicate_time">This reminder time is already added.</string>
+    <string name="error_weekdays_required">Please select at least one day of the week.</string>
+    <string name="error_interval_invalid">Please enter a valid interval between 1 and 24 hours.</string>
+    <string name="error_window_invalid">Daily end time must be after the first reminder time.</string>
+    <string name="error_one_time_past">Please choose a future date and time for a one-time reminder.</string>
+    <string name="error_generic_save">Could not save the medicine. Please try again.</string>
+
+    <!-- History -->
+    <string name="history_title">Medicine History</string>
+    <string name="history_filter_all">All</string>
+    <string name="history_filter_all_medicines">All Medicines</string>
+    <string name="history_filter_all_dates">All Dates</string>
+    <string name="history_filter_last_7_days">Last 7 days</string>
+    <string name="history_filter_last_30_days">Last 30 days</string>
+    <string name="history_filter_pick_date">Pick date</string>
+    <string name="history_scheduled_at">Scheduled: %1$s</string>
+    <string name="history_action_at">Action: %1$s</string>
+    <string name="history_empty_title">No history records yet.</string>
+    <string name="history_empty_subtitle">Taken, skipped and missed doses will appear here.</string>
+    <string name="history_empty_filtered">No history entries match the selected filters.</string>
+    <string name="history_adherence_title">Adherence Overview</string>
+    <string name="history_adherence_7d">Last 7 days</string>
+    <string name="history_adherence_30d">Last 30 days</string>
+    <string name="history_adherence_streak">Streak</string>
+    <string name="history_adherence_ratio">%1$d/%2$d taken</string>
+    <string name="history_adherence_no_doses">No doses</string>
+    <string name="history_streak_one_day">day</string>
+    <string name="history_streak_days_label">days</string>
+
+    <!-- Notifications & Alarms -->
+    <string name="notification_channel_name">Medicine Alarms (Fallback)</string>
+    <string name="notification_channel_desc">Alarm alerts for your scheduled medicines.</string>
+    <string name="notification_channel_alarm_name">Active Medicine Alarm</string>
+    <string name="notification_channel_alarm_desc">Full-screen ringing alarm when it is time to take your medicine.</string>
+    <string name="notification_channel_silent_name">Missed &amp; Silenced Reminders</string>
+    <string name="notification_channel_silent_desc">Quiet reminder kept visible after an alarm is silenced.</string>
+    <string name="notification_title_format">Time for %1$s</string>
+    <string name="notification_repeat_title_format">Reminder: %1$s</string>
+    <string name="notification_body_format">%1$s • Scheduled for %2$s</string>
+    <string name="notification_body_with_instructions_format">%1$s • %2$s • Scheduled for %3$s</string>
+    <string name="notification_private_title">MedSure Medicine Alarm</string>
+    <string name="notification_private_body">You have a scheduled medicine dose due now.</string>
+    <string name="notification_action_taken">Taken</string>
+    <string name="notification_action_snooze">Snooze</string>
+    <string name="notification_action_skip">Skip</string>
+    <string name="alarm_ringing_badge">Medicine Alarm</string>
+    <string name="alarm_test_badge">Test Medicine Alarm</string>
+    <string name="alarm_test_medicine_name">MedSure Test Alarm</string>
+    <string name="alarm_test_dosage">Alarm volume &amp; vibration check</string>
+    <string name="alarm_test_instructions">Rings on your phone\'s Alarm volume even in Vibrate mode.</string>
+    <string name="alarm_stop_test">Stop Test Alarm</string>
+    <string name="alarm_silence">Silence Alarm</string>
+    <string name="alarm_reveal_details">Show medicine details</string>
+    <string name="alarm_volume_muted_warning">Your device\'s Alarm volume is muted (0%). Turn it up to hear alarms.</string>
+    <string name="alarm_volume_turn_up">Turn Up Alarm Volume</string>
+    <string name="alarm_multiple_due_title">%1$d medicines due</string>
+    <string name="alarm_private_multiple_body">You have %1$d scheduled medicine doses due now.</string>
+    <string name="alarm_mark_all_taken">Mark All Taken</string>
+    <string name="alarm_snooze_all">Snooze All</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_label">Theme</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">Follow system</string>
+
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language_label">Application Language</string>
+
+    <string name="settings_section_notifications">Alarms &amp; Notifications</string>
+    <string name="settings_notif_permission_label">Notification Permission</string>
+    <string name="settings_exact_alarm_label">Exact Alarm Permission</string>
+    <string name="settings_fullscreen_alarm_label">Full-Screen Alarm Screen</string>
+    <string name="settings_fullscreen_alarm_status_fallback">Banner only — tap to allow lock-screen alarm</string>
+    <string name="settings_fullscreen_alarm_open_settings">Open Settings</string>
+    <string name="settings_test_alarm_button">Test Alarm Sound &amp; Screen</string>
+    <string name="settings_test_alarm_desc">Rings using your Alarm volume (works even in Vibrate mode).</string>
+    <string name="settings_notif_disclaimer">Android battery optimization or force-stopping the app may delay or prevent reminders. MedSure cannot guarantee delivery when system restrictions are enabled.</string>
+    <string name="settings_repeat_mode_label">Reminder Repeat Behaviour</string>
+    <string name="repeat_mode_once">Notify once</string>
+    <string name="repeat_mode_once_desc">Send a single reminder at the scheduled time.</string>
+    <string name="repeat_mode_repeat">Repeat until acknowledged</string>
+    <string name="repeat_mode_repeat_desc">Remind again automatically until marked Taken, Skipped, or expired.</string>
+    <string name="settings_repeat_interval_label">Repeat Interval</string>
+    <string name="minutes_format">%1$d minutes</string>
+    <string name="settings_sound_label">Alarm Sound</string>
+    <string name="settings_vibration_label">Alarm Vibration</string>
+    <string name="settings_alarm_tone_label">Alarm Tone</string>
+    <string name="settings_alarm_tone_builtin">MedSure Chime (Built-in)</string>
+    <string name="settings_alarm_tone_builtin_desc">Clear harmonic alarm chime bundled inside MedSure.</string>
+    <string name="settings_alarm_tone_device">Device Alarm Tone</string>
+    <string name="settings_alarm_tone_device_desc">Choose an alarm ringtone from your phone.</string>
+    <string name="settings_alarm_tone_device_selected">Custom device tone selected (tap to change)</string>
+    <string name="settings_alarm_tone_picker_title">Choose Alarm Tone</string>
+    <string name="settings_alarm_tone_picker_unavailable">Alarm tone picker is not available on this device.</string>
+    <string name="settings_privacy_notif_label">Lock Screen Privacy</string>
+    <string name="notif_privacy_show">Show medicine name and dosage</string>
+    <string name="notif_privacy_hide">Hide medicine details on lock screen</string>
+
+    <string name="settings_section_preferences">Preferences</string>
+    <string name="settings_snooze_duration_label">Default Snooze Duration</string>
+    <string name="snooze_custom">Custom</string>
+    <string name="snooze_custom_dialog_title">Custom Snooze Duration</string>
+    <string name="snooze_custom_hint">Enter minutes (1–180)</string>
+    <string name="snooze_custom_invalid">Please enter a number between 1 and 180 minutes.</string>
+    <string name="settings_time_format_label">Time Format</string>
+    <string name="time_format_12h">12-hour (e.g. 8:00 AM)</string>
+    <string name="time_format_24h">24-hour (e.g. 08:00)</string>
+
+    <string name="settings_section_data">Data Management</string>
+    <string name="settings_export_backup">Export Backup</string>
+    <string name="settings_export_backup_desc">Save medicines, schedules, history and settings to a JSON file.</string>
+    <string name="settings_restore_backup">Restore Backup</string>
+    <string name="settings_restore_backup_desc">Import a previously exported MedSure JSON backup file.</string>
+    <string name="settings_clear_data">Clear All Application Data</string>
+    <string name="settings_clear_data_desc">Permanently delete all medicines, schedules and history from this device.</string>
+
+    <string name="settings_section_info">Privacy &amp; About</string>
+    <string name="settings_privacy_title">Privacy Information</string>
+    <string name="settings_privacy_subtitle">Local-only storage, permissions and backup details</string>
+    <string name="settings_about_title">About MedSure</string>
+    <string name="settings_about_subtitle">Version, disclaimer, open-source credits &amp; Kinetrexa</string>
+
+    <!-- Backup & Restore Dialogs & Feedback -->
+    <string name="backup_export_notice_title">Backup Privacy Notice</string>
+    <string name="backup_export_notice_body">The exported JSON file contains your personal medicine names, dosages, schedules and history in plain text. Store this file safely and only share it with people you trust.</string>
+    <string name="backup_export_proceed">Choose Save Location</string>
+    <string name="backup_export_success">Backup exported successfully.</string>
+    <string name="backup_export_error">Could not export backup file.</string>
+
+    <string name="backup_restore_summary_title">Restore Backup Summary</string>
+    <string name="backup_restore_summary_body">Backup date: %1$s\nMedicines: %2$d\nSchedules: %3$d\nHistory records: %4$d</string>
+    <string name="backup_restore_mode_merge">Merge with existing data</string>
+    <string name="backup_restore_mode_merge_desc">Keep your current medicines and history, and add items from the backup.</string>
+    <string name="backup_restore_mode_replace">Replace existing data</string>
+    <string name="backup_restore_mode_replace_desc">Delete current data on this device and restore only the backup contents.</string>
+    <string name="backup_restore_confirm_title">Confirm Restore</string>
+    <string name="backup_restore_confirm_merge">Add backup items to your existing MedSure data and rebuild reminders?</string>
+    <string name="backup_restore_confirm_replace">This will permanently replace all current medicines, schedules and history on this device. Continue?</string>
+    <string name="backup_restore_success">Backup restored and reminders rescheduled.</string>
+    <string name="backup_error_invalid_format">Selected file is not a valid MedSure backup file.</string>
+    <string name="backup_error_unsupported_version">This backup file uses an unsupported schema version.</string>
+    <string name="backup_error_corrupted">Backup file is corrupted or missing required fields.</string>
+    <string name="backup_error_read">Could not read the selected file.</string>
+
+    <string name="dialog_clear_data_title">Clear all application data?</string>
+    <string name="dialog_clear_data_message">All medicines, reminder schedules and dose history will be permanently removed from this device. All scheduled alarms will be cancelled. This action cannot be undone.</string>
+    <string name="clear_data_success">All local data has been cleared.</string>
+
+    <!-- Privacy Screen -->
+    <string name="privacy_heading">Your Data Stays on Your Device</string>
+    <string name="privacy_point_local_title">100% Local Storage</string>
+    <string name="privacy_point_local_body">All medicine names, dosage instructions, schedules, reminder history and preferences are stored locally in a private database on your phone.</string>
+    <string name="privacy_point_no_account_title">No Accounts or Cloud Sync</string>
+    <string name="privacy_point_no_account_body">MedSure does not require sign-in, does not connect to the internet, and never transmits your personal health information to any external server.</string>
+    <string name="privacy_point_no_ads_title">No Ads, No Tracking, No Data Sale</string>
+    <string name="privacy_point_no_ads_body">Version 1.0 includes no advertising SDKs, no analytics trackers, and never sells or shares your information.</string>
+    <string name="privacy_point_backups_title">Manual Backup Files</string>
+    <string name="privacy_point_backups_body">When you export a backup, MedSure creates an unencrypted JSON file at the location you choose. You control where that file is stored and who can access it.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_app_logo">MedSure logo</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_add_medicine">Add new medicine</string>
+    <string name="cd_remove_time">Remove reminder time</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_open_history">Open medicine history</string>
+    <string name="cd_medicine_form">Medicine form icon</string>
+</resources>
