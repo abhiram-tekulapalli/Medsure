@@ -1,0 +1,492 @@
+<resources>
+    <!-- App Identity -->
+    <string name="app_name">MedSure</string>
+    <string name="app_tagline">మందుల రిమైండర్లు, ఎంతో సులభంగా.</string>
+    <string name="app_version_format">వెర్షన్ %1$s</string>
+    <string name="app_description">MedSure అనేది రోజువారీ స్పష్టత మరియు నమ్మకం కోసం రూపొందించబడిన సులభమైన, ఆఫ్‌లైన్ మందుల రిమైండర్ మరియు రికార్డు ట్రాకింగ్ యాప్.</string>
+    <string name="acknowledgement_kinetrexa">MedSure కు మద్దతు ఇచ్చి ప్రచురించినందుకు Kinetrexa కు ధన్యవాదాలు.</string>
+    <string name="open_source_attribution">ఓపెన్-సోర్స్ ఆండ్రాయిడ్ అప్లికేషన్</string>
+    <string name="author_label">డెవలపర్ పేరు</string>
+    <string name="author_placeholder">Abhiram Tekulapalli</string>
+    <string name="author_profile_label">డెవలపర్ ప్రొఫైల్</string>
+    <string name="author_profile_placeholder">https://github.com/abhiram-tekulapalli</string>
+    <string name="repository_label">సోర్స్ రిపోజిటరీ</string>
+    <string name="repository_placeholder">https://github.com/abhiram-tekulapalli/Medsure</string>
+    <string name="publisher_label">మద్దతు మరియు ప్రచురణకర్త</string>
+    <string name="publisher_name">Kinetrexa</string>
+    <string name="publisher_link_label">ప్రచురణకర్త లింక్</string>
+    <string name="publisher_link_placeholder">https://kinetrexa.com</string>
+    <string name="license_label">లైసెన్స్</string>
+    <string name="license_placeholder">MIT License</string>
+    <string name="privacy_policy_url_label">గోప్యతా విధానం</string>
+    <string name="privacy_policy_url_placeholder">https://abhiram-tekulapalli.github.io/Medsure/PRIVACY_POLICY</string>
+    <string name="medical_disclaimer_title">వైద్య ప్రకటన</string>
+    <string name="medical_disclaimer_body">MedSure మందుల రిమైండర్ మరియు ట్రాకింగ్ యాప్ మాత్రమే. ఇది వైద్య సలహా ఇవ్వదు, మందులు సూచించదు లేదా మోతాదు మార్పులు సిఫార్సు చేయదు. తమ వైద్యుల సూచనలను సరిగ్గా నమోదు చేసి పాటించే బాధ్యత వినియోగదారులదే.</string>
+
+    <!-- Onboarding / Language Selection -->
+    <string name="onboarding_heading_en">Choose your language</string>
+    <string name="onboarding_heading_hi">अपनी भाषा चुनें</string>
+    <string name="onboarding_heading_te">మీ భాషను ఎంచుకోండి</string>
+    <string name="onboarding_subtitle">మీరు దీన్ని ఎప్పుడైనా సెట్టింగ్‌లలో మార్చుకోవచ్చు.</string>
+    <string name="language_english">English</string>
+    <string name="language_hindi">हिन्दी</string>
+    <string name="language_telugu">తెలుగు</string>
+    <string name="language_english_subtitle">Continue in English</string>
+    <string name="language_hindi_subtitle">हिन्दी में जारी रखें</string>
+    <string name="language_telugu_subtitle">తెలుగులో కొనసాగండి</string>
+    <string name="action_continue">కొనసాగండి</string>
+
+    <!-- Bilingual Language Switch Confirmation -->
+    <string name="dialog_switch_to_hindi_title">యాప్ భాషను మార్చాలా? / ऐप की भाषा बदलें?</string>
+    <string name="dialog_switch_to_hindi_message">మెనూలు, మందుల రిమైండర్లు మరియు సెట్టింగ్‌లతో సహా మొత్తం యాప్ హిందీలోకి మారుతుంది.\n\nपूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।</string>
+    <string name="dialog_switch_to_telugu_title">Change application language? / యాప్ భాషను మార్చాలా?</string>
+    <string name="dialog_switch_to_telugu_message">The entire application will switch to Telugu, including menus, reminders and settings.\n\nమెనూలు, మందుల రిమైండర్లు మరియు సెట్టింగ్‌లతో సహా మొత్తం యాప్ తెలుగులోకి మారుతుంది.</string>
+    <string name="dialog_switch_to_english_title">యాప్ భాషను మార్చాలా? / Change application language?</string>
+    <string name="dialog_switch_to_english_message">మెనూలు, మందుల రిమైండర్లు మరియు సెట్టింగ్‌లతో సహా మొత్తం యాప్ ఇంగ్లీషులోకి మారుతుంది.\n\nThe entire application will switch to English, including menus, reminders and settings.</string>
+    <string name="dialog_bilingual_cancel_en">రద్దు చేయండి / Cancel</string>
+    <string name="dialog_bilingual_ok_en">సరే / OK</string>
+    <string name="dialog_bilingual_cancel_hi">రద్దు చేయండి / रद्द करें</string>
+    <string name="dialog_bilingual_ok_hi">సరే / ठीक है</string>
+    <string name="dialog_bilingual_cancel_te">రద్దు చేయండి</string>
+    <string name="dialog_bilingual_ok_te">సరే</string>
+
+    <!-- Navigation -->
+    <string name="nav_today">ఈరోజు</string>
+    <string name="nav_medicines">మందులు</string>
+    <string name="nav_settings">సెట్టింగ్‌లు</string>
+
+    <!-- Greetings & Today Dashboard -->
+    <string name="greeting_morning">శుభోదయం</string>
+    <string name="greeting_afternoon">శుభ మధ్యాహ్నం</string>
+    <string name="greeting_evening">శుభ సాయంత్రం</string>
+    <string name="today_title">ఈరోజు మందులు</string>
+    <string name="today_summary_title">ఈరోజు సారాంశం</string>
+    <string name="summary_scheduled">షెడ్యూల్ చేసినవి</string>
+    <string name="summary_taken">తీసుకున్నవి</string>
+    <string name="summary_pending">మిగిలినవి</string>
+    <string name="summary_skipped_missed">వదిలినవి / తప్పినవి</string>
+    <string name="empty_medicines_title">ఇంకా మందులు జోడించబడలేదు.</string>
+    <string name="empty_medicines_subtitle">ప్రతి మోతాదును సమయానికి గుర్తుంచుకోవడానికి మీ మందులు మరియు రిమైండర్ సమయాలను జోడించండి.</string>
+    <string name="empty_today_title">ఈరోజుకు ఏ మందులు షెడ్యూల్ కాలేదు.</string>
+    <string name="empty_today_subtitle">మీరు సేవ్ చేసిన మందులకు ఈ తేదీన ఏ మోతాదులూ షెడ్యూల్ చేయబడలేదు.</string>
+    <string name="action_add_medicine">మందు జోడించండి</string>
+    <string name="action_view_history">మందుల చరిత్ర</string>
+    <string name="action_taken">తీసుకున్నాను</string>
+    <string name="action_skip">వదిలేయండి</string>
+    <string name="action_snooze">స్నూజ్</string>
+    <string name="dose_action_recorded_at">%1$s వద్ద నమోదైంది</string>
+    <string name="dose_snoozed_until">%1$s వరకు స్నూజ్ చేయబడింది</string>
+    <string name="dose_marked_taken_feedback">తీసుకున్నట్లు గుర్తించబడింది</string>
+    <string name="dose_marked_skipped_feedback">వదిలివేసినట్లు గుర్తించబడింది</string>
+    <plurals name="dose_snoozed_feedback">
+        <item quantity="one">%1$d నిమిషం స్నూజ్ చేయబడింది</item>
+        <item quantity="other">%1$d నిమిషాలు స్నూజ్ చేయబడింది</item>
+    </plurals>
+
+    <!-- Dose Statuses -->
+    <string name="status_upcoming">రాబోయేవి</string>
+    <string name="status_due">సమయం అయింది</string>
+    <string name="status_snoozed">స్నూజ్</string>
+    <string name="status_taken">తీసుకున్నారు</string>
+    <string name="status_skipped">వదిలేశారు</string>
+    <string name="status_missed">తప్పిపోయింది</string>
+
+    <!-- Permission Banners & Explanations -->
+    <string name="permission_notifications_banner_title">నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి</string>
+    <string name="permission_notifications_banner_body">నోటిఫికేషన్ అనుమతి ఆఫ్‌లో ఉన్నప్పుడు రిమైండర్లు కనిపించవు. మీ మందుల వివరాలు ఫోన్‌లోనే సురక్షితంగా ఉంటాయి.</string>
+    <string name="permission_notifications_grant">నోటిఫికేషన్లను అనుమతించండి</string>
+    <string name="permission_notifications_open_settings">నోటిఫికేషన్ సెట్టింగ్‌లు తెరవండి</string>
+    <string name="permission_exact_alarm_banner_title">ఖచ్చితమైన అలారాలకు అనుమతి లేదు</string>
+    <string name="permission_exact_alarm_banner_body">బ్యాటరీ ఆదా చేయడానికి ఆండ్రాయిడ్ రిమైండర్లను ఆలస్యం చేయవచ్చు. సమయానికి అలారాల కోసం ఖచ్చితమైన అలారాలను అనుమతించండి.</string>
+    <string name="permission_exact_alarm_open_settings">ఖచ్చితమైన అలారాలను అనుమతించండి</string>
+    <string name="permission_status_allowed">అనుమతించబడింది</string>
+    <string name="permission_status_not_allowed">అనుమతి లేదు</string>
+    <string name="permission_exact_status_fallback">ఆలస్యమయ్యే ఫాల్‌బ్యాక్ మోడ్‌లో ఉంది</string>
+    <string name="permission_rationale_title">రిమైండర్ నోటిఫికేషన్లను అనుమతించండి</string>
+    <string name="permission_rationale_body">మందుల రిమైండర్లను పొందడానికి మరియు వాటిని తీసుకున్నవి, స్నూజ్ లేదా వదిలినవిగా గుర్తించడానికి MedSure కు నోటిఫికేషన్ అనుమతి అవసరం.</string>
+    <string name="permission_exact_rationale_title">ఖచ్చితమైన అలారాలను అనుమతించండి</string>
+    <string name="permission_exact_rationale_body">ఆండ్రాయిడ్ బ్యాటరీ ఆదా వల్ల ఆలస్యం కాకుండా, మీ మందుల రిమైండర్లను సరిగ్గా సమయానికి అందించడానికి ఖచ్చితమైన అలారాల అనుమతి సహాయపడుతుంది.</string>
+
+    <!-- Medicines List & Details -->
+    <string name="medicines_title">మందులు</string>
+    <string name="medicines_search_hint">మందులను వెతకండి…</string>
+    <string name="medicines_filter_active">సక్రియం</string>
+    <string name="medicines_filter_archived">ఆర్కైవ్ చేసినవి</string>
+    <string name="medicines_empty_active">సక్రియ మందులు ఏవీ లేవు.</string>
+    <string name="medicines_empty_archived">ఆర్కైవ్ చేసిన మందులు ఏవీ లేవు.</string>
+    <string name="medicines_empty_search">మీ శోధనకు సరిపోయే మందులు ఏవీ లేవు.</string>
+    <string name="medicine_detail_title">మందు వివరాలు</string>
+    <string name="medicine_status_active">సక్రియం</string>
+    <string name="medicine_status_archived">ఆర్కైవ్ చేయబడింది</string>
+    <string name="medicine_section_details">వివరాలు</string>
+    <string name="medicine_section_schedule">రిమైండర్ షెడ్యూల్</string>
+    <string name="medicine_section_recent_history">ఇటీవలి చరిత్ర</string>
+    <string name="medicine_no_recent_history">ఈ మందుకు ఇంకా నమోదైన మోతాదులు లేవు.</string>
+    <string name="action_edit">సవరించండి</string>
+    <string name="action_archive">ఆర్కైవ్ చేయండి</string>
+    <string name="action_reactivate">మళ్లీ ప్రారంభించండి</string>
+    <string name="action_delete">తొలగించండి</string>
+    <string name="dialog_delete_medicine_title">మందును తొలగించాలా?</string>
+    <string name="dialog_delete_medicine_message">%1$s కోసం భవిష్యత్ రిమైండర్లు రద్దు చేయబడతాయి. మీ రికార్డుల కోసం గత మోతాదుల చరిత్ర భద్రంగా ఉంచబడుతుంది.</string>
+    <string name="medicine_deleted_feedback">మందు తొలగించబడింది. గత చరిత్ర భద్రంగా ఉంది.</string>
+    <string name="medicine_archived_feedback">మందు ఆర్కైవ్ చేయబడింది మరియు భవిష్యత్ రిమైండర్లు నిలిపివేయబడ్డాయి.</string>
+    <string name="medicine_reactivated_feedback">మందు మళ్లీ సక్రియం చేయబడింది మరియు రిమైండర్లు షెడ్యూల్ అయ్యాయి.</string>
+
+    <!-- Add / Edit Medicine Form -->
+    <string name="add_medicine_title">మందు జోడించండి</string>
+    <string name="edit_medicine_title">మందు సవరించండి</string>
+    <string name="field_medicine_name">మందు పేరు</string>
+    <string name="field_medicine_name_hint">ఉదా. Metformin, Vitamin D</string>
+    <string name="field_dosage">మోతాదు</string>
+    <string name="field_dosage_hint">ఉదా. 1 టాబ్లెట్, 5 ml, 10 చుక్కలు</string>
+    <string name="field_dosage_helper">మీ వైద్యుడు సూచించిన ఖచ్చితమైన మోతాదును నమోదు చేయండి.</string>
+    <string name="field_medicine_form">మందు రకం (ఐచ్ఛికం)</string>
+    <string name="field_instructions">అదనపు సూచనలు (ఐచ్ఛికం)</string>
+    <string name="field_instructions_hint">ఉదా. భోజనం తర్వాత, నిద్రకు ముందు</string>
+    <string name="field_start_date">ప్రారంభ తేదీ</string>
+    <string name="field_end_date">ముగింపు తేదీ (ఐచ్ఛికం)</string>
+    <string name="field_has_end_date">ముగింపు తేదీని సెట్ చేయండి</string>
+    <string name="field_ongoing_schedule">కొనసాగుతుంది (ముగింపు తేదీ లేదు)</string>
+    <string name="field_schedule_type">షెడ్యూల్ రకం</string>
+    <string name="field_reminder_times">రిమైండర్ సమయాలు</string>
+    <string name="field_reminder_time">రిమైండర్ సమయం</string>
+    <string name="field_add_time">సమయం జోడించండి</string>
+    <string name="field_select_weekdays">వారంలోని రోజులను ఎంచుకోండి</string>
+    <string name="field_interval_hours">ప్రతి (గంటలకు) పునరావృతం</string>
+    <string name="field_custom_interval_hours">కస్టమ్ గంటలు (1–24)</string>
+    <string name="field_window_start">మొదటి రిమైండర్ సమయం</string>
+    <string name="field_window_end">రోజువారీ ముగింపు సమయం</string>
+    <string name="field_one_time_date">రిమైండర్ తేదీ</string>
+    <string name="field_use_daily_window">రోజువారీ సమయ పరిధిని పెట్టండి</string>
+    <plurals name="every_n_hours_format">
+        <item quantity="one">ప్రతి %1$d గంటకు</item>
+        <item quantity="other">ప్రతి %1$d గంటలకు</item>
+    </plurals>
+    <string name="action_save">సేవ్ చేయండి</string>
+    <string name="action_cancel">రద్దు చేయండి</string>
+    <string name="action_confirm">నిర్ధారించండి</string>
+    <string name="action_ok">సరే</string>
+    <string name="medicine_saved_feedback">మందు సేవ్ చేయబడింది మరియు రిమైండర్లు షెడ్యూల్ అయ్యాయి.</string>
+    <string name="medicine_updated_feedback">మందు నవీకరించబడింది మరియు రిమైండర్లు మళ్లీ షెడ్యూల్ అయ్యాయి.</string>
+
+    <!-- Medicine Forms -->
+    <string name="form_tablet">టాబ్లెట్</string>
+    <string name="form_capsule">క్యాప్సూల్</string>
+    <string name="form_syrup">సిరప్</string>
+    <string name="form_drops">డ్రాప్స్</string>
+    <string name="form_injection">ఇంజెక్షన్</string>
+    <string name="form_other">ఇతర</string>
+
+    <!-- Schedule Types -->
+    <string name="schedule_once_daily">రోజుకు ఒకసారి</string>
+    <string name="schedule_multiple_daily">రోజుకు అనేకసార్లు</string>
+    <string name="schedule_weekly_days">వారంలో ఎంచుకున్న రోజులు</string>
+    <string name="schedule_interval">వ్యవధి (ప్రతి X గంటలకు)</string>
+    <string name="schedule_one_time">ఒకేసారి రిమైండర్</string>
+    <string name="schedule_custom">కస్టమ్ షెడ్యూల్</string>
+
+    <!-- Schedule Summaries -->
+    <string name="schedule_summary_once_daily">రోజుకు ఒకసారి %1$s వద్ద</string>
+    <plurals name="schedule_summary_multiple_daily">
+        <item quantity="one">రోజుకు %1$d సారి: %2$s</item>
+        <item quantity="other">రోజుకు %1$d సార్లు: %2$s</item>
+    </plurals>
+    <string name="schedule_summary_weekly">%1$s — %2$s వద్ద</string>
+    <string name="schedule_summary_interval">ప్రతి %1$d గం. (%2$s – %3$s)</string>
+    <string name="schedule_summary_one_time">%1$s న %2$s వద్ద ఒకసారి</string>
+    <string name="schedule_summary_custom">కస్టమ్ (%1$s): %2$s</string>
+
+    <!-- Weekdays Short -->
+    <string name="weekday_mon_short">సోమ</string>
+    <string name="weekday_tue_short">మంగళ</string>
+    <string name="weekday_wed_short">బుధ</string>
+    <string name="weekday_thu_short">గురు</string>
+    <string name="weekday_fri_short">శుక్ర</string>
+    <string name="weekday_sat_short">శని</string>
+    <string name="weekday_sun_short">ఆది</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">దయచేసి మందు పేరును నమోదు చేయండి.</string>
+    <string name="error_dosage_required">దయచేసి మోతాదు సూచనలను నమోదు చేయండి.</string>
+    <string name="error_end_date_before_start">ముగింపు తేదీ ప్రారంభ తేదీ కంటే ముందు ఉండకూడదు.</string>
+    <string name="error_time_required">దయచేసి కనీసం ఒక రిమైండర్ సమయాన్ని జోడించండి.</string>
+    <string name="error_duplicate_time">ఈ రిమైండర్ సమయం ఇప్పటికే జోడించబడింది.</string>
+    <string name="error_weekdays_required">దయచేసి వారంలో కనీసం ఒక రోజును ఎంచుకోండి.</string>
+    <string name="error_interval_invalid">దయచేసి 1 నుండి 24 గంటల మధ్య సరైన వ్యవధిని నమోదు చేయండి.</string>
+    <string name="error_window_invalid">రోజువారీ ముగింపు సమయం మొదటి రిమైండర్ సమయం తర్వాత ఉండాలి.</string>
+    <string name="error_one_time_past">ఒకేసారి రిమైండర్ కోసం దయచేసి భవిష్యత్ తేదీ మరియు సమయాన్ని ఎంచుకోండి.</string>
+    <string name="error_generic_save">మందును సేవ్ చేయడం సాధ్యపడలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.</string>
+
+    <!-- History -->
+    <string name="history_title">మందుల చరిత్ర</string>
+    <string name="history_filter_all">అన్నీ</string>
+    <string name="history_filter_all_medicines">అన్ని మందులు</string>
+    <string name="history_filter_all_dates">అన్ని తేదీలు</string>
+    <string name="history_filter_last_7_days">గత 7 రోజులు</string>
+    <string name="history_filter_last_30_days">గత 30 రోజులు</string>
+    <string name="history_filter_pick_date">తేదీని ఎంచుకోండి</string>
+    <string name="history_scheduled_at">షెడ్యూల్: %1$s</string>
+    <string name="history_action_at">చర్య: %1$s</string>
+    <string name="history_empty_title">ఇంకా చరిత్ర రికార్డులు ఏవీ లేవు.</string>
+    <string name="history_empty_subtitle">తీసుకున్న, వదిలివేసిన మరియు తప్పిపోయిన మోతాదులు ఇక్కడ కనిపిస్తాయి.</string>
+    <string name="history_empty_filtered">ఎంచుకున్న ఫిల్టర్లకు సరిపోయే చరిత్ర ఏదీ లేదు.</string>
+    <string name="history_adherence_title">క్రమం తప్పకుండా తీసుకున్న వివరాలు</string>
+    <string name="history_adherence_7d">గత 7 రోజులు</string>
+    <string name="history_adherence_30d">గత 30 రోజులు</string>
+    <string name="history_adherence_streak">వరుస రోజులు</string>
+    <plurals name="history_adherence_ratio">
+        <item quantity="one">%1$d/%2$d తీసుకున్నారు</item>
+        <item quantity="other">%1$d/%2$d తీసుకున్నారు</item>
+    </plurals>
+    <string name="history_adherence_no_doses">మోతాదులు లేవు</string>
+    <string name="history_streak_one_day">రోజు</string>
+    <string name="history_streak_days_label">రోజులు</string>
+
+    <!-- Notifications & Alarms -->
+    <string name="notification_channel_alarm_name">సక్రియ మందుల అలారం</string>
+    <string name="notification_channel_alarm_desc">మందు వేసుకునే సమయం అయినప్పుడు ఫుల్-స్క్రీన్ అలారం మోగుతుంది.</string>
+    <string name="notification_channel_silent_name">తప్పిపోయిన &amp; నిశ్శబ్ద రిమైండర్లు</string>
+    <string name="notification_channel_silent_desc">అలారం ఆపిన తర్వాత కూడా కనిపించే నిశ్శబ్ద రిమైండర్.</string>
+    <string name="notification_title_format">%1$s సమయం అయింది</string>
+    <string name="notification_repeat_title_format">రిమైండర్: %1$s</string>
+    <string name="notification_body_format">%1$s • %2$s కు షెడ్యూల్ చేయబడింది</string>
+    <string name="notification_body_with_instructions_format">%1$s • %2$s • %3$s కు షెడ్యూల్ చేయబడింది</string>
+    <string name="notification_private_title">MedSure మందుల అలారం</string>
+    <string name="notification_private_body">ఇప్పుడు మీ షెడ్యూల్ చేసిన మందు వేసుకునే సమయం అయింది.</string>
+    <string name="notification_action_taken">తీసుకున్నాను</string>
+    <string name="notification_action_snooze">స్నూజ్</string>
+    <string name="notification_action_skip">వదిలేయండి</string>
+    <string name="alarm_ringing_badge">మందుల అలారం</string>
+    <string name="alarm_test_badge">పరీక్ష మందుల అలారం</string>
+    <string name="alarm_test_medicine_name">MedSure పరీక్ష అలారం</string>
+    <string name="alarm_test_dosage">అలారం శబ్దం మరియు వైబ్రేషన్ పరీక్ష</string>
+    <string name="alarm_test_instructions">వైబ్రేట్ మోడ్‌లో ఉన్నా మీ ఫోన్ అలారం వాల్యూమ్‌తో మోగుతుంది.</string>
+    <string name="alarm_stop_test">పరీక్ష అలారం ఆపండి</string>
+    <string name="alarm_silence">అలారం నిశ్శబ్దం చేయండి</string>
+    <string name="alarm_reveal_details">మందు వివరాలు చూపించు</string>
+    <string name="alarm_volume_muted_warning">మీ ఫోన్ అలారం వాల్యూమ్ మ్యూట్‌లో (0%) ఉంది. అలారం వినడానికి దాన్ని పెంచండి.</string>
+    <string name="alarm_volume_turn_up">అలారం వాల్యూమ్ పెంచండి</string>
+    <plurals name="alarm_multiple_due_title">
+        <item quantity="one">%1$d మందు సమయం అయింది</item>
+        <item quantity="other">%1$d మందుల సమయం అయింది</item>
+    </plurals>
+    <plurals name="alarm_private_multiple_body">
+        <item quantity="one">ఇప్పుడు మీ %1$d షెడ్యూల్ చేసిన మందు సమయం అయింది.</item>
+        <item quantity="other">ఇప్పుడు మీ %1$d షెడ్యూల్ చేసిన మందుల సమయం అయింది.</item>
+    </plurals>
+    <string name="alarm_mark_all_taken">అన్నీ తీసుకున్నాను</string>
+    <string name="alarm_snooze_all">అన్నీ స్నూజ్ చేయండి</string>
+
+    <!-- Settings -->
+    <string name="settings_title">సెట్టింగ్‌లు</string>
+    <string name="settings_section_appearance">రూపం</string>
+    <string name="settings_theme_label">థీమ్</string>
+    <string name="theme_light">లైట్</string>
+    <string name="theme_dark">డార్క్</string>
+    <string name="theme_system">ఫోన్ ప్రకారం</string>
+
+    <string name="settings_section_language">భాష</string>
+    <string name="settings_language_label">యాప్ భాష</string>
+
+    <string name="settings_section_notifications">అలారాలు &amp; నోటిఫికేషన్లు</string>
+    <string name="settings_notif_permission_label">నోటిఫికేషన్ అనుమతి</string>
+    <string name="settings_exact_alarm_label">ఖచ్చితమైన అలారం అనుమతి</string>
+    <string name="settings_fullscreen_alarm_label">ఫుల్-స్క్రీన్ అలారం స్క్రీన్</string>
+    <string name="settings_fullscreen_alarm_status_fallback">బ్యానర్ మాత్రమే — లాక్-స్క్రీన్ అలారం అనుమతించడానికి తాకండి</string>
+    <string name="settings_fullscreen_alarm_open_settings">సెట్టింగ్‌లు తెరవండి</string>
+    <string name="settings_test_alarm_button">అలారం శబ్దం &amp; స్క్రీన్ పరీక్షించండి</string>
+    <string name="settings_test_alarm_desc">మీ ఫోన్ అలారం వాల్యూమ్‌తో మోగుతుంది (వైబ్రేట్ మోడ్‌లో కూడా పనిచేస్తుంది).</string>
+    <string name="settings_notif_disclaimer">ఆండ్రాయిడ్ బ్యాటరీ ఆప్టిమైజేషన్ లేదా యాప్‌ను ఫోర్స్-స్టాప్ చేయడం వల్ల రిమైండర్లు ఆలస్యం కావచ్చు లేదా ఆగిపోవచ్చు. సిస్టమ్ పరిమితులు ఉన్నప్పుడు MedSure సమయానికి హామీ ఇవ్వలేదు.</string>
+    <string name="settings_repeat_mode_label">రిమైండర్ పునరావృత విధానం</string>
+    <string name="repeat_mode_once">ఒకసారి మాత్రమే గుర్తుచేయి</string>
+    <string name="repeat_mode_once_desc">షెడ్యూల్ చేసిన సమయానికి ఒకే రిమైండర్ పంపబడుతుంది.</string>
+    <string name="repeat_mode_repeat">స్పందించే వరకు పునరావృతం చేయి</string>
+    <string name="repeat_mode_repeat_desc">తీసుకున్నారు, వదిలేశారు అని గుర్తించే వరకు లేదా సమయం ముగిసే వరకు మళ్లీ గుర్తుచేస్తుంది.</string>
+    <string name="settings_repeat_interval_label">పునరావృత వ్యవధి</string>
+    <plurals name="minutes_format">
+        <item quantity="one">%1$d నిమిషం</item>
+        <item quantity="other">%1$d నిమిషాలు</item>
+    </plurals>
+    <string name="settings_sound_label">అలారం శబ్దం</string>
+    <string name="settings_vibration_label">అలారం వైబ్రేషన్</string>
+    <string name="settings_alarm_tone_label">అలారం టోన్</string>
+    <string name="settings_alarm_tone_builtin">MedSure చైమ్ (ఇన్-బిల్ట్)</string>
+    <string name="settings_alarm_tone_builtin_desc">MedSure లో అంతర్నిర్మితంగా ఉన్న స్పష్టమైన అలారం శబ్దం.</string>
+    <string name="settings_alarm_tone_device">ఫోన్ అలారం టోన్</string>
+    <string name="settings_alarm_tone_device_desc">మీ ఫోన్ నుండి ఒక అలారం రింగ్‌టోన్‌ను ఎంచుకోండి.</string>
+    <string name="settings_alarm_tone_device_selected">కస్టమ్ ఫోన్ టోన్ ఎంచుకోబడింది (మార్చడానికి తాకండి)</string>
+    <string name="settings_alarm_tone_picker_title">అలారం టోన్ ఎంచుకోండి</string>
+    <string name="settings_alarm_tone_picker_unavailable">ఈ పరికరంలో అలారం టోన్ ఎంపిక అందుబాటులో లేదు.</string>
+    <string name="settings_privacy_notif_label">లాక్ స్క్రీన్ గోప్యత</string>
+    <string name="notif_privacy_show">మందు పేరు మరియు మోతాదు చూపించు</string>
+    <string name="notif_privacy_hide">లాక్ స్క్రీన్‌పై మందు వివరాలు దాచు</string>
+
+    <string name="settings_section_preferences">ప్రాధాన్యతలు</string>
+    <string name="settings_snooze_duration_label">డిఫాల్ట్ స్నూజ్ వ్యవధి</string>
+    <string name="snooze_custom">కస్టమ్</string>
+    <string name="snooze_custom_dialog_title">కస్టమ్ స్నూజ్ వ్యవధి</string>
+    <string name="snooze_custom_hint">నిమిషాలు నమోదు చేయండి (1–180)</string>
+    <string name="snooze_custom_invalid">దయచేసి 1 నుండి 180 నిమిషాల మధ్య సంఖ్యను నమోదు చేయండి.</string>
+    <string name="settings_time_format_label">సమయ ఫార్మాట్</string>
+    <string name="time_format_12h">12-గంటలు (ఉదా. 8:00 AM)</string>
+    <string name="time_format_24h">24-గంటలు (ఉదా. 08:00)</string>
+
+    <string name="settings_section_data">డేటా నిర్వహణ</string>
+    <string name="settings_export_backup">బ్యాకప్ ఎగుమతి చేయండి</string>
+    <string name="settings_export_backup_desc">మందులు, షెడ్యూల్‌లు, చరిత్ర మరియు సెట్టింగ్‌లను JSON ఫైల్‌లో సేవ్ చేయండి.</string>
+    <string name="settings_restore_backup">బ్యాకప్ పునరుద్ధరించండి</string>
+    <string name="settings_restore_backup_desc">ముందుగా సేవ్ చేసిన MedSure JSON బ్యాకప్ ఫైల్‌ను దిగుమతి చేయండి.</string>
+    <string name="settings_clear_data">మొత్తం యాప్ డేటా తొలగించండి</string>
+    <string name="settings_clear_data_desc">ఈ ఫోన్ నుండి అన్ని మందులు, షెడ్యూల్‌లు మరియు చరిత్రను శాశ్వతంగా తొలగించండి.</string>
+
+    <string name="settings_section_info">గోప్యత &amp; వివరాలు</string>
+    <string name="settings_privacy_title">గోప్యతా సమాచారం</string>
+    <string name="settings_privacy_subtitle">స్థానిక నిల్వ, అనుమతులు మరియు బ్యాకప్ వివరాలు</string>
+    <string name="settings_about_title">MedSure గురించి</string>
+    <string name="settings_about_subtitle">వెర్షన్, ప్రకటన, ఓపెన్-సోర్స్ క్రెడిట్స్ &amp; Kinetrexa</string>
+
+    <!-- Backup & Restore Dialogs & Feedback -->
+    <string name="backup_export_notice_title">బ్యాకప్ గోప్యతా సూచన</string>
+    <string name="backup_export_notice_body">ఎగుమతి చేసిన JSON ఫైల్‌లో మీ మందుల పేర్లు, మోతాదులు, షెడ్యూల్‌లు మరియు చరిత్ర సాధారణ టెక్స్ట్‌లో ఉంటాయి. ఈ ఫైల్‌ను సురక్షితంగా ఉంచండి మరియు నమ్మకమైన వారితో మాత్రమే పంచుకోండి.</string>
+    <string name="backup_export_proceed">సేవ్ చేసే స్థలాన్ని ఎంచుకోండి</string>
+    <string name="backup_export_success">బ్యాకప్ విజయవంతంగా సేవ్ చేయబడింది.</string>
+    <string name="backup_export_error">బ్యాకప్ ఫైల్‌ను ఎగుమతి చేయడం సాధ్యపడలేదు.</string>
+
+    <string name="backup_restore_summary_title">బ్యాకప్ పునరుద్ధరణ సారాంశం</string>
+    <string name="backup_restore_summary_body">బ్యాకప్ తేదీ: %1$s\nమందులు: %2$d\nషెడ్యూల్‌లు: %3$d\nచరిత్ర రికార్డులు: %4$d\nనీటి రికార్డులు: %5$d</string>
+    <string name="backup_restore_mode_merge">ఉన్న డేటాలో కలపండి</string>
+    <string name="backup_restore_mode_merge_desc">మీ ప్రస్తుత మందులు మరియు చరిత్రను ఉంచుతూ, బ్యాకప్‌లోని అంశాలను జోడించండి.</string>
+    <string name="backup_restore_mode_replace">ఉన్న డేటాను మార్చండి</string>
+    <string name="backup_restore_mode_replace_desc">ఈ ఫోన్‌లోని ప్రస్తుత డేటాను తొలగించి, బ్యాకప్ ఫైల్‌లోని డేటాను మాత్రమే పునరుద్ధరించండి.</string>
+    <string name="backup_restore_confirm_title">పునరుద్ధరణను నిర్ధారించండి</string>
+    <string name="backup_restore_confirm_merge">బ్యాకప్ అంశాలను మీ ప్రస్తుత MedSure డేటాలో కలిపి రిమైండర్లను మళ్లీ సెట్ చేయాలా?</string>
+    <string name="backup_restore_confirm_replace">ఇది ఈ ఫోన్‌లోని ప్రస్తుత మందులు, షెడ్యూల్‌లు మరియు చరిత్ర మొత్తాన్ని శాశ్వతంగా మారుస్తుంది. కొనసాగాలా?</string>
+    <string name="backup_restore_success">బ్యాకప్ పునరుద్ధరించబడింది మరియు రిమైండర్లు మళ్లీ షెడ్యూల్ అయ్యాయి.</string>
+    <string name="backup_error_invalid_format">ఎంచుకున్న ఫైల్ సరైన MedSure బ్యాకప్ ఫైల్ కాదు.</string>
+    <string name="backup_error_unsupported_version">ఈ బ్యాకప్ ఫైల్ మద్దతు లేని వెర్షన్‌ను ఉపయోగిస్తోంది.</string>
+    <string name="backup_error_corrupted">బ్యాకప్ ఫైల్ దెబ్బతింది లేదా అవసరమైన వివరాలు లేవు.</string>
+    <string name="backup_error_read">ఎంచుకున్న ఫైల్‌ను చదవడం సాధ్యపడలేదు.</string>
+
+    <string name="dialog_clear_data_title">మొత్తం యాప్ డేటా తొలగించాలా?</string>
+    <string name="dialog_clear_data_message">అన్ని మందులు, రిమైండర్ షెడ్యూల్‌లు మరియు మోతాదు చరిత్ర ఈ ఫోన్ నుండి శాశ్వతంగా తొలగించబడతాయి. అన్ని అలారాలు రద్దు చేయబడతాయి. ఈ చర్యను వెనక్కి తీసుకోలేము.</string>
+    <string name="clear_data_success">స్థానిక డేటా మొత్తం తొలగించబడింది.</string>
+
+    <!-- Privacy Screen -->
+    <string name="privacy_heading">మీ డేటా మీ ఫోన్‌లోనే సురక్షితంగా ఉంటుంది</string>
+    <string name="privacy_point_local_title">100% స్థానిక నిల్వ</string>
+    <string name="privacy_point_local_body">అన్ని మందుల పేర్లు, మోతాదు సూచనలు, షెడ్యూల్‌లు, రిమైండర్ చరిత్ర మరియు ప్రాధాన్యతలు మీ ఫోన్‌లోని ప్రైవేట్ డేటాబేస్‌లో మాత్రమే నిల్వ చేయబడతాయి.</string>
+    <string name="privacy_point_no_account_title">ఖాతాలు లేదా క్లౌడ్ సింక్ లేదు</string>
+    <string name="privacy_point_no_account_body">MedSure కు లాగిన్ అవసరం లేదు, ఇంటర్నెట్‌కు కనెక్ట్ అవ్వదు మరియు మీ వ్యక్తిగత ఆరోగ్య సమాచారాన్ని ఏ బాహ్య సర్వర్‌కు ఎప్పుడూ పంపదు.</string>
+    <string name="privacy_point_no_ads_title">ప్రకటనలు లేవు, ట్రాకింగ్ లేదు, డేటా విక్రయం లేదు</string>
+    <string name="privacy_point_no_ads_body">వెర్షన్ 1.0 లో ఎలాంటి ప్రకటన SDK లు లేదా ట్రాకర్లు లేవు మరియు మీ సమాచారాన్ని ఎప్పుడూ విక్రయించదు లేదా పంచుకోదు.</string>
+    <string name="privacy_point_backups_title">మాన్యువల్ బ్యాకప్ ఫైల్‌లు</string>
+    <string name="privacy_point_backups_body">మీరు బ్యాకప్ ఎగుమతి చేసినప్పుడు, MedSure మీరు ఎంచుకున్న చోట ఎన్‌క్రిప్ట్ చేయని JSON ఫైల్‌ను రూపొందిస్తుంది. ఆ ఫైల్ ఎక్కడ ఉండాలో మీ నియంత్రణలోనే ఉంటుంది.</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_app_logo">MedSure లోగో</string>
+    <string name="cd_back">వెనక్కి వెళ్లండి</string>
+    <string name="cd_add_medicine">కొత్త మందు జోడించండి</string>
+    <string name="cd_remove_time">రిమైండర్ సమయం తొలగించండి</string>
+    <string name="cd_clear_search">శోధనను క్లియర్ చేయండి</string>
+    <string name="cd_open_history">మందుల చరిత్ర తెరవండి</string>
+    <string name="cd_medicine_form">మందు రకం చిహ్నం</string>
+
+    <!-- Water Reminder & Hydration Tracking -->
+    <string name="nav_water">నీరు</string>
+    <string name="water_screen_title">నీరు</string>
+    <string name="water_edit_goal_action">లక్ష్యం &amp; యూనిట్</string>
+    <string name="water_channel_name">నీటి రిమైండర్లు</string>
+    <string name="water_channel_desc">నీరు తాగడానికి సున్నితమైన నోటిఫికేషన్ మరియు వైబ్రేషన్ రిమైండర్లు (అలారం కాదు).</string>
+    <string name="water_notification_title">నీరు తాగే సమయం</string>
+    <string name="water_notification_test_title">నీటి రిమైండర్ పరీక్ష</string>
+    <string name="water_notification_body_glasses">ఈరోజు %1$s / %2$s గ్లాసులు నమోదయ్యాయి</string>
+    <string name="water_notification_body_ml">ఈరోజు %1$d / %2$d ml నమోదైంది</string>
+    <string name="water_notification_action_add_glass">+1 గ్లాసు</string>
+    <string name="water_notification_action_dismiss">మూసివేయండి</string>
+
+    <string name="water_permission_banner_title">నీటి సూచనల కోసం నోటిఫికేషన్లను అనుమతించండి</string>
+    <string name="water_permission_banner_body">వైబ్రేషన్‌తో సున్నితమైన నీటి రిమైండర్లను పంపడానికి MedSure కు నోటిఫికేషన్లను ఆన్ చేయండి.</string>
+    <string name="water_daily_intake_label">ఈరోజు తాగిన నీరు</string>
+    <string name="water_progress_glasses_format">%1$s / %2$s గ్లాసులు</string>
+    <string name="water_progress_ml_format">%1$d / %2$d ml</string>
+    <string name="water_secondary_ml_format">%1$d / %2$d ml • 1 గ్లాసు = %3$d ml</string>
+    <string name="water_secondary_glasses_format">%1$s / %2$s గ్లాసులు • 1 గ్లాసు = %3$d ml</string>
+    <string name="water_goal_met_badge">లక్ష్యం పూర్తయింది</string>
+    <string name="water_percent_format">%1$d%%</string>
+    <string name="water_weekly_consistency">గత 7 రోజులు: %1$d / 7 రోజులు లక్ష్యం పూర్తయింది</string>
+
+    <string name="water_quick_add_title">త్వరగా జోడించండి</string>
+    <string name="water_quick_add_one_glass">1 గ్లాసు</string>
+    <string name="water_quick_add_two_glasses">+2 గ్లాసులు</string>
+    <string name="water_quick_add_ml">+%1$d ml</string>
+    <string name="water_quick_add_custom">కస్టమ్</string>
+
+    <string name="water_reminders_title">నీటి రిమైండర్లు</string>
+    <string name="water_reminders_gentle_subtitle">సున్నితమైన నోటిఫికేషన్ &amp; వైబ్రేషన్ మాత్రమే — అలారం కాదు</string>
+    <string name="water_mode_interval">ప్రతి X గంటలకు</string>
+    <string name="water_mode_custom_times">నిర్దిష్ట సమయాలు</string>
+    <string name="water_interval_label">రిమైండర్ వ్యవధి</string>
+    <string name="water_interval_1_hr">1 గం.</string>
+    <string name="water_interval_1_5_hrs">1.5 గం.</string>
+    <string name="water_interval_hours_format">%1$d గం.</string>
+    <string name="water_interval_minutes_format">%1$d నిమి.</string>
+    <string name="water_interval_custom">కస్టమ్</string>
+    <string name="water_active_hours_label">సక్రియ సమయాలు</string>
+    <string name="water_window_start_value">ప్రారంభం: %1$s</string>
+    <string name="water_window_end_value">ముగింపు: %1$s</string>
+    <string name="water_custom_times_label">రిమైండర్ సమయాలు</string>
+    <string name="water_custom_times_empty">నీటి నోటిఫికేషన్లు పొందడానికి కనీసం ఒక సమయాన్ని జోడించండి.</string>
+    <string name="water_remove_time_cd">నీటి రిమైండర్ సమయాన్ని తొలగించండి</string>
+    <string name="water_add_time_action">సమయం జోడించండి</string>
+    <string name="water_next_today">తదుపరి సూచన: ఈరోజు %1$s కు</string>
+    <string name="water_next_tomorrow">తదుపరి సూచన: రేపు %1$s కు</string>
+    <string name="water_send_test_notice">పరీక్ష నీటి సూచన పంపండి</string>
+
+    <string name="water_todays_log_title">ఈరోజు రికార్డు</string>
+    <plurals name="water_entries_count">
+        <item quantity="one">%1$d నమోదు</item>
+        <item quantity="other">%1$d నమోదులు</item>
+    </plurals>
+    <string name="water_log_empty_title">ఈరోజు ఇంకా నీరు నమోదు కాలేదు</string>
+    <string name="water_log_empty_subtitle">మీరు తాగిన నీటిని నమోదు చేయడానికి పైన ఉన్న బటన్‌ను నొక్కండి.</string>
+    <string name="water_log_entry_glasses_ml">%1$s గ్లాసులు (%2$d ml)</string>
+    <string name="water_delete_entry_cd">నీటి నమోదును తొలగించండి</string>
+
+    <string name="water_added_feedback">%1$d ml నీరు జోడించబడింది.</string>
+    <string name="water_removed_feedback">నీటి నమోదు తొలగించబడింది.</string>
+    <string name="water_goal_saved_feedback">రోజువారీ నీటి లక్ష్యం నవీకరించబడింది.</string>
+    <string name="water_test_notice_sent_feedback">సున్నితమైన వైబ్రేషన్‌తో పరీక్ష నీటి సూచన పంపబడింది.</string>
+    <string name="water_permission_needed_feedback">నీటి సూచనలు పొందడానికి దయచేసి నోటిఫికేషన్లను అనుమతించండి.</string>
+    <string name="water_invalid_window_feedback">ముగింపు సమయం ప్రారంభ సమయం తర్వాత ఉండాలి.</string>
+
+    <string name="water_goal_dialog_title">రోజువారీ లక్ష్యం &amp; యూనిట్</string>
+    <string name="water_unit_label">ప్రదర్శన యూనిట్</string>
+    <string name="water_unit_glasses">గ్లాసులు</string>
+    <string name="water_unit_ml">మిల్లీలీటర్లు (ml)</string>
+    <string name="water_daily_goal_glasses_label">రోజువారీ లక్ష్యం (గ్లాసులు)</string>
+    <string name="water_daily_goal_ml_label">రోజువారీ లక్ష్యం (ml)</string>
+    <plurals name="water_goal_range_glasses">
+        <item quantity="one">అనుమతించబడిన పరిధి: %1$d–%2$d గ్లాసు</item>
+        <item quantity="other">అనుమతించబడిన పరిధి: %1$d–%2$d గ్లాసులు</item>
+    </plurals>
+    <string name="water_goal_range_ml">అనుమతించబడిన పరిధి: %1$d–%2$d ml</string>
+    <string name="water_glass_size_label">1 గ్లాసు పరిమాణం</string>
+    <string name="water_ml_value">%1$d ml</string>
+
+    <string name="water_custom_add_title">కస్టమ్ నీరు జోడించండి</string>
+    <string name="water_custom_amount_glasses_label">పరిమాణం (గ్లాసులు)</string>
+    <string name="water_custom_amount_ml_label">పరిమాణం (ml)</string>
+    <string name="water_quick_presets_label">త్వరిత ఎంపికలు</string>
+    <string name="water_action_add">జోడించండి</string>
+
+    <string name="water_custom_interval_title">కస్టమ్ వ్యవధి</string>
+    <string name="water_custom_interval_minutes_label">ప్రతి (నిమిషాలకు) పునరావృతం</string>
+    <plurals name="water_custom_interval_range">
+        <item quantity="one">%1$d నుండి %2$d నిమిషం మధ్య నమోదు చేయండి</item>
+        <item quantity="other">%1$d నుండి %2$d నిమిషాల మధ్య నమోదు చేయండి</item>
+    </plurals>
+
+    <string name="water_pick_start_time">ప్రారంభ సమయాన్ని ఎంచుకోండి</string>
+    <string name="water_pick_end_time">ముగింపు సమయాన్ని ఎంచుకోండి</string>
+    <string name="water_pick_custom_time">రిమైండర్ సమయాన్ని జోడించండి</string>
+</resources>

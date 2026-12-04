@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
@@ -74,6 +75,7 @@ import com.example.domain.model.TimeFormatPreference
 import com.example.domain.model.UserPreferences
 import com.example.localization.LocalLocalizedResources
 import com.example.localization.tr
+import com.example.localization.trPlural
 import com.example.ui.components.BilingualLanguageConfirmDialog
 import com.example.ui.components.MedSureBrandMark
 import com.example.ui.components.MedSureSectionLabel
@@ -236,7 +238,10 @@ fun SettingsScreen(
                         style = MaterialTheme.typography.labelLarge,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
                         FilterChip(
                             selected = prefs.language == AppLanguage.ENGLISH,
                             onClick = {
@@ -260,6 +265,18 @@ fun SettingsScreen(
                             modifier = Modifier
                                 .height(48.dp)
                                 .testTag("settings_language_hindi")
+                        )
+                        FilterChip(
+                            selected = prefs.language == AppLanguage.TELUGU,
+                            onClick = {
+                                if (prefs.language != AppLanguage.TELUGU) {
+                                    pendingLanguageTarget = AppLanguage.TELUGU
+                                }
+                            },
+                            label = { Text(tr(R.string.language_telugu)) },
+                            modifier = Modifier
+                                .height(48.dp)
+                                .testTag("settings_language_telugu")
                         )
                     }
                 }
@@ -434,7 +451,7 @@ fun SettingsScreen(
                                 FilterChip(
                                     selected = prefs.repeatIntervalMinutes == mins,
                                     onClick = { viewModel.setRepeatIntervalMinutes(mins) },
-                                    label = { Text(tr(R.string.minutes_format, mins)) },
+                                    label = { Text(trPlural(R.plurals.minutes_format, mins, mins)) },
                                     modifier = Modifier.height(48.dp)
                                 )
                             }
@@ -490,7 +507,7 @@ fun SettingsScreen(
                                     resources.getString(R.string.settings_alarm_tone_picker_title)
                                 )
                                 val existingUri = prefs.alarmToneUri?.let {
-                                    runCatching { Uri.parse(it) }.getOrNull()
+                                    runCatching { it.toUri() }.getOrNull()
                                 }
                                 putExtra(RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, existingUri)
                             }
@@ -549,7 +566,7 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = prefs.defaultSnoozeMinutes == mins,
                                 onClick = { viewModel.setDefaultSnoozeMinutes(mins) },
-                                label = { Text(tr(R.string.minutes_format, mins)) },
+                                label = { Text(trPlural(R.plurals.minutes_format, mins, mins)) },
                                 modifier = Modifier
                                     .height(48.dp)
                                     .testTag("settings_snooze_$mins")
@@ -561,7 +578,12 @@ fun SettingsScreen(
                             label = {
                                 Text(
                                     if (isCustomSnooze) {
-                                        "${tr(R.string.snooze_custom)} (${tr(R.string.minutes_format, prefs.defaultSnoozeMinutes)})"
+                                        val minsText = trPlural(
+                                            R.plurals.minutes_format,
+                                            prefs.defaultSnoozeMinutes,
+                                            prefs.defaultSnoozeMinutes
+                                        )
+                                        "${tr(R.string.snooze_custom)} ($minsText)"
                                     } else {
                                         tr(R.string.snooze_custom)
                                     }
@@ -716,7 +738,8 @@ fun SettingsScreen(
                                 ),
                                 parsed.medicines.size,
                                 parsed.scheduleRules.size,
-                                parsed.historyCount
+                                parsed.historyCount,
+                                parsed.waterLogs.size
                             ),
                             style = MaterialTheme.typography.bodyMedium
                         )

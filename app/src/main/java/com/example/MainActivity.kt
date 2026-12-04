@@ -1,14 +1,19 @@
 package com.example
 
+import android.Manifest
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -24,16 +29,21 @@ import com.example.localization.LocaleHelper
 import com.example.notifications.alarm.AlarmRingingActivity
 import com.example.notifications.alarm.AlarmRingingService
 import com.example.ui.navigation.MedSureAppShell
+import com.example.ui.navigation.MedSureRoutes
 import com.example.ui.onboarding.LanguageOnboardingScreen
 import com.example.ui.theme.MedSureTheme
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
 
+    private var pendingTabRoute by mutableStateOf<String?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+
+        pendingTabRoute = resolveTabRouteFromIntent(intent)
 
         val container = (application as MedSureApplication).container
         var isReady = false
@@ -50,19 +60,68 @@ class MainActivity : ComponentActivity() {
             val prefs = prefsState ?: return@setContent
             MedSureRoot(
                 container = container,
-                preferences = prefs
+                preferences = prefs,
+                pendingTabRoute = pendingTabRoute,
+                onPendingTabConsumed = { pendingTabRoute = null }
             )
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        resolveTabRouteFromIntent(intent)?.let { targetRoute ->
+            pendingTabRoute = targetRoute
+        }
+    }
+
+    private fun resolveTabRouteFromIntent(intent: Intent?): String? {
+        return when (intent?.getStringExtra(EXTRA_OPEN_TAB)) {
+            TAB_WATER -> MedSureRoutes.ROUTE_WATER
+            TAB_MEDICINES -> MedSureRoutes.ROUTE_MEDICINES
+            TAB_SETTINGS -> MedSureRoutes.ROUTE_SETTINGS
+            TAB_TODAY -> MedSureRoutes.ROUTE_TODAY
+            else -> null
+        }
+    }
+
+    companion object {
+        const val EXTRA_OPEN_TAB = "extra_open_tab"
+        const val TAB_TODAY = "today"
+        const val TAB_MEDICINES = "medicines"
+        const val TAB_WATER = "water"
+        const val TAB_SETTINGS = "settings"
     }
 }
 
 @Composable
 fun MedSureRoot(
     container: AppContainer,
-    preferences: UserPreferences
+    preferences: UserPreferences,
+    pendingTabRoute: String? = null,
+    onPendingTabConsumed: () -> Unit = {}
 ) {
     val scope = rememberCoroutineScope()
     val baseContext = LocalContext.current
+    var permissionRefreshTick by remember { mutableIntStateOf(0) }
+
+    val firstLaunchNotifPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { _ ->
+        permissionRefreshTick += 1
+    }
+
+    // Prompt for POST_NOTIFICATIONS automatically on first launch on Android 13+
+    LaunchedEffect(preferences.hasPromptedNotificationPermission) {
+        if (!preferences.hasPromptedNotificationPermission) {
+            container.preferencesRepository.markNotificationPermissionPrompted()
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                !container.notificationClient.hasNotificationPermission()
+            ) {
+                firstLaunchNotifPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
 
     // If one or more scheduled medicine alarms fire while MedSure is open on screen, open the full-screen alarm UI immediately
     val activeAlarms by AlarmRingingService.activeAlarms.collectAsStateWithLifecycle()
@@ -114,14 +173,19 @@ fun MedSureRoot(
                     onContinue = { chosen ->
                         scope.launch {
                             container.preferencesRepository.completeOnboardingWithLanguage(chosen)
-                            container.notificationClient.ensureChannels(
-                                container.preferencesRepository.getSnapshot()
-                            )
+                            val updatedPrefs = container.preferencesRepository.getSnapshot()
+                            container.notificationClient.ensureChannels(updatedPrefs)
+                            container.waterNotificationManager.ensureChannel(chosen)
                         }
                     }
                 )
             } else {
-                MedSureAppShell(container = container)
+                MedSureAppShell(
+                    container = container,
+                    pendingTabRoute = pendingTabRoute,
+                    onPendingTabConsumed = onPendingTabConsumed,
+                    permissionRefreshTick = permissionRefreshTick
+                )
             }
         }
     }

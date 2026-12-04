@@ -3,6 +3,7 @@ package com.example.localization
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
@@ -15,6 +16,7 @@ object LocaleHelper {
     fun localeFor(language: AppLanguage): Locale = when (language) {
         AppLanguage.ENGLISH -> Locale.ENGLISH
         AppLanguage.HINDI -> Locale.forLanguageTag("hi")
+        AppLanguage.TELUGU -> Locale.forLanguageTag("te")
     }
 
     fun localizedContext(base: Context, language: AppLanguage): Context {
@@ -40,3 +42,8 @@ fun tr(@StringRes id: Int): String = LocalLocalizedResources.current.getString(i
 @ReadOnlyComposable
 fun tr(@StringRes id: Int, vararg formatArgs: Any): String =
     LocalLocalizedResources.current.getString(id, *formatArgs)
+
+@Composable
+@ReadOnlyComposable
+fun trPlural(@PluralsRes id: Int, quantity: Int, vararg formatArgs: Any): String =
+    LocalLocalizedResources.current.getQuantityString(id, quantity, *formatArgs)

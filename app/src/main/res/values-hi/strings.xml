@@ -6,9 +6,9 @@
     <string name="app_description">MedSure एक सरल, ऑफ़लाइन दवा रिमाइंडर और रिकॉर्ड रखने वाला ऐप है, जिसे हर दिन आसान और भरोसेमंद उपयोग के लिए बनाया गया है।</string>
     <string name="acknowledgement_kinetrexa">MedSure का समर्थन और प्रकाशन करने के लिए Kinetrexa का धन्यवाद।</string>
     <string name="open_source_attribution">ओपन-सोर्स एंड्रॉइड एप्लिकेशन</string>
-    <string name="author_label">लेखक</string>
+    <string name="author_label">डेवलपर का नाम</string>
     <string name="author_placeholder">Abhiram Tekulapalli</string>
-    <string name="author_profile_label">लेखक प्रोफ़ाइल</string>
+    <string name="author_profile_label">डेवलपर प्रोफ़ाइल</string>
     <string name="author_profile_placeholder">https://github.com/abhiram-tekulapalli</string>
     <string name="repository_label">सोर्स रिपॉज़िटरी</string>
     <string name="repository_placeholder">https://github.com/abhiram-tekulapalli/Medsure</string>
@@ -26,20 +26,29 @@
     <!-- Onboarding / Language Selection -->
     <string name="onboarding_heading_en">Choose your language</string>
     <string name="onboarding_heading_hi">अपनी भाषा चुनें</string>
+    <string name="onboarding_heading_te">మీ భాషను ఎంచుకోండి</string>
     <string name="onboarding_subtitle">आप इसे कभी भी सेटिंग्स में बदल सकते हैं।</string>
     <string name="language_english">English</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="language_telugu">తెలుగు</string>
     <string name="language_english_subtitle">Continue in English</string>
     <string name="language_hindi_subtitle">हिन्दी में जारी रखें</string>
+    <string name="language_telugu_subtitle">తెలుగులో కొనసాగండి</string>
     <string name="action_continue">आगे बढ़ें</string>
 
     <!-- Bilingual Language Switch Confirmation -->
     <string name="dialog_switch_to_hindi_title">Change application language? / ऐप की भाषा बदलें?</string>
     <string name="dialog_switch_to_hindi_message">The entire application will switch to Hindi, including menus, reminders and settings.\n\nपूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।</string>
+    <string name="dialog_switch_to_telugu_title">ऐप की भाषा बदलें? / యాప్ భాషను మార్చాలా?</string>
+    <string name="dialog_switch_to_telugu_message">पूरा ऐप तेलुगु में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।\n\nమెనూలు, మందుల రిమైండర్లు మరియు సెట్టింగ్‌లతో సహా మొత్తం యాప్ తెలుగులోకి మారుతుంది.</string>
     <string name="dialog_switch_to_english_title">ऐप की भाषा बदलें? / Change application language?</string>
     <string name="dialog_switch_to_english_message">पूरा ऐप अंग्रेज़ी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।\n\nThe entire application will switch to English, including menus, reminders and settings.</string>
-    <string name="dialog_bilingual_cancel">Cancel / रद्द करें</string>
-    <string name="dialog_bilingual_ok">OK / ठीक है</string>
+    <string name="dialog_bilingual_cancel_en">रद्द करें / Cancel</string>
+    <string name="dialog_bilingual_ok_en">ठीक है / OK</string>
+    <string name="dialog_bilingual_cancel_hi">रद्द करें</string>
+    <string name="dialog_bilingual_ok_hi">ठीक है</string>
+    <string name="dialog_bilingual_cancel_te">रद्द करें / రద్దు చేయండి</string>
+    <string name="dialog_bilingual_ok_te">ठीक है / సరే</string>
 
     <!-- Navigation -->
     <string name="nav_today">आज</string>
@@ -65,12 +74,14 @@
     <string name="action_taken">दवा ले ली</string>
     <string name="action_skip">दवा नहीं ली</string>
     <string name="action_snooze">थोड़ी देर बाद याद दिलाएँ</string>
-    <string name="action_snooze_minutes_format">%1$d मिनट बाद याद दिलाएँ</string>
     <string name="dose_action_recorded_at">%1$s पर दर्ज किया गया</string>
     <string name="dose_snoozed_until">%1$s तक स्थगित</string>
     <string name="dose_marked_taken_feedback">दवा ले ली के रूप में दर्ज किया गया</string>
     <string name="dose_marked_skipped_feedback">दवा नहीं ली के रूप में दर्ज किया गया</string>
-    <string name="dose_snoozed_feedback">%1$d मिनट बाद फिर याद दिलाया जाएगा</string>
+    <plurals name="dose_snoozed_feedback">
+        <item quantity="one">%1$d मिनट बाद फिर याद दिलाया जाएगा</item>
+        <item quantity="other">%1$d मिनट बाद फिर याद दिलाया जाएगा</item>
+    </plurals>
 
     <!-- Dose Statuses -->
     <string name="status_upcoming">आने वाली</string>
@@ -147,12 +158,14 @@
     <string name="field_window_end">दिन का अंतिम समय</string>
     <string name="field_one_time_date">दवा लेने की तारीख</string>
     <string name="field_use_daily_window">दैनिक समय सीमा तय करें</string>
-    <string name="every_n_hours_format">हर %1$d घंटे</string>
+    <plurals name="every_n_hours_format">
+        <item quantity="one">हर %1$d घंटे</item>
+        <item quantity="other">हर %1$d घंटे</item>
+    </plurals>
     <string name="action_save">सहेजें</string>
     <string name="action_cancel">रद्द करें</string>
     <string name="action_confirm">पुष्टि करें</string>
     <string name="action_ok">ठीक है</string>
-    <string name="action_close">बंद करें</string>
     <string name="medicine_saved_feedback">दवा सहेजी गई और रिमाइंडर तय हो गए।</string>
     <string name="medicine_updated_feedback">दवा की जानकारी बदल गई और रिमाइंडर अपडेट हो गए।</string>
 
@@ -174,7 +187,10 @@
 
     <!-- Schedule Summaries -->
     <string name="schedule_summary_once_daily">रोज़ एक बार %1$s पर</string>
-    <string name="schedule_summary_multiple_daily">रोज़ %1$d बार: %2$s</string>
+    <plurals name="schedule_summary_multiple_daily">
+        <item quantity="one">रोज़ %1$d बार: %2$s</item>
+        <item quantity="other">रोज़ %1$d बार: %2$s</item>
+    </plurals>
     <string name="schedule_summary_weekly">%1$s को %2$s पर</string>
     <string name="schedule_summary_interval">हर %1$d घंटे (%2$s – %3$s)</string>
     <string name="schedule_summary_one_time">एक बार %1$s को %2$s पर</string>
@@ -218,14 +234,15 @@
     <string name="history_adherence_7d">पिछले 7 दिन</string>
     <string name="history_adherence_30d">पिछले 30 दिन</string>
     <string name="history_adherence_streak">लगातार दिन</string>
-    <string name="history_adherence_ratio">%1$d/%2$d ली गई</string>
+    <plurals name="history_adherence_ratio">
+        <item quantity="one">%1$d/%2$d ली गई</item>
+        <item quantity="other">%1$d/%2$d ली गई</item>
+    </plurals>
     <string name="history_adherence_no_doses">कोई खुराक नहीं</string>
     <string name="history_streak_one_day">दिन</string>
     <string name="history_streak_days_label">दिन</string>
 
     <!-- Notifications & Alarms -->
-    <string name="notification_channel_name">दवा अलार्म (बैकअप)</string>
-    <string name="notification_channel_desc">तय समय पर दवा लेने के अलार्म।</string>
     <string name="notification_channel_alarm_name">सक्रिय दवा अलार्म</string>
     <string name="notification_channel_alarm_desc">दवा लेने का समय होने पर बजने वाला फुल-स्क्रीन अलार्म।</string>
     <string name="notification_channel_silent_name">शांत याद दिलाने वाली सूचना</string>
@@ -249,8 +266,14 @@
     <string name="alarm_reveal_details">दवा की जानकारी दिखाएँ</string>
     <string name="alarm_volume_muted_warning">आपके फ़ोन की अलार्म वॉल्यूम बंद (0%) है। अलार्म सुनने के लिए इसे बढ़ाएँ।</string>
     <string name="alarm_volume_turn_up">अलार्म वॉल्यूम बढ़ाएँ</string>
-    <string name="alarm_multiple_due_title">%1$d दवाइयों का समय</string>
-    <string name="alarm_private_multiple_body">आपकी %1$d तय दवाइयों का समय हो गया है।</string>
+    <plurals name="alarm_multiple_due_title">
+        <item quantity="one">%1$d दवा का समय</item>
+        <item quantity="other">%1$d दवाइयों का समय</item>
+    </plurals>
+    <plurals name="alarm_private_multiple_body">
+        <item quantity="one">आपकी %1$d तय दवा का समय हो गया है।</item>
+        <item quantity="other">आपकी %1$d तय दवाइयों का समय हो गया है।</item>
+    </plurals>
     <string name="alarm_mark_all_taken">सभी दवा ले ली</string>
     <string name="alarm_snooze_all">सभी स्थगित करें</string>
 
@@ -280,7 +303,10 @@
     <string name="repeat_mode_repeat">जवाब मिलने तक दोहराएँ</string>
     <string name="repeat_mode_repeat_desc">जब तक दवा ले ली, नहीं ली न चुना जाए या समय समाप्त न हो, तब तक फिर याद दिलाया जाएगा।</string>
     <string name="settings_repeat_interval_label">दोहराने का अंतराल</string>
-    <string name="minutes_format">%1$d मिनट</string>
+    <plurals name="minutes_format">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
     <string name="settings_sound_label">अलार्म की आवाज़</string>
     <string name="settings_vibration_label">अलार्म का कंपन</string>
     <string name="settings_alarm_tone_label">अलार्म टोन</string>
@@ -327,7 +353,7 @@
     <string name="backup_export_error">बैकअप फ़ाइल सहेजी नहीं जा सकी।</string>
 
     <string name="backup_restore_summary_title">बैकअप पुनर्स्थापना सारांश</string>
-    <string name="backup_restore_summary_body">बैकअप की तारीख: %1$s\nदवाइयाँ: %2$d\nसमय-सारिणी: %3$d\nइतिहास रिकॉर्ड: %4$d</string>
+    <string name="backup_restore_summary_body">बैकअप की तारीख: %1$s\nदवाइयाँ: %2$d\nसमय-सारिणी: %3$d\nइतिहास रिकॉर्ड: %4$d\nपानी रिकॉर्ड: %5$d</string>
     <string name="backup_restore_mode_merge">मौजूदा डेटा में जोड़ें</string>
     <string name="backup_restore_mode_merge_desc">आपकी मौजूदा दवाइयाँ और इतिहास सुरक्षित रहेंगे और बैकअप की जानकारी जुड़ जाएगी।</string>
     <string name="backup_restore_mode_replace">मौजूदा डेटा बदलें</string>
@@ -364,4 +390,103 @@
     <string name="cd_clear_search">खोज साफ़ करें</string>
     <string name="cd_open_history">दवाइयों का इतिहास खोलें</string>
     <string name="cd_medicine_form">दवा का प्रकार चिह्न</string>
+
+    <!-- Water Reminder & Hydration Tracking -->
+    <string name="nav_water">पानी</string>
+    <string name="water_screen_title">पानी</string>
+    <string name="water_edit_goal_action">लक्ष्य और इकाई</string>
+    <string name="water_channel_name">पानी के रिमाइंडर</string>
+    <string name="water_channel_desc">पानी पीने के लिए हल्की सूचना और कंपन (अलार्म नहीं)।</string>
+    <string name="water_notification_title">पानी पीने का समय</string>
+    <string name="water_notification_test_title">पानी रिमाइंडर जाँच</string>
+    <string name="water_notification_body_glasses">आज %1$s / %2$s गिलास दर्ज</string>
+    <string name="water_notification_body_ml">आज %1$d / %2$d ml दर्ज</string>
+    <string name="water_notification_action_add_glass">+1 गिलास</string>
+    <string name="water_notification_action_dismiss">बंद करें</string>
+
+    <string name="water_permission_banner_title">पानी की सूचना के लिए अनुमति दें</string>
+    <string name="water_permission_banner_body">सूचना अनुमति दें ताकि MedSure कंपन के साथ हल्की पानी की याद भेज सके।</string>
+    <string name="water_daily_intake_label">आज का पानी सेवन</string>
+    <string name="water_progress_glasses_format">%1$s / %2$s गिलास</string>
+    <string name="water_progress_ml_format">%1$d / %2$d ml</string>
+    <string name="water_secondary_ml_format">%1$d / %2$d ml • 1 गिलास = %3$d ml</string>
+    <string name="water_secondary_glasses_format">%1$s / %2$s गिलास • 1 गिलास = %3$d ml</string>
+    <string name="water_goal_met_badge">लक्ष्य पूरा</string>
+    <string name="water_percent_format">%1$d%%</string>
+    <string name="water_weekly_consistency">पिछले 7 दिन: %1$d / 7 दिन लक्ष्य पूरा</string>
+
+    <string name="water_quick_add_title">तुरंत जोड़ें</string>
+    <string name="water_quick_add_one_glass">1 गिलास</string>
+    <string name="water_quick_add_two_glasses">+2 गिलास</string>
+    <string name="water_quick_add_ml">+%1$d ml</string>
+    <string name="water_quick_add_custom">कस्टम</string>
+
+    <string name="water_reminders_title">पानी के रिमाइंडर</string>
+    <string name="water_reminders_gentle_subtitle">केवल हल्की सूचना और कंपन — अलार्म नहीं</string>
+    <string name="water_mode_interval">हर कुछ घंटे में</string>
+    <string name="water_mode_custom_times">तय समय पर</string>
+    <string name="water_interval_label">रिमाइंडर अंतराल</string>
+    <string name="water_interval_1_hr">1 घंटा</string>
+    <string name="water_interval_1_5_hrs">1.5 घंटे</string>
+    <string name="water_interval_hours_format">%1$d घंटे</string>
+    <string name="water_interval_minutes_format">%1$d मिनट</string>
+    <string name="water_interval_custom">कस्टम</string>
+    <string name="water_active_hours_label">सक्रिय समय</string>
+    <string name="water_window_start_value">शुरू: %1$s</string>
+    <string name="water_window_end_value">समाप्त: %1$s</string>
+    <string name="water_custom_times_label">रिमाइंडर के समय</string>
+    <string name="water_custom_times_empty">पानी की सूचना पाने के लिए कम से कम एक समय जोड़ें।</string>
+    <string name="water_remove_time_cd">पानी रिमाइंडर समय हटाएँ</string>
+    <string name="water_add_time_action">समय जोड़ें</string>
+    <string name="water_next_today">अगली सूचना: आज %1$s बजे</string>
+    <string name="water_next_tomorrow">अगली सूचना: कल %1$s बजे</string>
+    <string name="water_send_test_notice">पानी की जाँच सूचना भेजें</string>
+
+    <string name="water_todays_log_title">आज का रिकॉर्ड</string>
+    <plurals name="water_entries_count">
+        <item quantity="one">%1$d प्रविष्टि</item>
+        <item quantity="other">%1$d प्रविष्टियाँ</item>
+    </plurals>
+    <string name="water_log_empty_title">आज अभी तक पानी दर्ज नहीं है</string>
+    <string name="water_log_empty_subtitle">अपना पानी दर्ज करने के लिए ऊपर दिए गए बटन दबाएँ।</string>
+    <string name="water_log_entry_glasses_ml">%1$s गिलास (%2$d ml)</string>
+    <string name="water_delete_entry_cd">पानी की प्रविष्टि हटाएँ</string>
+
+    <string name="water_added_feedback">%1$d ml पानी जोड़ा गया।</string>
+    <string name="water_removed_feedback">पानी की प्रविष्टि हटाई गई।</string>
+    <string name="water_goal_saved_feedback">दैनिक पानी का लक्ष्य सहेजा गया।</string>
+    <string name="water_test_notice_sent_feedback">हल्के कंपन के साथ जाँच सूचना भेजी गई।</string>
+    <string name="water_permission_needed_feedback">पानी की सूचना पाने के लिए कृपया अनुमति दें।</string>
+    <string name="water_invalid_window_feedback">समाप्ति समय, शुरुआती समय के बाद होना चाहिए।</string>
+
+    <string name="water_goal_dialog_title">दैनिक लक्ष्य और इकाई</string>
+    <string name="water_unit_label">दिखाने की इकाई</string>
+    <string name="water_unit_glasses">गिलास</string>
+    <string name="water_unit_ml">मिलीलीटर (ml)</string>
+    <string name="water_daily_goal_glasses_label">दैनिक लक्ष्य (गिलास)</string>
+    <string name="water_daily_goal_ml_label">दैनिक लक्ष्य (ml)</string>
+    <plurals name="water_goal_range_glasses">
+        <item quantity="one">मान्य सीमा: %1$d–%2$d गिलास</item>
+        <item quantity="other">मान्य सीमा: %1$d–%2$d गिलास</item>
+    </plurals>
+    <string name="water_goal_range_ml">मान्य सीमा: %1$d–%2$d ml</string>
+    <string name="water_glass_size_label">1 गिलास का माप</string>
+    <string name="water_ml_value">%1$d ml</string>
+
+    <string name="water_custom_add_title">कस्टम पानी जोड़ें</string>
+    <string name="water_custom_amount_glasses_label">मात्रा (गिलास)</string>
+    <string name="water_custom_amount_ml_label">मात्रा (ml)</string>
+    <string name="water_quick_presets_label">त्वरित विकल्प</string>
+    <string name="water_action_add">जोड़ें</string>
+
+    <string name="water_custom_interval_title">कस्टम अंतराल</string>
+    <string name="water_custom_interval_minutes_label">इतने मिनट पर दोहराएँ</string>
+    <plurals name="water_custom_interval_range">
+        <item quantity="one">%1$d से %2$d मिनट के बीच लिखें</item>
+        <item quantity="other">%1$d से %2$d मिनट के बीच लिखें</item>
+    </plurals>
+
+    <string name="water_pick_start_time">शुरू होने का समय चुनें</string>
+    <string name="water_pick_end_time">समाप्त होने का समय चुनें</string>
+    <string name="water_pick_custom_time">रिमाइंडर समय जोड़ें</string>
 </resources>

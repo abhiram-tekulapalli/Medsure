@@ -81,6 +81,7 @@ import com.example.localization.LocalAppLanguage
 import com.example.localization.LocalLocalizedResources
 import com.example.localization.LocaleHelper
 import com.example.localization.tr
+import com.example.localization.trPlural
 import com.example.ui.components.MedSureBrandMark
 import com.example.ui.theme.LocalMedSureStatusColors
 import com.example.ui.theme.MedSureTheme
@@ -280,10 +281,8 @@ class AlarmRingingActivity : ComponentActivity() {
         }
     }
 
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
-        if (event.action == KeyEvent.ACTION_DOWN &&
-            (event.keyCode == KeyEvent.KEYCODE_VOLUME_UP || event.keyCode == KeyEvent.KEYCODE_VOLUME_DOWN)
-        ) {
+    override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_UP || keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
             // Standard native Android alarm behavior: hardware volume keys silence the alarm
             val active = AlarmRingingService.activeAlarms.value
             val hasRealAlarm = active.any { !it.isTestAlarm } || initialAlarmState?.isTestAlarm == false
@@ -295,7 +294,7 @@ class AlarmRingingActivity : ComponentActivity() {
             finish()
             return true
         }
-        return super.dispatchKeyEvent(event)
+        return super.onKeyDown(keyCode, event)
     }
 
     private fun configureLockScreenDisplay() {
@@ -425,7 +424,7 @@ private fun AlarmRingingScreen(
                             Text(
                                 text = when {
                                     primaryAlarm.isTestAlarm -> tr(R.string.alarm_test_badge)
-                                    isMultiple -> tr(R.string.alarm_multiple_due_title, alarms.size)
+                                    isMultiple -> trPlural(R.plurals.alarm_multiple_due_title, alarms.size, alarms.size)
                                     else -> tr(R.string.alarm_ringing_badge)
                                 },
                                 style = MaterialTheme.typography.labelLarge
@@ -592,7 +591,7 @@ private fun AlarmRingingScreen(
                                         textAlign = TextAlign.Center
                                     )
                                     Text(
-                                        text = tr(R.string.alarm_private_multiple_body, alarms.size),
+                                        text = trPlural(R.plurals.alarm_private_multiple_body, alarms.size, alarms.size),
                                         style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         textAlign = TextAlign.Center

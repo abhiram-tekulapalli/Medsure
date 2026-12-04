@@ -23,6 +23,7 @@ import android.util.Log
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.example.R
 import com.example.domain.model.AppLanguage
 import com.example.notifications.channels.AndroidReminderNotificationManager
@@ -215,11 +216,15 @@ class AlarmRingingService : Service() {
                 language = currentLanguage,
                 alertOnce = true
             )
-            runCatching {
-                NotificationManagerCompat.from(applicationContext).notify(
-                    AndroidReminderNotificationManager.ACTIVE_ALARM_FOREGROUND_NOTIFICATION_ID,
-                    updatedNotification
-                )
+            if (notifManager.hasNotificationPermission()) {
+                try {
+                    NotificationManagerCompat.from(applicationContext).notify(
+                        AndroidReminderNotificationManager.ACTIVE_ALARM_FOREGROUND_NOTIFICATION_ID,
+                        updatedNotification
+                    )
+                } catch (_: SecurityException) {
+                    // Notification permission was revoked mid-alarm; foreground service continues safely
+                }
             }
         }
     }
@@ -289,7 +294,7 @@ class AlarmRingingService : Service() {
 
         // Tier 1: User-selected device alarm tone (only when explicitly chosen in Settings)
         if (!customToneUriString.isNullOrBlank()) {
-            val parsedUri = runCatching { Uri.parse(customToneUriString) }.getOrNull()
+            val parsedUri = runCatching { customToneUriString.toUri() }.getOrNull()
             if (parsedUri != null && startMediaPlayerFromUri(parsedUri, alarmAttrs)) {
                 Log.i(TAG, "Playing selected device alarm tone: $parsedUri")
                 return

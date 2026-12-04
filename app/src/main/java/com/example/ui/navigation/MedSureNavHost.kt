@@ -3,9 +3,9 @@ package com.example.ui.navigation
 import android.Manifest
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.tween
@@ -31,9 +31,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Medication
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Today
+import androidx.compose.material.icons.filled.WaterDrop
 import androidx.compose.material.icons.outlined.Medication
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Today
+import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
@@ -54,6 +56,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,11 +94,14 @@ import com.example.ui.settings.AboutScreen
 import com.example.ui.settings.PrivacyScreen
 import com.example.ui.settings.SettingsScreen
 import com.example.ui.settings.SettingsViewModel
+import com.example.ui.water.WaterScreen
+import com.example.ui.water.WaterViewModel
 import kotlinx.coroutines.launch
 
 object MedSureRoutes {
     const val ROUTE_TODAY = "today"
     const val ROUTE_MEDICINES = "medicines"
+    const val ROUTE_WATER = "water"
     const val ROUTE_SETTINGS = "settings"
     const val ROUTE_ADD_MEDICINE = "add_medicine"
     const val ROUTE_EDIT_MEDICINE = "edit_medicine/{medicineId}"
@@ -132,6 +138,13 @@ private val TOP_LEVEL_DESTINATIONS = listOf(
         testTag = "nav_medicines"
     ),
     TopLevelDestination(
+        route = MedSureRoutes.ROUTE_WATER,
+        labelRes = R.string.nav_water,
+        selectedIcon = Icons.Filled.WaterDrop,
+        unselectedIcon = Icons.Outlined.WaterDrop,
+        testTag = "nav_water"
+    ),
+    TopLevelDestination(
         route = MedSureRoutes.ROUTE_SETTINGS,
         labelRes = R.string.nav_settings,
         selectedIcon = Icons.Filled.Settings,
@@ -142,7 +155,10 @@ private val TOP_LEVEL_DESTINATIONS = listOf(
 
 @Composable
 fun MedSureAppShell(
-    container: AppContainer
+    container: AppContainer,
+    pendingTabRoute: String? = null,
+    onPendingTabConsumed: () -> Unit = {},
+    permissionRefreshTick: Int = 0
 ) {
     val navController = rememberNavController()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -153,6 +169,7 @@ fun MedSureAppShell(
 
     val todayViewModel: TodayViewModel = viewModel(factory = TodayViewModel.factory(container))
     val medicinesViewModel: MedicinesViewModel = viewModel(factory = MedicinesViewModel.factory(container))
+    val waterViewModel: WaterViewModel = viewModel(factory = WaterViewModel.factory(container))
     val historyViewModel: HistoryViewModel = viewModel(factory = HistoryViewModel.factory(container))
     val settingsViewModel: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(container))
 
@@ -163,6 +180,7 @@ fun MedSureAppShell(
         contract = ActivityResultContracts.RequestPermission()
     ) { _ ->
         todayViewModel.refreshState(force = true)
+        waterViewModel.refreshState()
         settingsViewModel.refreshPermissions()
     }
 
@@ -171,6 +189,7 @@ fun MedSureAppShell(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 todayViewModel.refreshState(force = false)
+                waterViewModel.refreshState()
                 settingsViewModel.refreshPermissions()
             }
         }
@@ -197,6 +216,7 @@ fun MedSureAppShell(
     val showTopLevelNav = currentRoute in setOf(
         MedSureRoutes.ROUTE_TODAY,
         MedSureRoutes.ROUTE_MEDICINES,
+        MedSureRoutes.ROUTE_WATER,
         MedSureRoutes.ROUTE_SETTINGS
     )
 
@@ -210,10 +230,25 @@ fun MedSureAppShell(
         }
     }
 
+    LaunchedEffect(pendingTabRoute) {
+        val target = pendingTabRoute ?: return@LaunchedEffect
+        navigateTopLevel(target)
+        onPendingTabConsumed()
+    }
+
+    LaunchedEffect(permissionRefreshTick) {
+        if (permissionRefreshTick > 0) {
+            todayViewModel.refreshState(force = true)
+            waterViewModel.refreshState()
+            settingsViewModel.refreshPermissions()
+        }
+    }
+
     val topLevelRoutes = remember {
         setOf(
             MedSureRoutes.ROUTE_TODAY,
             MedSureRoutes.ROUTE_MEDICINES,
+            MedSureRoutes.ROUTE_WATER,
             MedSureRoutes.ROUTE_SETTINGS
         )
     }
@@ -395,6 +430,17 @@ fun MedSureAppShell(
                                 )
                             }
 
+                            composable(MedSureRoutes.ROUTE_WATER) {
+                                WaterScreen(
+                                    viewModel = waterViewModel,
+                                    onRequestNotificationPermission = {
+                                        requestNotificationsWithExplanation()
+                                    },
+                                    onShowSnackbar = ::showSnackbar,
+                                    modifier = topLevelContentModifier
+                                )
+                            }
+
                             composable(MedSureRoutes.ROUTE_SETTINGS) {
                                 SettingsScreen(
                                     viewModel = settingsViewModel,
@@ -557,7 +603,7 @@ private fun openAppNotificationSettings(context: Context) {
 private fun openExactAlarmSettings(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
-            data = Uri.parse("package:${context.packageName}")
+            data = "package:${context.packageName}".toUri()
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }
@@ -569,7 +615,7 @@ private fun openExactAlarmSettings(context: Context) {
 private fun openFullScreenIntentSettings(context: Context) {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         val intent = Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT).apply {
-            data = Uri.parse("package:${context.packageName}")
+            data = "package:${context.packageName}".toUri()
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         runCatching { context.startActivity(intent) }.onFailure {

@@ -23,10 +23,18 @@ val NotoSansDevanagariFamily = FontFamily(
     Font(R.font.noto_sans_devanagari, FontWeight.Bold)
 )
 
+val NotoSansTeluguFamily = FontFamily(
+    Font(R.font.noto_sans_telugu, FontWeight.Normal),
+    Font(R.font.noto_sans_telugu, FontWeight.Medium),
+    Font(R.font.noto_sans_telugu, FontWeight.SemiBold),
+    Font(R.font.noto_sans_telugu, FontWeight.Bold)
+)
+
 fun medSureTypography(language: AppLanguage): Typography {
     val family = when (language) {
         AppLanguage.ENGLISH -> PlusJakartaSansFamily
         AppLanguage.HINDI -> NotoSansDevanagariFamily
+        AppLanguage.TELUGU -> NotoSansTeluguFamily
     }
     // Generous, elderly-friendly text sizing and line heights using sp for full accessibility scaling
     return Typography(

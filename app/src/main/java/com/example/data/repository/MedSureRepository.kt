@@ -6,9 +6,11 @@ import com.example.data.database.MedSureDatabase
 import com.example.data.entities.DoseOccurrenceEntity
 import com.example.data.entities.MedicineEntity
 import com.example.data.entities.ScheduleRuleEntity
+import com.example.data.entities.WaterLogEntity
 import com.example.domain.model.DoseStatus
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 
@@ -18,6 +20,7 @@ class MedSureRepository(
     private val medicineDao = database.medicineDao()
     private val scheduleRuleDao = database.scheduleRuleDao()
     private val doseOccurrenceDao = database.doseOccurrenceDao()
+    private val waterLogDao = database.waterLogDao()
 
     fun observeAllMedicinesWithRules(): Flow<List<MedicineWithRules>> {
         return combine(
@@ -77,22 +80,77 @@ class MedSureRepository(
     suspend fun saveMedicineAndRule(
         medicine: MedicineEntity,
         rule: ScheduleRuleEntity,
-        nowMillis: Long = System.currentTimeMillis()
-    ): Long {
+        nowMillis: Long = System.currentTimeMillis(),
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Long = saveMedicineAndRuleWithCancelled(medicine, rule, nowMillis, zoneId).first
+
+    /**
+     * Saves a new or edited medicine and its schedule rule.
+     * When editing an existing medicine:
+     *  - Updates the existing schedule rule IN PLACE (preserving its ID) so existing occurrences
+     *    never have their scheduleRuleId nulled and never duplicate on Today.
+     *  - Captures obsolete future SCHEDULED occurrences so callers can cancel their alarms cleanly.
+     *  - Updates snapshot details on Today's and all pending/upcoming occurrences while preserving
+     *    previous calendar days' historical records unchanged.
+     */
+    suspend fun saveMedicineAndRuleWithCancelled(
+        medicine: MedicineEntity,
+        rule: ScheduleRuleEntity,
+        nowMillis: Long = System.currentTimeMillis(),
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Pair<Long, List<DoseOccurrenceEntity>> {
         return database.withTransaction {
-            val medicineId = if (medicine.id == 0L) {
-                medicineDao.insert(medicine)
+            if (medicine.id == 0L) {
+                val medicineId = medicineDao.insert(medicine)
+                scheduleRuleDao.insert(rule.copy(id = 0L, medicineId = medicineId))
+                medicineId to emptyList()
             } else {
                 medicineDao.update(medicine.copy(updatedAtMillis = nowMillis))
-                // Clear obsolete future scheduled occurrences when editing schedule
+
+                val startOfTodayMillis = Instant.ofEpochMilli(nowMillis)
+                    .atZone(zoneId)
+                    .toLocalDate()
+                    .atStartOfDay(zoneId)
+                    .toInstant()
+                    .toEpochMilli()
+
+                val obsoleteFuture = doseOccurrenceDao.getFutureScheduledForMedicineSync(
+                    medicineId = medicine.id,
+                    afterMillis = nowMillis
+                )
                 doseOccurrenceDao.deleteFutureScheduledForMedicine(medicine.id, nowMillis)
-                scheduleRuleDao.deleteForMedicine(medicine.id)
-                medicine.id
+
+                doseOccurrenceDao.updateSnapshotsForTodayAndPending(
+                    medicineId = medicine.id,
+                    name = medicine.name,
+                    dosage = medicine.dosageText,
+                    form = medicine.medicineForm,
+                    instructions = medicine.instructions,
+                    startOfTodayMillis = startOfTodayMillis
+                )
+
+                val existingRules = scheduleRuleDao.getRulesForMedicineSync(medicine.id)
+                if (existingRules.isNotEmpty()) {
+                    val primaryRule = existingRules.first()
+                    scheduleRuleDao.update(rule.copy(id = primaryRule.id, medicineId = medicine.id))
+                    existingRules.drop(1).forEach { extra ->
+                        scheduleRuleDao.deleteById(extra.id)
+                    }
+                } else {
+                    scheduleRuleDao.insert(rule.copy(id = 0L, medicineId = medicine.id))
+                }
+                medicine.id to obsoleteFuture
             }
-            scheduleRuleDao.insert(rule.copy(id = 0L, medicineId = medicineId))
-            medicineId
         }
     }
+
+    suspend fun getScheduledTimestampsForMedicineInRange(
+        medicineId: Long,
+        startMillis: Long,
+        endMillis: Long
+    ): Set<Long> = doseOccurrenceDao
+        .getScheduledTimestampsForMedicineInRange(medicineId, startMillis, endMillis)
+        .toHashSet()
 
     suspend fun setMedicineActive(
         medicineId: Long,
@@ -128,9 +186,7 @@ class MedSureRepository(
                 medicineId,
                 listOf(DoseStatus.SCHEDULED, DoseStatus.DUE, DoseStatus.SNOOZED)
             )
-            // Remove unacted future/pending occurrences; keep TAKEN/SKIPPED/MISSED intact
             doseOccurrenceDao.deletePendingForMedicine(medicineId)
-            // Hard-delete medicine -> ScheduleRule cascades, historical DoseOccurrences keep snapshots (SET_NULL)
             medicineDao.hardDeleteById(medicineId)
             pending
         }
@@ -159,6 +215,56 @@ class MedSureRepository(
         }
     }
 
+    // --- Water Intake Tracking ---
+
+    fun observeWaterLogsForDate(
+        date: LocalDate,
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Flow<List<WaterLogEntity>> {
+        val startMillis = date.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val endMillis = date.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
+        return waterLogDao.observeLogsInRange(startMillis, endMillis)
+    }
+
+    fun observeWaterLogsSince(
+        startDate: LocalDate,
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Flow<List<WaterLogEntity>> {
+        val startMillis = startDate.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        return waterLogDao.observeLogsSince(startMillis)
+    }
+
+    suspend fun getTodayWaterTotalMl(
+        nowMillis: Long = System.currentTimeMillis(),
+        zoneId: ZoneId = ZoneId.systemDefault()
+    ): Int {
+        val today = Instant.ofEpochMilli(nowMillis).atZone(zoneId).toLocalDate()
+        val startMillis = today.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val endMillis = today.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
+        return waterLogDao.getLogsInRangeSync(startMillis, endMillis).sumOf { it.amountMl }
+    }
+
+    suspend fun addWaterLog(
+        amountMl: Int,
+        loggedAtMillis: Long = System.currentTimeMillis()
+    ): Long {
+        val safeAmount = amountMl.coerceIn(10, 5_000)
+        return waterLogDao.insert(
+            WaterLogEntity(
+                loggedAtMillis = loggedAtMillis,
+                amountMl = safeAmount
+            )
+        )
+    }
+
+    suspend fun deleteWaterLog(id: Long) {
+        waterLogDao.deleteById(id)
+    }
+
+    suspend fun getAllWaterLogsForBackup(): List<WaterLogEntity> = waterLogDao.getAllSync()
+
+    // --- Backup & Clear Data ---
+
     suspend fun getAllDataForBackup(): Triple<List<MedicineEntity>, List<ScheduleRuleEntity>, List<DoseOccurrenceEntity>> {
         return database.withTransaction {
             Triple(
@@ -172,12 +278,14 @@ class MedSureRepository(
     suspend fun replaceAllDataInTransaction(
         medicines: List<MedicineEntity>,
         rules: List<ScheduleRuleEntity>,
-        occurrences: List<DoseOccurrenceEntity>
+        occurrences: List<DoseOccurrenceEntity>,
+        waterLogs: List<WaterLogEntity> = emptyList()
     ) {
         database.withTransaction {
             doseOccurrenceDao.deleteAll()
             scheduleRuleDao.deleteAll()
             medicineDao.deleteAll()
+            waterLogDao.deleteAll()
 
             val medIdMap = mutableMapOf<Long, Long>()
             for (med in medicines) {
@@ -202,13 +310,18 @@ class MedSureRepository(
                 )
             }
             doseOccurrenceDao.insertAllIgnore(mappedOccurrences)
+
+            if (waterLogs.isNotEmpty()) {
+                waterLogDao.insertAll(waterLogs.map { it.copy(id = 0L) })
+            }
         }
     }
 
     suspend fun mergeDataInTransaction(
         medicines: List<MedicineEntity>,
         rules: List<ScheduleRuleEntity>,
-        occurrences: List<DoseOccurrenceEntity>
+        occurrences: List<DoseOccurrenceEntity>,
+        waterLogs: List<WaterLogEntity> = emptyList()
     ) {
         database.withTransaction {
             val existingMeds = medicineDao.getAllMedicinesSync()
@@ -275,6 +388,22 @@ class MedSureRepository(
             if (toInsert.isNotEmpty()) {
                 doseOccurrenceDao.insertAllIgnore(toInsert)
             }
+
+            if (waterLogs.isNotEmpty()) {
+                val existingWater = waterLogDao.getAllSync()
+                    .map { it.loggedAtMillis to it.amountMl }
+                    .toHashSet()
+                val newWater = waterLogs.mapNotNull { log ->
+                    val key = log.loggedAtMillis to log.amountMl
+                    if (key in existingWater) null else {
+                        existingWater.add(key)
+                        log.copy(id = 0L)
+                    }
+                }
+                if (newWater.isNotEmpty()) {
+                    waterLogDao.insertAll(newWater)
+                }
+            }
         }
     }
 
@@ -286,6 +415,7 @@ class MedSureRepository(
             doseOccurrenceDao.deleteAll()
             scheduleRuleDao.deleteAll()
             medicineDao.deleteAll()
+            waterLogDao.deleteAll()
             pending
         }
     }

@@ -72,6 +72,7 @@ import com.example.domain.model.TimeFormatPreference
 import com.example.domain.recurrence.ValidationError
 import com.example.localization.LocalLocalizedResources
 import com.example.localization.tr
+import com.example.localization.trPlural
 import com.example.ui.components.MedSureBrandMark
 import com.example.ui.components.MedSureSectionLabel
 import com.example.util.DateTimeFormatting
@@ -986,7 +987,7 @@ private fun IntervalScheduleSection(
                 FilterChip(
                     selected = intervalText == hours.toString(),
                     onClick = { onIntervalChange(hours.toString()) },
-                    label = { Text(tr(R.string.every_n_hours_format, hours)) },
+                    label = { Text(trPlural(R.plurals.every_n_hours_format, hours, hours)) },
                     modifier = Modifier.height(48.dp)
                 )
             }

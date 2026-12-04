@@ -57,6 +57,7 @@ import com.example.domain.adherence.AdherenceSummary
 import com.example.domain.model.DoseStatus
 import com.example.domain.model.UserPreferences
 import com.example.localization.tr
+import com.example.localization.trPlural
 import com.example.ui.components.DoseStatusBadge
 import com.example.ui.components.MedSureBrandMark
 import com.example.ui.components.MedSureEmptyState
@@ -434,7 +435,12 @@ private fun AdherenceSummaryCard(
                     label = tr(R.string.history_adherence_7d),
                     value = summary.last7Percent?.let { "$it%" } ?: "—",
                     subtext = if (summary.last7Total > 0) {
-                        tr(R.string.history_adherence_ratio, summary.last7Taken, summary.last7Total)
+                        trPlural(
+                            R.plurals.history_adherence_ratio,
+                            summary.last7Total,
+                            summary.last7Taken,
+                            summary.last7Total
+                        )
                     } else {
                         tr(R.string.history_adherence_no_doses)
                     },
@@ -448,7 +454,12 @@ private fun AdherenceSummaryCard(
                     label = tr(R.string.history_adherence_30d),
                     value = summary.last30Percent?.let { "$it%" } ?: "—",
                     subtext = if (summary.last30Total > 0) {
-                        tr(R.string.history_adherence_ratio, summary.last30Taken, summary.last30Total)
+                        trPlural(
+                            R.plurals.history_adherence_ratio,
+                            summary.last30Total,
+                            summary.last30Taken,
+                            summary.last30Total
+                        )
                     } else {
                         tr(R.string.history_adherence_no_doses)
                     },

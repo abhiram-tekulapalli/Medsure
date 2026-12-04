@@ -453,7 +453,14 @@ class MedicinesViewModel(
                 )
 
                 withContext(Dispatchers.IO) {
-                    val savedId = repository.saveMedicineAndRule(medicine, rule, now)
+                    val (savedId, obsoleteFuture) = repository.saveMedicineAndRuleWithCancelled(
+                        medicine = medicine,
+                        rule = rule,
+                        nowMillis = now
+                    )
+                    if (obsoleteFuture.isNotEmpty()) {
+                        schedulerEngine.cancelAlarmsAndNotifications(obsoleteFuture)
+                    }
                     schedulerEngine.rescheduleMedicine(savedId, now)
                 }
 

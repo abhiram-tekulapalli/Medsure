@@ -1,6 +1,5 @@
 package com.example.notifications.receiver
 
-import android.app.AlarmManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -160,6 +159,11 @@ class SystemEventReceiver : BroadcastReceiver() {
                 }.onFailure { err ->
                     Log.w(TAG, "SystemEventReceiver refresh failed for $action: ${err.message}")
                 }
+                runCatching {
+                    app.container.waterReminderScheduler.rescheduleNext()
+                }.onFailure { err ->
+                    Log.w(TAG, "SystemEventReceiver water reschedule failed for $action: ${err.message}")
+                }
             } finally {
                 pendingResult.finish()
             }
@@ -169,13 +173,16 @@ class SystemEventReceiver : BroadcastReceiver() {
     companion object {
         private const val TAG = "MedSureSystemReceiver"
 
+        private const val ACTION_EXACT_ALARM_STATE_CHANGED =
+            "android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"
+
         private val SUPPORTED_ACTIONS = setOf(
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
-            AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED
+            ACTION_EXACT_ALARM_STATE_CHANGED
         )
     }
 }

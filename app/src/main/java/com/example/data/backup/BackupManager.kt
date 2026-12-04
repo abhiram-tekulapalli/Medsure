@@ -3,6 +3,7 @@ package com.example.data.backup
 import com.example.data.entities.DoseOccurrenceEntity
 import com.example.data.entities.MedicineEntity
 import com.example.data.entities.ScheduleRuleEntity
+import com.example.data.entities.WaterLogEntity
 import com.example.data.repository.MedSureRepository
 import com.example.domain.model.AppLanguage
 import com.example.domain.model.DoseStatus
@@ -13,6 +14,9 @@ import com.example.domain.model.ScheduleType
 import com.example.domain.model.ThemeMode
 import com.example.domain.model.TimeFormatPreference
 import com.example.domain.model.UserPreferences
+import com.example.domain.model.WaterReminderConfig
+import com.example.domain.model.WaterScheduleMode
+import com.example.domain.model.WaterUnit
 import com.example.domain.scheduler.ReminderSchedulerEngine
 import com.example.preferences.UserPreferencesRepository
 import org.json.JSONArray
@@ -32,7 +36,8 @@ data class ParsedBackup(
     val preferences: UserPreferences?,
     val medicines: List<MedicineEntity>,
     val scheduleRules: List<ScheduleRuleEntity>,
-    val doseOccurrences: List<DoseOccurrenceEntity>
+    val doseOccurrences: List<DoseOccurrenceEntity>,
+    val waterLogs: List<WaterLogEntity> = emptyList()
 ) {
     val historyCount: Int
         get() = doseOccurrences.count { it.status.isTerminal }
@@ -55,6 +60,7 @@ class BackupManager(
 
     suspend fun exportToJson(nowMillis: Long = System.currentTimeMillis()): String {
         val (medicines, rules, occurrences) = repository.getAllDataForBackup()
+        val waterLogs = repository.getAllWaterLogsForBackup()
         val prefs = preferencesRepository.getSnapshot()
 
         val root = JSONObject().apply {
@@ -70,6 +76,9 @@ class BackupManager(
             })
             put("doseOccurrences", JSONArray().apply {
                 occurrences.forEach { put(encodeOccurrence(it)) }
+            })
+            put("waterLogs", JSONArray().apply {
+                waterLogs.forEach { put(encodeWaterLog(it)) }
             })
         }
         return root.toString(2)
@@ -117,6 +126,14 @@ class BackupManager(
             val occurrences = (0 until occsArray.length()).map { idx ->
                 decodeOccurrence(occsArray.getJSONObject(idx))
             }
+            val waterLogsArray = root.optJSONArray("waterLogs")
+            val waterLogs = if (waterLogsArray != null) {
+                (0 until waterLogsArray.length()).mapNotNull { idx ->
+                    runCatching { decodeWaterLog(waterLogsArray.getJSONObject(idx)) }.getOrNull()
+                }
+            } else {
+                emptyList()
+            }
             val preferences = root.optJSONObject("preferences")?.let { decodePreferences(it) }
 
             BackupParseResult.Success(
@@ -126,7 +143,8 @@ class BackupManager(
                     preferences = preferences,
                     medicines = medicines,
                     scheduleRules = rules,
-                    doseOccurrences = occurrences
+                    doseOccurrences = occurrences,
+                    waterLogs = waterLogs
                 )
             )
         } catch (_: Exception) {
@@ -145,14 +163,16 @@ class BackupManager(
             repository.replaceAllDataInTransaction(
                 medicines = backup.medicines,
                 rules = backup.scheduleRules,
-                occurrences = backup.doseOccurrences
+                occurrences = backup.doseOccurrences,
+                waterLogs = backup.waterLogs
             )
             backup.preferences?.let { preferencesRepository.restoreFromBackup(it) }
         } else {
             repository.mergeDataInTransaction(
                 medicines = backup.medicines,
                 rules = backup.scheduleRules,
-                occurrences = backup.doseOccurrences
+                occurrences = backup.doseOccurrences,
+                waterLogs = backup.waterLogs
             )
         }
         schedulerEngine.refreshAndScheduleAll(nowMillis = nowMillis)
@@ -174,9 +194,12 @@ class BackupManager(
         if (!prefs.alarmToneTitle.isNullOrBlank()) {
             put("alarmToneTitle", prefs.alarmToneTitle)
         }
+        put("waterConfig", encodeWaterConfig(prefs.waterConfig))
     }
 
     private fun decodePreferences(obj: JSONObject): UserPreferences {
+        val waterConfig = obj.optJSONObject("waterConfig")?.let { decodeWaterConfig(it) }
+            ?: WaterReminderConfig()
         return UserPreferences(
             hasCompletedOnboarding = true,
             language = AppLanguage.fromTag(obj.optString("language", "en")),
@@ -203,7 +226,71 @@ class BackupManager(
                 it.name == obj.optString("notificationPrivacy")
             } ?: NotificationPrivacy.SHOW_DETAILS,
             alarmToneUri = obj.optString("alarmToneUri", "").takeIf { it.isNotBlank() },
-            alarmToneTitle = obj.optString("alarmToneTitle", "").takeIf { it.isNotBlank() }
+            alarmToneTitle = obj.optString("alarmToneTitle", "").takeIf { it.isNotBlank() },
+            waterConfig = waterConfig
+        )
+    }
+
+    private fun encodeWaterConfig(config: WaterReminderConfig): JSONObject = JSONObject().apply {
+        put("unit", config.unit.name)
+        put("dailyGoalMl", config.dailyGoalMl)
+        put("glassSizeMl", config.glassSizeMl)
+        put("remindersEnabled", config.remindersEnabled)
+        put("scheduleMode", config.scheduleMode.name)
+        put("intervalMinutes", config.intervalMinutes)
+        put("windowStart", config.windowStart.format(timeFormatter))
+        put("windowEnd", config.windowEnd.format(timeFormatter))
+        put("customTimes", JSONArray().apply {
+            config.customTimes.forEach { put(it.format(timeFormatter)) }
+        })
+    }
+
+    private fun decodeWaterConfig(obj: JSONObject): WaterReminderConfig {
+        val unit = WaterUnit.entries.firstOrNull { it.name == obj.optString("unit") }
+            ?: WaterUnit.GLASSES
+        val scheduleMode = WaterScheduleMode.entries.firstOrNull {
+            it.name == obj.optString("scheduleMode")
+        } ?: WaterScheduleMode.INTERVAL
+        val windowStart = obj.optString("windowStart", "").takeIf { it.isNotBlank() }?.let {
+            runCatching { LocalTime.parse(it, timeFormatter) }.getOrNull()
+        } ?: WaterReminderConfig.DEFAULT_WINDOW_START
+        val windowEnd = obj.optString("windowEnd", "").takeIf { it.isNotBlank() }?.let {
+            runCatching { LocalTime.parse(it, timeFormatter) }.getOrNull()
+        } ?: WaterReminderConfig.DEFAULT_WINDOW_END
+        val timesArr = obj.optJSONArray("customTimes")
+        val customTimes = if (timesArr != null) {
+            (0 until timesArr.length()).mapNotNull { idx ->
+                runCatching { LocalTime.parse(timesArr.getString(idx), timeFormatter) }.getOrNull()
+            }
+        } else {
+            WaterReminderConfig.DEFAULT_CUSTOM_TIMES
+        }
+        return WaterReminderConfig(
+            unit = unit,
+            dailyGoalMl = obj.optInt("dailyGoalMl", WaterReminderConfig.DEFAULT_DAILY_GOAL_ML),
+            glassSizeMl = obj.optInt("glassSizeMl", WaterReminderConfig.DEFAULT_GLASS_SIZE_ML),
+            remindersEnabled = obj.optBoolean("remindersEnabled", false),
+            scheduleMode = scheduleMode,
+            intervalMinutes = obj.optInt("intervalMinutes", WaterReminderConfig.DEFAULT_INTERVAL_MINUTES),
+            windowStart = windowStart,
+            windowEnd = windowEnd,
+            customTimes = customTimes
+        ).normalized()
+    }
+
+    private fun encodeWaterLog(log: WaterLogEntity): JSONObject = JSONObject().apply {
+        put("id", log.id)
+        put("loggedAtMillis", log.loggedAtMillis)
+        put("amountMl", log.amountMl)
+    }
+
+    private fun decodeWaterLog(obj: JSONObject): WaterLogEntity {
+        val amountMl = obj.getInt("amountMl")
+        require(amountMl > 0)
+        return WaterLogEntity(
+            id = obj.optLong("id", 0L),
+            loggedAtMillis = obj.getLong("loggedAtMillis"),
+            amountMl = amountMl.coerceIn(1, 5000)
         )
     }
 

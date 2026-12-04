@@ -80,7 +80,11 @@ fun TodayScreen(
                 TodayFeedbackEvent.MarkedSkipped ->
                     resources.getString(R.string.dose_marked_skipped_feedback)
                 is TodayFeedbackEvent.Snoozed ->
-                    resources.getString(R.string.dose_snoozed_feedback, event.minutes)
+                    resources.getQuantityString(
+                        R.plurals.dose_snoozed_feedback,
+                        event.minutes,
+                        event.minutes
+                    )
             }
             onShowSnackbar(msg)
         }

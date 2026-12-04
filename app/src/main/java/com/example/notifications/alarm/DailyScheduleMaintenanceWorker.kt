@@ -22,6 +22,9 @@ class DailyScheduleMaintenanceWorker(
         val app = applicationContext as? MedSureApplication ?: return Result.success()
         return runCatching {
             app.container.schedulerEngine.refreshAndScheduleAll()
+            runCatching {
+                app.container.waterReminderScheduler.rescheduleNext()
+            }
             Result.success()
         }.getOrElse {
             Result.retry()

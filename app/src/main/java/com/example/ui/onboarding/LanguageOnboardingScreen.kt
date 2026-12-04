@@ -97,7 +97,14 @@ fun LanguageOnboardingScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = tr(R.string.onboarding_heading_hi),
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = tr(R.string.onboarding_heading_te),
+                    style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
                 )
@@ -126,6 +133,19 @@ fun LanguageOnboardingScreen(
                         onPreviewLanguage(AppLanguage.HINDI)
                     },
                     testTag = "onboarding_language_hindi"
+                )
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                LanguageOptionCard(
+                    title = tr(R.string.language_telugu),
+                    subtitle = tr(R.string.language_telugu_subtitle),
+                    selected = selectedLanguage == AppLanguage.TELUGU,
+                    onClick = {
+                        selectedLanguage = AppLanguage.TELUGU
+                        onPreviewLanguage(AppLanguage.TELUGU)
+                    },
+                    testTag = "onboarding_language_telugu"
                 )
 
                 Spacer(modifier = Modifier.height(28.dp))

@@ -136,8 +136,9 @@ object DateTimeFormatting {
                 resources.getString(R.string.schedule_summary_once_daily, t)
             }
             ScheduleType.MULTIPLE_DAILY -> {
-                resources.getString(
-                    R.string.schedule_summary_multiple_daily,
+                resources.getQuantityString(
+                    R.plurals.schedule_summary_multiple_daily,
+                    sortedTimes.size,
                     sortedTimes.size,
                     formattedTimes
                 )

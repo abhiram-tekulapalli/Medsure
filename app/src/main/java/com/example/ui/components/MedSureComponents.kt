@@ -260,15 +260,25 @@ fun BilingualLanguageConfirmDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit
 ) {
-    val titleRes = if (targetLanguage == AppLanguage.HINDI) {
-        R.string.dialog_switch_to_hindi_title
-    } else {
-        R.string.dialog_switch_to_english_title
+    val titleRes = when (targetLanguage) {
+        AppLanguage.ENGLISH -> R.string.dialog_switch_to_english_title
+        AppLanguage.HINDI -> R.string.dialog_switch_to_hindi_title
+        AppLanguage.TELUGU -> R.string.dialog_switch_to_telugu_title
     }
-    val messageRes = if (targetLanguage == AppLanguage.HINDI) {
-        R.string.dialog_switch_to_hindi_message
-    } else {
-        R.string.dialog_switch_to_english_message
+    val messageRes = when (targetLanguage) {
+        AppLanguage.ENGLISH -> R.string.dialog_switch_to_english_message
+        AppLanguage.HINDI -> R.string.dialog_switch_to_hindi_message
+        AppLanguage.TELUGU -> R.string.dialog_switch_to_telugu_message
+    }
+    val cancelRes = when (targetLanguage) {
+        AppLanguage.ENGLISH -> R.string.dialog_bilingual_cancel_en
+        AppLanguage.HINDI -> R.string.dialog_bilingual_cancel_hi
+        AppLanguage.TELUGU -> R.string.dialog_bilingual_cancel_te
+    }
+    val okRes = when (targetLanguage) {
+        AppLanguage.ENGLISH -> R.string.dialog_bilingual_ok_en
+        AppLanguage.HINDI -> R.string.dialog_bilingual_ok_hi
+        AppLanguage.TELUGU -> R.string.dialog_bilingual_ok_te
     }
 
     AlertDialog(
@@ -290,7 +300,7 @@ fun BilingualLanguageConfirmDialog(
                 onClick = onDismiss,
                 modifier = Modifier.testTag("language_confirm_cancel")
             ) {
-                Text(tr(R.string.dialog_bilingual_cancel))
+                Text(tr(cancelRes))
             }
         },
         confirmButton = {
@@ -298,7 +308,7 @@ fun BilingualLanguageConfirmDialog(
                 onClick = onConfirm,
                 modifier = Modifier.testTag("language_confirm_ok")
             ) {
-                Text(tr(R.string.dialog_bilingual_ok))
+                Text(tr(okRes))
             }
         }
     )

@@ -15,6 +15,7 @@ import android.util.Log
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.net.toUri
 import com.example.MainActivity
 import com.example.R
 import com.example.data.entities.DoseOccurrenceEntity
@@ -274,9 +275,11 @@ class AndroidReminderNotificationManager(
             includeFullScreenIntent = false,
             alertOnce = true
         )
-        runCatching {
+        try {
             NotificationManagerCompat.from(context)
                 .notify(notificationIdFor(alarmState.occurrenceId), notification)
+        } catch (_: SecurityException) {
+            // Ignore if notification permission was revoked concurrently
         }
     }
 
@@ -302,10 +305,10 @@ class AndroidReminderNotificationManager(
             vibrationEnabled = vibrationEnabled,
             customAlarmToneUri = customAlarmToneUri
         )
-        val builtInChimeUri = Uri.parse("android.resource://${context.packageName}/${R.raw.medsure_alarm_tone}")
+        val builtInChimeUri = "android.resource://${context.packageName}/${R.raw.medsure_alarm_tone}".toUri()
         val selectedToneUri = customAlarmToneUri
             ?.takeIf { it.isNotBlank() }
-            ?.let { runCatching { Uri.parse(it) }.getOrNull() }
+            ?.let { runCatching { it.toUri() }.getOrNull() }
             ?: builtInChimeUri
 
         val alarmAudioAttrs = AudioAttributes.Builder()
@@ -349,7 +352,11 @@ class AndroidReminderNotificationManager(
         val firstAlarm = alarms.first()
         val hideSensitive = alarms.any { it.hideSensitiveOnLockScreen && !it.isTestAlarm }
 
-        val title = localized.getString(R.string.alarm_multiple_due_title, alarms.size)
+        val title = localized.resources.getQuantityString(
+            R.plurals.alarm_multiple_due_title,
+            alarms.size,
+            alarms.size
+        )
         val summaryLine = alarms.joinToString(" • ") { it.medicineName }
         val expandedBody = alarms.joinToString("\n") { item ->
             if (item.dosage.isNotBlank()) {
@@ -372,7 +379,13 @@ class AndroidReminderNotificationManager(
         val publicFallback = NotificationCompat.Builder(context, channelId)
             .setSmallIcon(R.drawable.ic_notification_medsure)
             .setContentTitle(localized.getString(R.string.notification_private_title))
-            .setContentText(localized.getString(R.string.alarm_private_multiple_body, alarms.size))
+            .setContentText(
+                localized.resources.getQuantityString(
+                    R.plurals.alarm_private_multiple_body,
+                    alarms.size,
+                    alarms.size
+                )
+            )
             .setPriority(NotificationCompat.PRIORITY_MAX)
             .setCategory(NotificationCompat.CATEGORY_ALARM)
             .build()

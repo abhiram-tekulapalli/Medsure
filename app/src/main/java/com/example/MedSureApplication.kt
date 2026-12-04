@@ -10,6 +10,8 @@ import com.example.notifications.alarm.DailyScheduleMaintenanceWorker
 import com.example.notifications.alarm.ReminderAlarmClient
 import com.example.notifications.channels.AndroidReminderNotificationManager
 import com.example.notifications.channels.ReminderNotificationClient
+import com.example.notifications.water.WaterNotificationManager
+import com.example.notifications.water.WaterReminderScheduler
 import com.example.preferences.UserPreferencesRepository
 import com.example.preferences.medSureDataStore
 import kotlinx.coroutines.CoroutineScope
@@ -47,6 +49,17 @@ class AppContainer(application: Application) {
         )
     }
 
+    val waterNotificationManager: WaterNotificationManager by lazy {
+        WaterNotificationManager(application)
+    }
+
+    val waterReminderScheduler: WaterReminderScheduler by lazy {
+        WaterReminderScheduler(
+            context = application,
+            preferencesRepository = preferencesRepository
+        )
+    }
+
     val backupManager: BackupManager by lazy {
         BackupManager(
             repository = repository,
@@ -71,6 +84,7 @@ class MedSureApplication : Application() {
         appScope.launch {
             runCatching { DailyScheduleMaintenanceWorker.enqueuePeriodic(this@MedSureApplication) }
             runCatching { container.schedulerEngine.refreshAndScheduleAll() }
+            runCatching { container.waterReminderScheduler.rescheduleNext() }
         }
     }
 }

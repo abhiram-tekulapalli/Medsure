@@ -29,6 +29,8 @@ import com.example.localization.LocalLocalizedResources
 import com.example.localization.LocaleHelper
 import com.example.notifications.alarm.AndroidAlarmScheduler
 import com.example.notifications.channels.AndroidReminderNotificationManager
+import com.example.notifications.water.WaterNotificationManager
+import com.example.notifications.water.WaterReminderScheduler
 import com.example.preferences.UserPreferencesRepository
 import com.example.ui.medicines.AddEditMedicineScreen
 import com.example.ui.medicines.MedicinesViewModel
@@ -205,7 +207,18 @@ class MedSureUiTest {
         val notificationClient = AndroidReminderNotificationManager(context)
         val engine = ReminderSchedulerEngine(repo, prefsRepo, alarmClient, notificationClient)
         val backupManager = BackupManager(repo, prefsRepo, engine)
-        val vm = SettingsViewModel(repo, prefsRepo, engine, backupManager, alarmClient, notificationClient)
+        val waterNotificationManager = WaterNotificationManager(context)
+        val waterReminderScheduler = WaterReminderScheduler(context, prefsRepo)
+        val vm = SettingsViewModel(
+            repo,
+            prefsRepo,
+            engine,
+            backupManager,
+            alarmClient,
+            notificationClient,
+            waterNotificationManager,
+            waterReminderScheduler
+        )
 
         composeRule.setContent {
             val uiState by vm.uiState.collectAsStateWithLifecycle()

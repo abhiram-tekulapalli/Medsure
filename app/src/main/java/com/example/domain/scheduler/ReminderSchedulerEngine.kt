@@ -65,8 +65,15 @@ class ReminderSchedulerEngine(
             // 2. Generate rolling future occurrences for all active medicines
             val today = Instant.ofEpochMilli(nowMillis).atZone(zoneId).toLocalDate()
             val endDate = today.plusDays(horizonDays)
+            val rangeStartMillis = today.atStartOfDay(zoneId).toInstant().toEpochMilli()
+            val rangeEndMillis = endDate.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
             val activeMedicines = repository.getActiveMedicinesWithRules()
             for (item in activeMedicines) {
+                val existingTimestamps = repository.getScheduledTimestampsForMedicineInRange(
+                    medicineId = item.medicine.id,
+                    startMillis = rangeStartMillis,
+                    endMillis = rangeEndMillis
+                ).toMutableSet()
                 for (rule in item.rules) {
                     if (!rule.active) continue
                     val generated = RecurrenceGenerator.generateOccurrences(
@@ -77,8 +84,13 @@ class ReminderSchedulerEngine(
                         zoneId = zoneId,
                         nowMillis = nowMillis
                     )
-                    if (generated.isNotEmpty()) {
-                        repository.insertOccurrencesIgnore(generated)
+                    val uniqueNew = OccurrenceDeduplicator.filterNonDuplicateOccurrences(
+                        candidates = generated,
+                        existingScheduledTimestamps = existingTimestamps
+                    )
+                    if (uniqueNew.isNotEmpty()) {
+                        repository.insertOccurrencesIgnore(uniqueNew)
+                        uniqueNew.forEach { existingTimestamps.add(it.scheduledAtMillis) }
                     }
                 }
             }
@@ -106,6 +118,13 @@ class ReminderSchedulerEngine(
         val rules = repository.getRulesForMedicine(medicineId)
         val today = Instant.ofEpochMilli(nowMillis).atZone(zoneId).toLocalDate()
         val endDate = today.plusDays(horizonDays)
+        val rangeStartMillis = today.atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val rangeEndMillis = endDate.plusDays(1).atStartOfDay(zoneId).toInstant().toEpochMilli()
+        val existingTimestamps = repository.getScheduledTimestampsForMedicineInRange(
+            medicineId = medicineId,
+            startMillis = rangeStartMillis,
+            endMillis = rangeEndMillis
+        ).toMutableSet()
 
         for (rule in rules) {
             if (!rule.active) continue
@@ -117,8 +136,13 @@ class ReminderSchedulerEngine(
                 zoneId = zoneId,
                 nowMillis = nowMillis
             )
-            if (generated.isNotEmpty()) {
-                repository.insertOccurrencesIgnore(generated)
+            val uniqueNew = OccurrenceDeduplicator.filterNonDuplicateOccurrences(
+                candidates = generated,
+                existingScheduledTimestamps = existingTimestamps
+            )
+            if (uniqueNew.isNotEmpty()) {
+                repository.insertOccurrencesIgnore(uniqueNew)
+                uniqueNew.forEach { existingTimestamps.add(it.scheduledAtMillis) }
             }
         }
 

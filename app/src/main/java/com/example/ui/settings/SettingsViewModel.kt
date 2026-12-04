@@ -20,6 +20,8 @@ import com.example.domain.model.UserPreferences
 import com.example.domain.scheduler.ReminderSchedulerEngine
 import com.example.notifications.alarm.ReminderAlarmClient
 import com.example.notifications.channels.ReminderNotificationClient
+import com.example.notifications.water.WaterNotificationManager
+import com.example.notifications.water.WaterReminderScheduler
 import com.example.preferences.UserPreferencesRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -61,7 +63,9 @@ class SettingsViewModel(
     private val schedulerEngine: ReminderSchedulerEngine,
     private val backupManager: BackupManager,
     private val alarmClient: ReminderAlarmClient,
-    private val notificationClient: ReminderNotificationClient
+    private val notificationClient: ReminderNotificationClient,
+    private val waterNotificationManager: WaterNotificationManager,
+    private val waterReminderScheduler: WaterReminderScheduler
 ) : ViewModel() {
 
     private val permissionRefreshTrigger = MutableStateFlow(0)
@@ -116,6 +120,7 @@ class SettingsViewModel(
             preferencesRepository.setLanguage(language)
             val updated = preferencesRepository.getSnapshot()
             notificationClient.ensureChannels(updated)
+            waterNotificationManager.ensureChannel(updated.language)
         }
     }
 
@@ -234,6 +239,7 @@ class SettingsViewModel(
             runCatching {
                 withContext(Dispatchers.IO) {
                     backupManager.restore(backup, mode)
+                    waterReminderScheduler.rescheduleNext()
                 }
             }.onSuccess {
                 _events.emit(SettingsEvent.RestoreSuccess)
@@ -250,6 +256,9 @@ class SettingsViewModel(
             withContext(Dispatchers.IO) {
                 val cancelled = repository.clearAllData()
                 schedulerEngine.cancelAlarmsAndNotifications(cancelled)
+                waterNotificationManager.cancelWaterNotification()
+                waterReminderScheduler.cancelScheduled()
+                preferencesRepository.updateWaterConfig { it.copy(remindersEnabled = false) }
             }
             busyState.value = false
             _events.emit(SettingsEvent.ClearDataSuccess)
@@ -267,7 +276,9 @@ class SettingsViewModel(
                         schedulerEngine = container.schedulerEngine,
                         backupManager = container.backupManager,
                         alarmClient = container.alarmClient,
-                        notificationClient = container.notificationClient
+                        notificationClient = container.notificationClient,
+                        waterNotificationManager = container.waterNotificationManager,
+                        waterReminderScheduler = container.waterReminderScheduler
                     ) as T
                 }
             }

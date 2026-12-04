@@ -9,7 +9,9 @@ import androidx.room.Update
 import com.example.data.entities.DoseOccurrenceEntity
 import com.example.data.entities.MedicineEntity
 import com.example.data.entities.ScheduleRuleEntity
+import com.example.data.entities.WaterLogEntity
 import com.example.domain.model.DoseStatus
+import com.example.domain.model.MedicineForm
 import kotlinx.coroutines.flow.Flow
 
 data class MedicineWithRules(
@@ -81,6 +83,9 @@ interface ScheduleRuleDao {
 
     @Query("DELETE FROM schedule_rules WHERE medicineId = :medicineId")
     suspend fun deleteForMedicine(medicineId: Long)
+
+    @Query("DELETE FROM schedule_rules WHERE id = :id")
+    suspend fun deleteById(id: Long)
 
     @Query("DELETE FROM schedule_rules")
     suspend fun deleteAll()
@@ -168,6 +173,62 @@ interface DoseOccurrenceDao {
 
     @Query(
         """
+        SELECT * FROM dose_occurrences
+        WHERE medicineId = :medicineId
+          AND status = :scheduledStatus
+          AND scheduledAtMillis > :afterMillis
+        """
+    )
+    suspend fun getFutureScheduledForMedicineSync(
+        medicineId: Long,
+        afterMillis: Long,
+        scheduledStatus: DoseStatus = DoseStatus.SCHEDULED
+    ): List<DoseOccurrenceEntity>
+
+    @Query(
+        """
+        SELECT scheduledAtMillis FROM dose_occurrences
+        WHERE medicineId = :medicineId
+          AND scheduledAtMillis >= :startMillis
+          AND scheduledAtMillis < :endMillis
+        """
+    )
+    suspend fun getScheduledTimestampsForMedicineInRange(
+        medicineId: Long,
+        startMillis: Long,
+        endMillis: Long
+    ): List<Long>
+
+    @Query(
+        """
+        UPDATE dose_occurrences
+        SET medicineNameSnapshot = :name,
+            dosageSnapshot = :dosage,
+            medicineFormSnapshot = :form,
+            instructionsSnapshot = :instructions
+        WHERE medicineId = :medicineId
+          AND (
+              scheduledAtMillis >= :startOfTodayMillis
+              OR status IN (:pendingStatuses)
+          )
+        """
+    )
+    suspend fun updateSnapshotsForTodayAndPending(
+        medicineId: Long,
+        name: String,
+        dosage: String,
+        form: MedicineForm,
+        instructions: String,
+        startOfTodayMillis: Long,
+        pendingStatuses: List<DoseStatus> = listOf(
+            DoseStatus.SCHEDULED,
+            DoseStatus.DUE,
+            DoseStatus.SNOOZED
+        )
+    )
+
+    @Query(
+        """
         DELETE FROM dose_occurrences
         WHERE medicineId = :medicineId
           AND status = :scheduledStatus
@@ -230,5 +291,50 @@ interface DoseOccurrenceDao {
     ): Int
 
     @Query("DELETE FROM dose_occurrences")
+    suspend fun deleteAll()
+}
+
+@Dao
+interface WaterLogDao {
+    @Query(
+        """
+        SELECT * FROM water_logs
+        WHERE loggedAtMillis >= :startMillis AND loggedAtMillis < :endMillis
+        ORDER BY loggedAtMillis DESC, id DESC
+        """
+    )
+    fun observeLogsInRange(startMillis: Long, endMillis: Long): Flow<List<WaterLogEntity>>
+
+    @Query(
+        """
+        SELECT * FROM water_logs
+        WHERE loggedAtMillis >= :startMillis
+        ORDER BY loggedAtMillis DESC, id DESC
+        """
+    )
+    fun observeLogsSince(startMillis: Long): Flow<List<WaterLogEntity>>
+
+    @Query(
+        """
+        SELECT * FROM water_logs
+        WHERE loggedAtMillis >= :startMillis AND loggedAtMillis < :endMillis
+        ORDER BY loggedAtMillis DESC, id DESC
+        """
+    )
+    suspend fun getLogsInRangeSync(startMillis: Long, endMillis: Long): List<WaterLogEntity>
+
+    @Query("SELECT * FROM water_logs ORDER BY loggedAtMillis ASC")
+    suspend fun getAllSync(): List<WaterLogEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insert(log: WaterLogEntity): Long
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(logs: List<WaterLogEntity>)
+
+    @Query("DELETE FROM water_logs WHERE id = :id")
+    suspend fun deleteById(id: Long)
+
+    @Query("DELETE FROM water_logs")
     suspend fun deleteAll()
 }

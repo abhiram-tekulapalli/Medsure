@@ -6,9 +6,9 @@
     <string name="app_description">MedSure is a simple, offline-first medicine reminder and adherence tracking app designed for everyday clarity and reliability.</string>
     <string name="acknowledgement_kinetrexa">Thanks to Kinetrexa for supporting and publishing MedSure.</string>
     <string name="open_source_attribution">Open-source Android application</string>
-    <string name="author_label">Author</string>
+    <string name="author_label">Developer Name</string>
     <string name="author_placeholder">Abhiram Tekulapalli</string>
-    <string name="author_profile_label">Author Profile</string>
+    <string name="author_profile_label">Developer Profile</string>
     <string name="author_profile_placeholder">https://github.com/abhiram-tekulapalli</string>
     <string name="repository_label">Source Repository</string>
     <string name="repository_placeholder">https://github.com/abhiram-tekulapalli/Medsure</string>
@@ -26,20 +26,29 @@
     <!-- Onboarding / Language Selection -->
     <string name="onboarding_heading_en">Choose your language</string>
     <string name="onboarding_heading_hi">अपनी भाषा चुनें</string>
+    <string name="onboarding_heading_te">మీ భాషను ఎంచుకోండి</string>
     <string name="onboarding_subtitle">You can change this anytime in Settings.</string>
     <string name="language_english">English</string>
     <string name="language_hindi">हिन्दी</string>
+    <string name="language_telugu">తెలుగు</string>
     <string name="language_english_subtitle">Continue in English</string>
     <string name="language_hindi_subtitle">हिन्दी में जारी रखें</string>
+    <string name="language_telugu_subtitle">తెలుగులో కొనసాగండి</string>
     <string name="action_continue">Continue</string>
 
     <!-- Bilingual Language Switch Confirmation -->
     <string name="dialog_switch_to_hindi_title">Change application language? / ऐप की भाषा बदलें?</string>
     <string name="dialog_switch_to_hindi_message">The entire application will switch to Hindi, including menus, reminders and settings.\n\nपूरा ऐप हिन्दी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।</string>
+    <string name="dialog_switch_to_telugu_title">Change application language? / యాప్ భాషను మార్చాలా?</string>
+    <string name="dialog_switch_to_telugu_message">The entire application will switch to Telugu, including menus, reminders and settings.\n\nమెనూలు, మందుల రిమైండర్లు మరియు సెట్టింగ్‌లతో సహా మొత్తం యాప్ తెలుగులోకి మారుతుంది.</string>
     <string name="dialog_switch_to_english_title">ऐप की भाषा बदलें? / Change application language?</string>
     <string name="dialog_switch_to_english_message">पूरा ऐप अंग्रेज़ी में बदल जाएगा, जिसमें मेनू, दवा की याद दिलाने वाली सूचनाएँ और सेटिंग्स शामिल हैं।\n\nThe entire application will switch to English, including menus, reminders and settings.</string>
-    <string name="dialog_bilingual_cancel">Cancel / रद्द करें</string>
-    <string name="dialog_bilingual_ok">OK / ठीक है</string>
+    <string name="dialog_bilingual_cancel_en">Cancel</string>
+    <string name="dialog_bilingual_ok_en">OK</string>
+    <string name="dialog_bilingual_cancel_hi">Cancel / रद्द करें</string>
+    <string name="dialog_bilingual_ok_hi">OK / ठीक है</string>
+    <string name="dialog_bilingual_cancel_te">Cancel / రద్దు చేయండి</string>
+    <string name="dialog_bilingual_ok_te">OK / సరే</string>
 
     <!-- Navigation -->
     <string name="nav_today">Today</string>
@@ -65,12 +74,14 @@
     <string name="action_taken">Taken</string>
     <string name="action_skip">Skip</string>
     <string name="action_snooze">Snooze</string>
-    <string name="action_snooze_minutes_format">Snooze %1$d min</string>
     <string name="dose_action_recorded_at">Recorded at %1$s</string>
     <string name="dose_snoozed_until">Snoozed until %1$s</string>
     <string name="dose_marked_taken_feedback">Marked as taken</string>
     <string name="dose_marked_skipped_feedback">Marked as skipped</string>
-    <string name="dose_snoozed_feedback">Snoozed for %1$d minutes</string>
+    <plurals name="dose_snoozed_feedback">
+        <item quantity="one">Snoozed for %1$d minute</item>
+        <item quantity="other">Snoozed for %1$d minutes</item>
+    </plurals>
 
     <!-- Dose Statuses -->
     <string name="status_upcoming">Upcoming</string>
@@ -147,12 +158,14 @@
     <string name="field_window_end">Daily End Time</string>
     <string name="field_one_time_date">Reminder Date</string>
     <string name="field_use_daily_window">Restrict to daily time window</string>
-    <string name="every_n_hours_format">Every %1$d hours</string>
+    <plurals name="every_n_hours_format">
+        <item quantity="one">Every %1$d hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
     <string name="action_save">Save</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_confirm">Confirm</string>
     <string name="action_ok">OK</string>
-    <string name="action_close">Close</string>
     <string name="medicine_saved_feedback">Medicine saved and reminders scheduled.</string>
     <string name="medicine_updated_feedback">Medicine updated and reminders rescheduled.</string>
 
@@ -174,7 +187,10 @@
 
     <!-- Schedule Summaries -->
     <string name="schedule_summary_once_daily">Once daily at %1$s</string>
-    <string name="schedule_summary_multiple_daily">%1$d times daily: %2$s</string>
+    <plurals name="schedule_summary_multiple_daily">
+        <item quantity="one">%1$d time daily: %2$s</item>
+        <item quantity="other">%1$d times daily: %2$s</item>
+    </plurals>
     <string name="schedule_summary_weekly">%1$s at %2$s</string>
     <string name="schedule_summary_interval">Every %1$d hrs (%2$s – %3$s)</string>
     <string name="schedule_summary_one_time">Once on %1$s at %2$s</string>
@@ -218,14 +234,15 @@
     <string name="history_adherence_7d">Last 7 days</string>
     <string name="history_adherence_30d">Last 30 days</string>
     <string name="history_adherence_streak">Streak</string>
-    <string name="history_adherence_ratio">%1$d/%2$d taken</string>
+    <plurals name="history_adherence_ratio">
+        <item quantity="one">%1$d/%2$d taken</item>
+        <item quantity="other">%1$d/%2$d taken</item>
+    </plurals>
     <string name="history_adherence_no_doses">No doses</string>
     <string name="history_streak_one_day">day</string>
     <string name="history_streak_days_label">days</string>
 
     <!-- Notifications & Alarms -->
-    <string name="notification_channel_name">Medicine Alarms (Fallback)</string>
-    <string name="notification_channel_desc">Alarm alerts for your scheduled medicines.</string>
     <string name="notification_channel_alarm_name">Active Medicine Alarm</string>
     <string name="notification_channel_alarm_desc">Full-screen ringing alarm when it is time to take your medicine.</string>
     <string name="notification_channel_silent_name">Missed &amp; Silenced Reminders</string>
@@ -249,8 +266,14 @@
     <string name="alarm_reveal_details">Show medicine details</string>
     <string name="alarm_volume_muted_warning">Your device\'s Alarm volume is muted (0%). Turn it up to hear alarms.</string>
     <string name="alarm_volume_turn_up">Turn Up Alarm Volume</string>
-    <string name="alarm_multiple_due_title">%1$d medicines due</string>
-    <string name="alarm_private_multiple_body">You have %1$d scheduled medicine doses due now.</string>
+    <plurals name="alarm_multiple_due_title">
+        <item quantity="one">%1$d medicine due</item>
+        <item quantity="other">%1$d medicines due</item>
+    </plurals>
+    <plurals name="alarm_private_multiple_body">
+        <item quantity="one">You have %1$d scheduled medicine dose due now.</item>
+        <item quantity="other">You have %1$d scheduled medicine doses due now.</item>
+    </plurals>
     <string name="alarm_mark_all_taken">Mark All Taken</string>
     <string name="alarm_snooze_all">Snooze All</string>
 
@@ -280,7 +303,10 @@
     <string name="repeat_mode_repeat">Repeat until acknowledged</string>
     <string name="repeat_mode_repeat_desc">Remind again automatically until marked Taken, Skipped, or expired.</string>
     <string name="settings_repeat_interval_label">Repeat Interval</string>
-    <string name="minutes_format">%1$d minutes</string>
+    <plurals name="minutes_format">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
     <string name="settings_sound_label">Alarm Sound</string>
     <string name="settings_vibration_label">Alarm Vibration</string>
     <string name="settings_alarm_tone_label">Alarm Tone</string>
@@ -327,7 +353,7 @@
     <string name="backup_export_error">Could not export backup file.</string>
 
     <string name="backup_restore_summary_title">Restore Backup Summary</string>
-    <string name="backup_restore_summary_body">Backup date: %1$s\nMedicines: %2$d\nSchedules: %3$d\nHistory records: %4$d</string>
+    <string name="backup_restore_summary_body">Backup date: %1$s\nMedicines: %2$d\nSchedules: %3$d\nHistory records: %4$d\nWater logs: %5$d</string>
     <string name="backup_restore_mode_merge">Merge with existing data</string>
     <string name="backup_restore_mode_merge_desc">Keep your current medicines and history, and add items from the backup.</string>
     <string name="backup_restore_mode_replace">Replace existing data</string>
@@ -364,4 +390,103 @@
     <string name="cd_clear_search">Clear search</string>
     <string name="cd_open_history">Open medicine history</string>
     <string name="cd_medicine_form">Medicine form icon</string>
+
+    <!-- Water Reminder & Hydration Tracking -->
+    <string name="nav_water">Water</string>
+    <string name="water_screen_title">Water</string>
+    <string name="water_edit_goal_action">Goal &amp; Unit</string>
+    <string name="water_channel_name">Water Reminders</string>
+    <string name="water_channel_desc">Gentle notification and vibration reminders to drink water (not an alarm).</string>
+    <string name="water_notification_title">Time to drink water</string>
+    <string name="water_notification_test_title">Test water reminder</string>
+    <string name="water_notification_body_glasses">%1$s / %2$s glasses logged today</string>
+    <string name="water_notification_body_ml">%1$d / %2$d ml logged today</string>
+    <string name="water_notification_action_add_glass">+1 Glass</string>
+    <string name="water_notification_action_dismiss">Dismiss</string>
+
+    <string name="water_permission_banner_title">Allow notifications for water notices</string>
+    <string name="water_permission_banner_body">Enable notifications so MedSure can send gentle water reminders with vibration.</string>
+    <string name="water_daily_intake_label">Today\'s Hydration</string>
+    <string name="water_progress_glasses_format">%1$s / %2$s glasses</string>
+    <string name="water_progress_ml_format">%1$d / %2$d ml</string>
+    <string name="water_secondary_ml_format">%1$d / %2$d ml • 1 glass = %3$d ml</string>
+    <string name="water_secondary_glasses_format">%1$s / %2$s glasses • 1 glass = %3$d ml</string>
+    <string name="water_goal_met_badge">Goal met</string>
+    <string name="water_percent_format">%1$d%%</string>
+    <string name="water_weekly_consistency">Last 7 days: %1$d / 7 days goal met</string>
+
+    <string name="water_quick_add_title">Quick Add</string>
+    <string name="water_quick_add_one_glass">1 Glass</string>
+    <string name="water_quick_add_two_glasses">+2 Glasses</string>
+    <string name="water_quick_add_ml">+%1$d ml</string>
+    <string name="water_quick_add_custom">Custom</string>
+
+    <string name="water_reminders_title">Water Reminders</string>
+    <string name="water_reminders_gentle_subtitle">Gentle notification &amp; vibration only — not an alarm</string>
+    <string name="water_mode_interval">Every X hours</string>
+    <string name="water_mode_custom_times">Specific times</string>
+    <string name="water_interval_label">Reminder Interval</string>
+    <string name="water_interval_1_hr">1 hr</string>
+    <string name="water_interval_1_5_hrs">1.5 hrs</string>
+    <string name="water_interval_hours_format">%1$d hrs</string>
+    <string name="water_interval_minutes_format">%1$d min</string>
+    <string name="water_interval_custom">Custom</string>
+    <string name="water_active_hours_label">Active Hours</string>
+    <string name="water_window_start_value">Start: %1$s</string>
+    <string name="water_window_end_value">End: %1$s</string>
+    <string name="water_custom_times_label">Reminder Times</string>
+    <string name="water_custom_times_empty">Add at least one time to receive water notices.</string>
+    <string name="water_remove_time_cd">Remove water reminder time</string>
+    <string name="water_add_time_action">Add Time</string>
+    <string name="water_next_today">Next notice: Today at %1$s</string>
+    <string name="water_next_tomorrow">Next notice: Tomorrow at %1$s</string>
+    <string name="water_send_test_notice">Send Test Water Notice</string>
+
+    <string name="water_todays_log_title">Today\'s Log</string>
+    <plurals name="water_entries_count">
+        <item quantity="one">%1$d entry</item>
+        <item quantity="other">%1$d entries</item>
+    </plurals>
+    <string name="water_log_empty_title">No water logged yet today</string>
+    <string name="water_log_empty_subtitle">Tap a quick-add button above to record your water intake.</string>
+    <string name="water_log_entry_glasses_ml">%1$s glasses (%2$d ml)</string>
+    <string name="water_delete_entry_cd">Remove water entry</string>
+
+    <string name="water_added_feedback">Added %1$d ml of water.</string>
+    <string name="water_removed_feedback">Water entry removed.</string>
+    <string name="water_goal_saved_feedback">Daily water goal updated.</string>
+    <string name="water_test_notice_sent_feedback">Test water notice sent with gentle vibration.</string>
+    <string name="water_permission_needed_feedback">Please allow notifications to receive water notices.</string>
+    <string name="water_invalid_window_feedback">End time must be after start time.</string>
+
+    <string name="water_goal_dialog_title">Daily Goal &amp; Unit</string>
+    <string name="water_unit_label">Display Unit</string>
+    <string name="water_unit_glasses">Glasses</string>
+    <string name="water_unit_ml">Milliliters (ml)</string>
+    <string name="water_daily_goal_glasses_label">Daily goal (glasses)</string>
+    <string name="water_daily_goal_ml_label">Daily goal (ml)</string>
+    <plurals name="water_goal_range_glasses">
+        <item quantity="one">Allowed range: %1$d–%2$d glass</item>
+        <item quantity="other">Allowed range: %1$d–%2$d glasses</item>
+    </plurals>
+    <string name="water_goal_range_ml">Allowed range: %1$d–%2$d ml</string>
+    <string name="water_glass_size_label">Size of 1 Glass</string>
+    <string name="water_ml_value">%1$d ml</string>
+
+    <string name="water_custom_add_title">Add Custom Water</string>
+    <string name="water_custom_amount_glasses_label">Amount (glasses)</string>
+    <string name="water_custom_amount_ml_label">Amount (ml)</string>
+    <string name="water_quick_presets_label">Quick Presets</string>
+    <string name="water_action_add">Add</string>
+
+    <string name="water_custom_interval_title">Custom Interval</string>
+    <string name="water_custom_interval_minutes_label">Repeat every (minutes)</string>
+    <plurals name="water_custom_interval_range">
+        <item quantity="one">Enter between %1$d and %2$d minute</item>
+        <item quantity="other">Enter between %1$d and %2$d minutes</item>
+    </plurals>
+
+    <string name="water_pick_start_time">Select Start Time</string>
+    <string name="water_pick_end_time">Select End Time</string>
+    <string name="water_pick_custom_time">Add Reminder Time</string>
 </resources>
